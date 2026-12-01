@@ -21,12 +21,12 @@
 <script>/* ---------- Stockage local (IndexedDB) exposé avec la même interface que l'artefact ---------- */
 (function () {
   "use strict";
-  const STORES = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos", "blobs"];
+  const STORES = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos", "identifications", "blobs"];
   let dbp = null;
   function open() {
     if (dbp) return dbp;
     dbp = new Promise((res, rej) => {
-      const r = indexedDB.open("horologium", 1);
+      const r = indexedDB.open("horologium", 2);
       r.onupgradeneeded = (ev) => {
         const d = r.result;
         for (const s of STORES) if (!d.objectStoreNames.contains(s)) d.createObjectStore(s);
@@ -422,7 +422,7 @@ function h(tag, attrs, ...kids) {
 const L = (pairs) => ({ list: pairs, label: (v) => (pairs.find((p) => p[0] === v) || [, v || "—"])[1] });
 const CONFIANCE = L([["confirme", "Confirmé"], ["probable", "Probable"], ["suppose", "Supposé"], ["inconnu", "Inconnu"]]);
 const CONF_CLASS = { confirme: "ok", probable: "accent", suppose: "warn", inconnu: "" };
-const SOURCE_TYPES = L([["observation", "Observation directe"], ["document", "Document technique"], ["web", "Page web"], ["fournisseur", "Fournisseur"], ["facture", "Facture"], ["autre", "Autre"]]);
+const SOURCE_TYPES = L([["observation", "Observation directe"], ["document", "Document technique"], ["web", "Page web"], ["fournisseur", "Fournisseur"], ["facture", "Facture"], ["ia", "Analyse IA (proposition)"], ["autre", "Autre"]]);
 const ETAT_ID = L([["non_identifiee", "Non identifiée"], ["partielle", "Partielle"], ["proposee", "Proposée"], ["confirmee", "Confirmée"]]);
 const ETAT_ID_CLASS = { non_identifiee: "", partielle: "warn", proposee: "accent", confirmee: "ok" };
 const FINALITE = L([["collection", "Collection"], ["a_revendre", "À revendre"], ["client", "Client"]]);
@@ -518,7 +518,7 @@ const centsFromInput = (c) => (c == null ? "" : (c / 100).toFixed(2).replace("."
 const valeurTemps = (min, tauxC) => (tauxC == null ? null : Math.round((min * tauxC) / 60));
 
 /* ---------- État ---------- */
-const COLS = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos"];
+const COLS = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos", "identifications"];
 const S = {
   db: null, assets: null, downloads: null,
   status: "loading", // loading | ok | absent | error
@@ -655,7 +655,7 @@ function openForm({ title, intro, fields, submit = "Enregistrer", danger = false
   const form = h("form", { class: "form", novalidate: true });
   if (intro) form.append(...[].concat(intro));
   let pair = null;
-  for (const f of fields) {
+  for (const f of fields.filter(Boolean)) {
     if (f.type === "info") { form.append(h("p", { class: "note", text: f.text })); continue; }
     const id = `${key}-${f.name}`;
     let input;
@@ -758,6 +758,8 @@ function render(toTop) {
       else if (cur.t === "resto") [title, content] = viewResto(cur.id);
       else if (cur.t === "space") [title, content] = viewSpace(cur.id);
       else if (cur.t === "taux") [title, content] = viewTaux();
+      else if (cur.t === "identifier") [title, content] = viewIdentifier();
+      else if (cur.t === "idf") [title, content] = viewIdentification(cur.id);
     } else {
       [title, content] = ({ accueil: viewAccueil, atelier: viewAtelier, catalogue: viewCatalogue, finances: viewFinances, plus: viewPlus })[S.tab]();
     }
@@ -827,7 +829,8 @@ function viewAccueil() {
         h("button", { class: "tile", type: "button", onclick: () => formMontre() }, icon("watch"), "Nouvelle montre", h("span", { class: "muted", text: "Fiche, photos, mouvement" })),
         h("button", { class: "tile", type: "button", onclick: () => formResto() }, icon("wrench"), "Ouvrir une restauration", h("span", { class: "muted", text: "Étapes, pièces, temps" })),
         h("button", { class: "tile", type: "button", onclick: () => formDepense() }, icon("receipt"), "Saisir une dépense", h("span", { class: "muted", text: "Achat, pièce, outillage" })),
-        h("button", { class: "tile", type: "button", onclick: () => formEncaissement() }, icon("in"), "Saisir une recette", h("span", { class: "muted", text: "Argent réellement reçu" })))),
+        h("button", { class: "tile", type: "button", onclick: () => formEncaissement() }, icon("in"), "Saisir une recette", h("span", { class: "muted", text: "Argent réellement reçu" })),
+        h("button", { class: "tile", type: "button", style: "grid-column:1/-1", onclick: () => push({ t: "identifier" }) }, icon("scan"), "Identifier une montre", h("span", { class: "muted", text: idfEnCours() ? `${idfEnCours()} dossier(s) en cours` : "Photos, indices, analyse par Claude" })))),
     h("section", null,
       secHead("En cours à l'atelier"),
       listOrEmpty(ouvertes.slice(0, 6).map(restoRow), "Aucune restauration ouverte. Commence par créer la fiche d'une montre, puis ouvre une restauration.")),
@@ -956,7 +959,9 @@ function viewMontre(id) {
     photoStrip("montre", m.id),
     h("section", null, secHead("Identification"),
       h("div", { class: "list facts" }, CHAMPS_MONTRE.map((d) => factRow(m, d))),
-      h("p", { class: "note", text: "Touchez un champ pour voir ses sources et en ajouter une. Rien n'est écrasé." })),
+      h("p", { class: "note", text: "Touchez un champ pour voir ses sources et en ajouter une. Rien n'est écrasé." }),
+      idfsDeMontre(m.id).length ? h("div", { class: "list", style: "margin-top:10px" }, idfsDeMontre(m.id).map((x) => idfRow(x, true))) : null,
+      h("div", { class: "btns", style: "margin-top:10px" }, h("button", { class: "btn small", type: "button", onclick: () => formIdentification(m.id) }, icon("scan"), "Identifier avec des photos"))),
     h("section", null, secHead("Mouvement"),
       h("div", { class: "list facts" }, CHAMPS_MOUVEMENT.map((d) => factRow(m, d))),
       h("p", { class: "note", text: "Le mouvement est rattaché à cette montre. Un calibre saisi de mémoire reste « supposé » tant qu'aucun document ne le confirme." })),
@@ -1475,11 +1480,524 @@ function viewFinances() {
 
 /* ---------- Plus, espaces à venir, réglages ---------- */
 const SPACES = {
-  identifier: { t: "Identifier", ic: "scan", phase: "Phase 4", intro: "Prendre ou importer une photo de la montre, du cadran, du fond ou du mouvement, et recevoir des propositions d'identification.", items: ["Propositions avec niveau de confiance et indices visibles", "Confirmer, corriger ou rejeter chaque proposition", "État « non identifié » plutôt qu'une réponse forcée", "Photos complémentaires suggérées (intérieur du fond, marquages)", "Rattachement direct à la fiche de la montre"] },
   timegrapher: { t: "Timegrapher", ic: "wave", phase: "Phase 2", intro: "Saisir à la main les relevés d'un timegrapher externe et comparer avant et après restauration.", items: ["Marche (s/j), amplitude (°), erreur de repère (ms), fréquence (A/h)", "Angle de levée toujours visible", "Sessions multi-positions : cadran haut, cadran bas, couronne bas…", "Données brutes conservées, jamais lissées", "Comparaison avant/après seulement si les conditions sont comparables"] },
   documentation: { t: "Documentation", ic: "book", phase: "Phase 3", intro: "Bibliothèque de manuels, vues éclatées et procédures, toujours avec leur source.", items: ["Fiches calibre", "Procédures en étapes cochables", "Source, édition et date de chaque document", "Procédure constructeur, source tierce ou conseil générique clairement distingués"] },
   academie: { t: "Académie", ic: "cap", phase: "Phase 6", intro: "Exercices courts pour apprendre à reconnaître pièces, calibres et défauts.", items: ["Reconnaître une pièce sur photo", "Remettre les étapes d'un démontage dans l'ordre", "Interpréter des relevés de timegrapher", "Corrigés sourcés, suivi des acquis, révision rapide"] }
 };
+/* ---------- Identifier : relevé guidé des indices, analyse par l'appli Claude, propositions à valider ---------- */
+const IDF_STATUTS = L([["en_cours", "En cours"], ["rattachee", "Rattachée à une fiche"], ["non_identifiee", "Non identifiée"], ["abandonnee", "Abandonnée"]]);
+const IDF_STATUT_CLASS = { en_cours: "accent", rattachee: "ok", non_identifiee: "warn", abandonnee: "bad" };
+const LISIBILITE = L([["nette", "Lecture nette"], ["partielle", "Lecture partielle"], ["illisible", "Illisible"]]);
+const ORIGINES = L([["releve", "Relevé par toi"], ["ia", "Analyse IA (Claude)"]]);
+const DECISIONS = L([["confirmee", "Retenue"], ["corrigee", "Corrigée"], ["rejetee", "Rejetée"]]);
+const DECISION_CLASS = { confirmee: "ok", corrigee: "ok", rejetee: "bad" };
+const CHAMPS_IDF = [...CHAMPS_MONTRE, ...CHAMPS_MOUVEMENT];
+const champIdf = (k) => CHAMPS_IDF.find((c) => c.k === k);
+const CONSIGNE_VERSION = "idf-1";
+
+/* Où regarder : conseils génériques d'observation, pas des données sur un modèle précis. */
+const ZONES_IDF = [
+  { k: "montre", l: "Montre entière", conseil: "Vue de face, bien éclairée, sans reflet sur le verre. Donne la forme de la boîte, les cornes, la couronne et le bracelet." },
+  { k: "cadran", l: "Cadran", conseil: "Photo nette du cadran entier puis gros plan sur chaque inscription : nom, logo, mentions sous midi et au-dessus de six heures, bas du cadran (souvent « Swiss Made » ou « Swiss »)." },
+  { k: "fond", l: "Fond (extérieur)", conseil: "Gravures, numéros, poinçons de métal. Incline la montre pour que la lumière rasante fasse ressortir les gravures peu profondes." },
+  { k: "interieur_fond", l: "Intérieur du fond", conseil: "Après ouverture : numéros et marques du boîtier, parfois une référence de boîte. Note chaque inscription telle qu'elle est écrite." },
+  { k: "mouvement", l: "Mouvement", conseil: "Ponts et platine visibles : nom ou logo du fabricant, référence du calibre, nombre de rubis (« 17 jewels »), numéro du mouvement. Photographie aussi la forme des ponts, elle aide à reconnaître un calibre." },
+  { k: "piece", l: "Pièce isolée", conseil: "Pièce posée sur un fond uni, avec une règle ou une mire pour l'échelle. Note les numéros gravés." }
+];
+const zoneIdf = (k) => ZONES_IDF.find((z) => z.k === k);
+
+const idfEnCours = () => S.data.identifications.filter((x) => x.statut === "en_cours").length;
+const idfPhotos = (idf) => S.data.photos.filter((p) => p.identification_id === idf.id && !p.archive_le).sort((a, b) => (a.importee_le || "").localeCompare(b.importee_le || ""));
+const idfsDeMontre = (mid) => S.data.identifications.filter((x) => x.montre_id === mid).sort((a, b) => (b.cree_le || "").localeCompare(a.cree_le || ""));
+function idfValeurTxt(def, v) {
+  if (v == null || v === "") return "—";
+  return (def && def.options ? def.options.label(v) : v) + (def && def.unite ? " " + def.unite : "");
+}
+function propsAttente(idf) { return (idf.propositions || []).filter((p) => !p.decision); }
+
+/* ---------- Liste ---------- */
+function viewIdentifier() {
+  const all = S.data.identifications.slice().sort((a, b) => (b.code || "").localeCompare(a.code || ""));
+  return ["Identifier", [
+    h("section", null,
+      h("p", { class: "eyebrow", text: "Photos, indices, propositions" }),
+      h("h1", { text: "Identifier une montre" }),
+      h("p", { text: "Photographie la montre, relève ce que tu lis, demande éventuellement une analyse à Claude, puis valide chaque proposition une par une. Rien n'arrive sur une fiche sans ton accord." }),
+      h("div", { class: "btns" }, h("button", { class: "btn primary", type: "button", onclick: () => formIdentification() }, icon("scan"), "Nouvelle identification"))),
+    h("section", null, secHead("Dossiers d'identification"),
+      listOrEmpty(all.map(idfRow), "Aucune identification pour l'instant.")),
+    h("details", { class: "how" }, h("summary", { text: "Comment ça marche" }),
+      h("ul", null,
+        h("li", { text: "Une proposition n'est jamais une identification certaine. Chacune garde son origine (toi ou Claude), ses indices, sa date et sa confiance." }),
+        h("li", { text: "L'analyse IA passe par ton appli Claude : Horologium partage les photos et une consigne, tu recolles la réponse. Aucune clé, aucun serveur, rien n'est envoyé sans ton geste." }),
+        h("li", { text: "Une proposition de Claude arrive au plus « probable ». « Confirmé » demande une vérification que tu nommes (document, lecture nette)." }),
+        h("li", { text: "« Non identifiée » est une issue normale : mieux vaut une fiche incomplète qu'une référence inventée." })))
+  ]];
+}
+function idfRow(x, compact) {
+  const m = x.montre_id ? byId("montres", x.montre_id) : null;
+  const att = propsAttente(x).length;
+  const ph = idfPhotos(x)[0];
+  const lead = ph ? h("img", { class: "thumb", src: blobUrl(ph.asset_id), alt: "", loading: "lazy" }) : h("span", { class: "thumb-ph" }, icon("scan"));
+  return rowBtn({
+    onclick: () => push({ t: "idf", id: x.id }),
+    lead,
+    title: compact ? `Identification ${x.code}` : `${x.code} · ${x.intitule}`,
+    sub: [m && !compact ? montreLabel(m) : null, `${idfPhotos(x).length} photo(s)`, att ? `${att} à décider` : null].filter(Boolean).join(" · "),
+    end: [pill(IDF_STATUTS.label(x.statut), IDF_STATUT_CLASS[x.statut])]
+  });
+}
+function formIdentification(montreId) {
+  const m0 = montreId ? byId("montres", montreId) : null;
+  openForm({
+    title: "Nouvelle identification",
+    fields: [
+      { name: "intitule", label: "Ce que tu identifies", required: true, value: m0 ? montreLabel(m0) : "", placeholder: "Montre de gousset trouvée en brocante, mouvement seul…" },
+      { name: "montre_id", label: "Fiche de montre", type: "select", options: opts(montresActives().map((m) => [m.id, `${m.code} · ${montreLabel(m)}`]), "Pas encore de fiche"), value: montreId || "", hint: "Tu pourras la rattacher plus tard." },
+      S.assets ? { name: "fichier", label: "Première photo", type: "file", hint: "Facultatif. Tu pourras en ajouter d'autres." } : { type: "info", text: "L'ajout de photos n'est pas disponible dans cette vue." },
+      S.assets ? { name: "sujet", label: "Sujet de la photo", type: "select", options: ZONES_IDF.map((z) => [z.k, z.l]), value: "montre" } : { type: "info", text: "" }
+    ],
+    submit: "Créer",
+    onSubmit: async (v) => {
+      const id = uid(), code = nextCode("I-", S.data.identifications, 4);
+      const doc = { code, intitule: v.intitule, montre_id: v.montre_id || null, statut: "en_cours", indices: [], propositions: [], analyses: [], cree_le: nowISO(), modifie_le: nowISO() };
+      await put("identifications", id, doc);
+      if (v.fichier) await idfUpload({ id, ...doc }, v.fichier, v.sujet, "");
+      push({ t: "idf", id });
+      return `${code} créée`;
+    }
+  });
+}
+async function idfUpload(idf, file, sujet, legende) {
+  const cible = idf.montre_id ? { cible_type: "montre", cible_id: idf.montre_id } : { cible_type: "identification", cible_id: idf.id };
+  return uploadPhoto(file, { ...cible, identification_id: idf.id, sujet, phase: "reception", legende });
+}
+
+/* ---------- Dossier ---------- */
+function viewIdentification(id) {
+  const x = byId("identifications", id);
+  if (!x) return ["Identification", [h("p", { class: "empty", text: S.status === "loading" ? "Chargement…" : "Ce dossier n'existe plus." })]];
+  const m = x.montre_id ? byId("montres", x.montre_id) : null;
+  const ps = idfPhotos(x);
+  const props = x.propositions || [];
+  const attente = props.filter((p) => !p.decision);
+  const decidees = props.filter((p) => p.decision);
+  const zonesVues = new Set([...ps.map((p) => p.sujet), ...(x.indices || []).map((i) => i.zone)]);
+  const manquantes = ZONES_IDF.filter((z) => z.k !== "piece" && !zonesVues.has(z.k));
+  const demandesIa = [...new Set((x.analyses || []).flatMap((a) => a.photos_a_ajouter || []))];
+  const ouvert = x.statut === "en_cours" || x.statut === "rattachee";
+  return [x.code, [
+    h("section", null,
+      h("p", { class: "eyebrow mono", text: x.code }),
+      h("h1", { text: x.intitule }),
+      h("div", { class: "chips" }, pill(IDF_STATUTS.label(x.statut), IDF_STATUT_CLASS[x.statut]), attente.length ? pill(`${attente.length} à décider`, "warn") : null),
+      m ? h("div", { class: "list", style: "margin-top:10px" }, rowBtn({ onclick: () => push({ t: "montre", id: m.id }), lead: photoThumb(m), title: `${m.code} · ${montreLabel(m)}`, sub: montreSousTitre(m) })) : null,
+      x.statut === "non_identifiee" && x.motif_non_identifiee ? h("p", { class: "banner warn", style: "margin-top:10px", text: "Non identifiée : " + x.motif_non_identifiee }) : null),
+    h("section", null,
+      secHead(`Photos${ps.length ? " (" + ps.length + ")" : ""}`),
+      h("div", { class: "photos" },
+        ps.map((p) => h("button", { class: "photo", type: "button", onclick: () => photoSheet(p), "aria-label": "Voir la photo" }, h("img", { src: blobUrl(p.asset_id), alt: p.legende || PHOTO_SUJETS.label(p.sujet), loading: "lazy" }), h("span", { class: "tag", text: PHOTO_SUJETS.label(p.sujet) }))),
+        S.assets ? h("button", { class: "photo add", type: "button", onclick: () => formIdfPhoto(x) }, icon("camera"), "Ajouter") : null),
+      manquantes.length || demandesIa.length ? h("div", { class: "card", style: "margin-top:10px" },
+        h("p", { class: "eyebrow", text: "Photos utiles à ajouter" }),
+        h("div", { class: "chips", style: "margin-top:6px" }, manquantes.map((z) => h("button", { class: "chip-btn", type: "button", onclick: () => formIdfPhoto(x, z.k) }, z.l))),
+        demandesIa.length ? h("ul", { class: "small", style: "margin:8px 0 0;padding-left:18px" }, demandesIa.map((d) => h("li", { text: "Demandé par Claude : " + d }))) : null) : null),
+    h("section", null,
+      secHead("Indices relevés", ouvert ? addBtn("Relever", () => formIndice(x)) : null),
+      (x.indices || []).length ? h("div", { class: "list" }, x.indices.map((i) => indiceRow(x, i))) : h("div", { class: "card" },
+        h("p", { class: "small", text: "Note ici ce que tu lis toi-même, exactement comme c'est écrit, zone par zone." }),
+        h("details", { class: "how", style: "margin-top:8px" }, h("summary", { text: "Où regarder" }),
+          h("ul", null, ZONES_IDF.map((z) => h("li", null, h("strong", { text: z.l + " : " }), z.conseil))),
+          h("p", { class: "note", text: "Conseils d'observation génériques, valables pour la plupart des montres." })))),
+    ouvert ? h("section", null,
+      secHead("Analyse par Claude"),
+      h("div", { class: "card", style: "display:flex;flex-direction:column;gap:10px" },
+        h("p", { class: "small", text: ps.length ? "Horologium prépare une consigne stricte et partage les photos vers ton appli Claude. Tu recolles ensuite sa réponse ici : elle devient des propositions à valider." : "Ajoute au moins une photo pour demander une analyse." }),
+        h("div", { class: "btns" },
+          h("button", { class: "btn primary", type: "button", disabled: !ps.length, onclick: () => sheetClaude(x) }, icon("scan"), "Analyser avec Claude"),
+          h("button", { class: "btn", type: "button", onclick: () => formReponseClaude(x) }, "Coller une réponse")),
+        (x.analyses || []).length ? h("p", { class: "note", text: `${x.analyses.length} analyse(s) reçue(s), la dernière le ${fmtDate(x.analyses[x.analyses.length - 1].recu_le)}.` }) : null)) : null,
+    h("section", null,
+      secHead("Propositions à décider", ouvert ? addBtn("Proposer", () => formProposition(x)) : null),
+      listOrEmpty(attente.map((p) => propRow(x, p)), "Aucune proposition en attente.")),
+    decidees.length ? h("section", null, secHead("Décisions"), h("div", { class: "list" }, decidees.map((p) => propRow(x, p)))) : null,
+    (x.analyses || []).length ? h("section", null, secHead("Réponses brutes de Claude"),
+      h("div", { class: "list" }, x.analyses.slice().reverse().map((a) => rowBtn({ onclick: () => analyseSheet(a), title: `Analyse du ${fmtDate(a.recu_le)}`, sub: `${a.nb_propositions} proposition(s) · ${(a.photos_ids || []).length} photo(s)${a.remarques ? " · " + a.remarques : ""}` })))) : null,
+    h("section", null, secHead("Issue"),
+      h("div", { class: "btns" },
+        x.statut !== "rattachee" ? h("button", { class: "btn primary", type: "button", onclick: () => formRattacher(x) }, "Rattacher à une fiche") : null,
+        x.statut === "en_cours" ? h("button", { class: "btn", type: "button", onclick: () => formNonIdentifiee(x) }, "Marquer non identifiée") : null,
+        x.statut === "non_identifiee" || x.statut === "abandonnee" ? h("button", { class: "btn", type: "button", onclick: async () => { try { await patch("identifications", x.id, { statut: x.montre_id ? "rattachee" : "en_cours" }); toast("Dossier rouvert"); } catch (e) { toast(e.message); } } }, "Rouvrir") : null,
+        x.statut === "en_cours" ? h("button", { class: "btn danger", type: "button", onclick: () => formAbandon(x) }, "Abandonner") : null),
+      h("p", { class: "note", text: x.montre_id ? "Les propositions retenues ou corrigées sont inscrites sur la fiche comme attestations, avec leur source. Rien n'est écrasé." : "Tant que le dossier n'est pas rattaché, les décisions restent ici. Elles seront inscrites sur la fiche au rattachement." })),
+    h("p", { class: "note", text: `Créé le ${fmtDate(x.cree_le)} · modifié le ${fmtDate(x.modifie_le)}` })
+  ]];
+}
+function formIdfPhoto(x, sujet) {
+  const z = sujet ? zoneIdf(sujet) : null;
+  openForm({
+    title: "Ajouter une photo",
+    intro: z ? h("p", { class: "note", text: z.conseil }) : null,
+    fields: [
+      { name: "fichier", label: "Photo", type: "file", required: true, hint: "L'original est conservé tel quel." },
+      { name: "sujet", label: "Sujet", type: "select", options: ZONES_IDF.map((zz) => [zz.k, zz.l]), value: sujet || "montre" },
+      { name: "legende", label: "Légende", placeholder: "Gros plan sur le pont de balancier…" }
+    ],
+    submit: "Enregistrer",
+    onSubmit: async (v) => { await idfUpload(x, v.fichier, v.sujet, v.legende); await patch("identifications", x.id, {}); return "Photo enregistrée"; }
+  });
+}
+
+/* ---------- Indices ---------- */
+function indiceRow(x, i) {
+  const ph = i.photo_id ? byId("photos", i.photo_id) : null;
+  return h("div", { class: "fact", style: "cursor:default" },
+    h("span", { class: "k", text: `${zoneIdf(i.zone) ? zoneIdf(i.zone).l : i.zone}${ph ? " · photo du " + fmtDate(ph.importee_le) : ""}` }),
+    h("span", { class: "v mono", text: i.texte_lu ? `« ${i.texte_lu} »` : "—" }),
+    h("span", { class: "c" }, pill(LISIBILITE.label(i.lisibilite), i.lisibilite === "nette" ? "ok" : i.lisibilite === "partielle" ? "warn" : "")),
+    h("span", { class: "s", text: [i.note, `relevé le ${fmtDate(i.saisi_le)}`].filter(Boolean).join(" · ") }),
+    x.statut === "en_cours" || x.statut === "rattachee" ? h("span", { class: "s" }, h("button", { class: "btn small", type: "button", onclick: () => formProposition(x, i) }, "En tirer une proposition")) : null);
+}
+function formIndice(x) {
+  const ps = idfPhotos(x);
+  openForm({
+    title: "Relever un indice",
+    intro: h("p", { class: "note", text: "Recopie exactement ce qui est écrit, même incomplet. Remplace un caractère illisible par « ? »." }),
+    fields: [
+      { name: "zone", label: "Où", type: "select", options: ZONES_IDF.map((z) => [z.k, z.l]), half: true },
+      { name: "lisibilite", label: "Lisibilité", type: "select", options: LISIBILITE.list, value: "nette", half: true },
+      ps.length ? { name: "photo_id", label: "Photo concernée", type: "select", options: opts(ps.map((p, n) => [p.id, `Photo ${n + 1} · ${PHOTO_SUJETS.label(p.sujet)}${p.legende ? " · " + p.legende : ""}`]), "Aucune (lu sur la pièce)") } : { type: "info", text: "" },
+      { name: "texte_lu", label: "Texte lu", required: true, placeholder: "FHF 26 · SEVENTEEN 17 JEWELS · 5?3 412" },
+      { name: "note", label: "Emplacement ou remarque", placeholder: "Gravé sur le pont de balancier" }
+    ],
+    submit: "Ajouter l'indice",
+    onSubmit: async (v) => {
+      const cur = clone(x.indices || []);
+      cur.push({ id: uid(), zone: v.zone, photo_id: v.photo_id || null, texte_lu: v.texte_lu, lisibilite: v.lisibilite, note: v.note, saisi_le: nowISO() });
+      await patch("identifications", x.id, { indices: cur });
+      return "Indice ajouté";
+    }
+  });
+}
+
+/* ---------- Propositions ---------- */
+function propRow(x, p) {
+  const def = champIdf(p.champ);
+  const final = p.decision === "corrigee" ? p.valeur_retenue : p.valeur;
+  const sub = [ORIGINES.label(p.origine), `proposé le ${fmtDate(p.propose_le)}`, p.decision ? `${DECISIONS.label(p.decision).toLowerCase()} le ${fmtDate(p.decide_le)}` : null, p.decision && p.decision !== "rejetee" ? (p.inscrite_le ? "inscrite sur la fiche" : "à inscrire au rattachement") : null].filter(Boolean).join(" · ");
+  return h("button", { class: "fact" + (p.decision === "rejetee" ? " struck" : ""), type: "button", onclick: () => propSheet(x, p) },
+    h("span", { class: "k", text: def ? def.l : p.champ }),
+    h("span", { class: "v", style: p.decision === "rejetee" ? "text-decoration:line-through;color:var(--muted)" : null, text: idfValeurTxt(def, final) }),
+    h("span", { class: "c" }, p.decision ? pill(DECISIONS.label(p.decision), DECISION_CLASS[p.decision]) : pill(CONFIANCE.label(p.confiance), CONF_CLASS[p.confiance])),
+    h("span", { class: "s", text: sub }),
+    p.indices ? h("span", { class: "s", text: "Indices : " + p.indices }) : null);
+}
+function champOptions() {
+  return [...CHAMPS_MONTRE.map((c) => [c.k, "Montre · " + c.l]), ...CHAMPS_MOUVEMENT.map((c) => [c.k, "Mouvement · " + c.l])];
+}
+function formProposition(x, indice) {
+  openForm({
+    title: "Proposer une valeur",
+    intro: indice ? h("p", { class: "note", text: `D'après l'indice « ${indice.texte_lu} » (${zoneIdf(indice.zone) ? zoneIdf(indice.zone).l : indice.zone}).` }) : null,
+    fields: [
+      { name: "champ", label: "Champ", type: "select", options: champOptions() },
+      { name: "valeur", label: "Valeur", required: true, hint: "Pour la technologie : manuel, automatique, quartz ou autre. Pour un nombre, le chiffre seul." },
+      { name: "confiance", label: "Confiance", type: "select", options: CONFIANCE.list.filter((c) => c[0] !== "inconnu"), value: indice && indice.lisibilite === "nette" ? "probable" : "suppose" },
+      { name: "indices", label: "Indices", type: "textarea", value: indice ? `${zoneIdf(indice.zone) ? zoneIdf(indice.zone).l : indice.zone} : « ${indice.texte_lu} »${indice.note ? " (" + indice.note + ")" : ""}` : "", required: true, hint: "Ce qui justifie la valeur. Sans indice, pas de proposition." }
+    ],
+    submit: "Ajouter la proposition",
+    onSubmit: async (v) => {
+      const def = champIdf(v.champ);
+      const valeur = normaliserValeur(def, v.valeur);
+      if (valeur == null) throw new Error(def.options ? "Valeur attendue : " + def.options.list.map((o) => o[0]).join(", ") + "." : "Nombre invalide.");
+      const cur = clone(x.propositions || []);
+      cur.push({ id: uid(), champ: v.champ, valeur, confiance: v.confiance, indices: v.indices, origine: "releve", indice_id: indice ? indice.id : null, photo_id: indice ? indice.photo_id : null, propose_le: nowISO(), decision: null });
+      await patch("identifications", x.id, { propositions: cur });
+      return "Proposition ajoutée";
+    }
+  });
+}
+function normaliserValeur(def, raw) {
+  if (raw == null) return null;
+  let v = String(raw).trim();
+  if (!v) return null;
+  if (def.options) {
+    const low = v.toLowerCase();
+    const hit = def.options.list.find(([k, l]) => k === low || l.toLowerCase() === low) || def.options.list.find(([k, l]) => low.includes(k) || l.toLowerCase().includes(low));
+    return hit ? hit[0] : null;
+  }
+  if (def.numeric) {
+    const n = parseDecimal(v.replace(/[^\d.,-]/g, ""));
+    if (n == null || Number.isNaN(n)) return null;
+    return String(n).replace(".", ",");
+  }
+  return v;
+}
+function propSheet(x, p) {
+  const def = champIdf(p.champ);
+  const ph = p.photo_id ? byId("photos", p.photo_id) : null;
+  const detail = h("dl", { class: "dl" },
+    h("dt", { text: "Valeur proposée" }), h("dd", { text: idfValeurTxt(def, p.valeur) }),
+    h("dt", { text: "Confiance" }), h("dd", null, pill(CONFIANCE.label(p.confiance), CONF_CLASS[p.confiance])),
+    h("dt", { text: "Origine" }), h("dd", { text: ORIGINES.label(p.origine) + (p.analyse_id ? " · réponse collée le " + fmtDate(p.propose_le) : "") }),
+    h("dt", { text: "Proposée le" }), h("dd", { text: fmtDate(p.propose_le) }),
+    h("dt", { text: "Indices" }), h("dd", { class: "textblock", text: p.indices || "Aucun indice cité" }),
+    ph ? [h("dt", { text: "Photo" }), h("dd", { text: PHOTO_SUJETS.label(ph.sujet) + (ph.legende ? " · " + ph.legende : "") })] : null,
+    p.decision ? [h("dt", { text: "Décision" }), h("dd", { text: `${DECISIONS.label(p.decision)} le ${fmtDate(p.decide_le)}` + (p.decision === "corrigee" ? ` : ${idfValeurTxt(def, p.valeur_retenue)}` : "") + (p.decision !== "rejetee" ? ` (${CONFIANCE.label(p.confiance_retenue)})` : "") })] : null,
+    p.verification ? [h("dt", { text: "Vérification" }), h("dd", { text: p.verification })] : null,
+    p.motif ? [h("dt", { text: "Motif" }), h("dd", { text: p.motif })] : null);
+  if (p.decision) {
+    openSheet(def ? def.l : p.champ, detail,
+      p.inscrite_le ? h("p", { class: "note", text: `Inscrite sur la fiche le ${fmtDate(p.inscrite_le)}. Pour la changer, ajoute une nouvelle attestation sur la fiche : l'historique est conservé.` }) :
+        h("button", { class: "btn", type: "button", onclick: async () => { try { await majProp(x, p.id, { decision: null, decide_le: null, valeur_retenue: null, confiance_retenue: null, verification: null, motif: null }); closeSheet(); toast("Décision annulée"); } catch (e) { toast(e.message); } } }, "Revenir sur la décision"));
+    return;
+  }
+  openSheet(def ? def.l : p.champ, detail,
+    ph ? h("img", { class: "big-photo", src: blobUrl(ph.asset_id), alt: "" }) : null,
+    h("div", { class: "btns" },
+      h("button", { class: "btn primary", type: "button", onclick: () => { closeSheet(); formDecision(x, p, "confirmee"); } }, "Retenir"),
+      h("button", { class: "btn", type: "button", onclick: () => { closeSheet(); formDecision(x, p, "corrigee"); } }, "Corriger"),
+      h("button", { class: "btn danger", type: "button", onclick: () => { closeSheet(); formDecision(x, p, "rejetee"); } }, "Rejeter")));
+}
+function formDecision(x, p, decision) {
+  const def = champIdf(p.champ);
+  const fields = [];
+  if (decision === "corrigee") fields.push(def.options ? { name: "valeur", label: "Bonne valeur", type: "select", options: def.options.list, value: def.options.list.some((o) => o[0] === p.valeur) ? p.valeur : def.options.list[0][0] } : { name: "valeur", label: "Bonne valeur" + (def.unite ? ` (${def.unite})` : ""), required: true, value: p.valeur });
+  if (decision !== "rejetee") fields.push(
+    { name: "confiance", label: "Confiance retenue", type: "select", options: CONFIANCE.list.filter((c) => c[0] !== "inconnu"), value: p.confiance === "confirme" ? "probable" : p.confiance },
+    { name: "verification", label: "Vérification (obligatoire pour « Confirmé »)", placeholder: "Calibre lu net sur le pont ; catalogue fabricant 1968 p. 12…", hint: "Une reconnaissance visuelle seule reste « probable » ou « supposé »." });
+  else fields.push({ name: "motif", label: "Pourquoi la rejeter", required: true, placeholder: "Le logo ne correspond pas, inscription mal lue…" });
+  openForm({
+    title: decision === "confirmee" ? "Retenir la proposition" : decision === "corrigee" ? "Corriger la proposition" : "Rejeter la proposition",
+    intro: h("p", { class: "note", text: `${def.l} : ${idfValeurTxt(def, p.valeur)} (${ORIGINES.label(p.origine)})` }),
+    fields,
+    submit: decision === "rejetee" ? "Rejeter" : "Valider",
+    danger: decision === "rejetee",
+    onSubmit: async (v) => {
+      const upd = { decision, decide_le: nowISO() };
+      if (decision === "rejetee") upd.motif = v.motif;
+      else {
+        if (v.confiance === "confirme" && !v.verification) throw new Error("Nomme la vérification qui permet « Confirmé », ou choisis « Probable ».");
+        upd.confiance_retenue = v.confiance;
+        upd.verification = v.verification || null;
+        upd.valeur_retenue = decision === "corrigee" ? normaliserValeur(def, v.valeur) : p.valeur;
+        if (upd.valeur_retenue == null) throw new Error("Valeur invalide pour ce champ.");
+      }
+      await majProp(x, p.id, upd);
+      const x2 = byId("identifications", x.id);
+      if (decision !== "rejetee" && x2 && x2.montre_id) { await inscrire(x2); return "Retenue et inscrite sur la fiche"; }
+      return decision === "rejetee" ? "Proposition rejetée" : "Proposition retenue";
+    }
+  });
+}
+async function majProp(x, pid, upd) {
+  const cur = clone((byId("identifications", x.id) || x).propositions || []);
+  const i = cur.findIndex((q) => q.id === pid);
+  if (i < 0) throw new Error("Proposition introuvable.");
+  cur[i] = { ...cur[i], ...upd };
+  await patch("identifications", x.id, { propositions: cur });
+}
+/* Inscrit sur la fiche les propositions retenues ou corrigées qui ne l'ont pas encore été. */
+async function inscrire(x) {
+  const m = byId("montres", x.montre_id);
+  if (!m) throw new Error("La fiche rattachée est introuvable.");
+  const props = clone(x.propositions || []);
+  const aInscrire = props.filter((p) => (p.decision === "confirmee" || p.decision === "corrigee") && !p.inscrite_le);
+  if (!aInscrire.length) return 0;
+  const faits = {};
+  for (const p of aInscrire) {
+    const def = champIdf(p.champ);
+    const arr = faits[p.champ] || clone((m.faits && m.faits[p.champ]) || []);
+    const ph = p.photo_id ? byId("photos", p.photo_id) : null;
+    const note = [p.indices ? "Indices : " + p.indices : null, p.decision === "corrigee" ? `Corrigé : la proposition était « ${idfValeurTxt(def, p.valeur)} »` : null, p.verification ? "Vérification : " + p.verification : null].filter(Boolean).join("\n");
+    arr.push({
+      id: uid(), valeur: p.valeur_retenue, unite: def.unite || null, confiance: p.confiance_retenue,
+      source_type: p.origine === "ia" ? "ia" : "observation",
+      source_ref: `Identification ${x.code} · ${ORIGINES.label(p.origine)}${ph ? " · photo " + PHOTO_SUJETS.label(ph.sujet).toLowerCase() : ""}`,
+      constate_le: (p.propose_le || nowISO()).slice(0, 10), note, saisi_le: nowISO(),
+      identification_id: x.id, proposition_id: p.id
+    });
+    faits[p.champ] = arr;
+    p.inscrite_le = nowISO();
+  }
+  await patch("montres", m.id, { faits });
+  await patch("identifications", x.id, { propositions: props });
+  return aInscrire.length;
+}
+function formRattacher(x) {
+  openForm({
+    title: "Rattacher à une fiche",
+    fields: [
+      { type: "info", text: "Les photos du dossier passent sur la fiche, et chaque proposition retenue ou corrigée devient une attestation avec sa source. Les propositions en attente ou rejetées restent dans le dossier." },
+      { name: "montre_id", label: "Fiche de montre", type: "select", options: [["__new", "Créer une nouvelle fiche"], ...montresActives().map((m) => [m.id, `${m.code} · ${montreLabel(m)}`])], value: x.montre_id || "__new" }
+    ],
+    submit: "Rattacher",
+    onSubmit: async (v) => {
+      let mid = v.montre_id;
+      if (mid === "__new") {
+        mid = uid();
+        const code = nextCode("M-", S.data.montres, 4);
+        await put("montres", mid, { code, intitule: x.intitule, etat_identification: "non_identifiee", finalite: "collection", situation: "en_possession", proprietaire: "moi", faits: {}, cree_le: nowISO(), modifie_le: nowISO(), archive_le: null });
+      }
+      for (const p of idfPhotos(x)) if (p.cible_type !== "montre" || p.cible_id !== mid) await patch("photos", p.id, { cible_type: "montre", cible_id: mid });
+      await patch("identifications", x.id, { montre_id: mid, statut: "rattachee", rattachee_le: nowISO() });
+      const n = await inscrire({ ...byId("identifications", x.id), montre_id: mid });
+      return `Rattachée à ${byId("montres", mid) ? byId("montres", mid).code : "la fiche"}${n ? ` · ${n} attestation(s) inscrite(s)` : ""}`;
+    }
+  });
+}
+function formNonIdentifiee(x) {
+  openForm({
+    title: "Marquer non identifiée",
+    fields: [
+      { type: "info", text: "C'est une issue normale. Le dossier, ses photos et ses indices sont conservés ; tu pourras le rouvrir." },
+      { name: "motif", label: "Ce qui manque pour conclure", type: "textarea", required: true, placeholder: "Mouvement pas encore ouvert, calibre illisible…" }
+    ],
+    submit: "Marquer non identifiée",
+    onSubmit: async (v) => { await patch("identifications", x.id, { statut: "non_identifiee", motif_non_identifiee: v.motif }); return "Dossier marqué non identifié"; }
+  });
+}
+function formAbandon(x) {
+  openForm({
+    title: "Abandonner le dossier", submit: "Abandonner", danger: true,
+    fields: [{ type: "info", text: "Le dossier reste visible, barré dans la liste ; rien n'est effacé." }, { name: "motif", label: "Motif", required: true, placeholder: "Doublon, montre revendue…" }],
+    onSubmit: async (v) => { await patch("identifications", x.id, { statut: "abandonnee", motif_abandon: v.motif }); return "Dossier abandonné"; }
+  });
+}
+
+/* ---------- Analyse via l'appli Claude ---------- */
+function consigneClaude(x, ps) {
+  const indices = (x.indices || []).map((i) => `- ${zoneIdf(i.zone) ? zoneIdf(i.zone).l : i.zone} (${LISIBILITE.label(i.lisibilite).toLowerCase()}) : « ${i.texte_lu} »${i.note ? " — " + i.note : ""}`);
+  const champs = CHAMPS_IDF.map((c) => `- ${c.k} : ${c.l}${c.unite ? " (" + c.unite + ", nombre seul)" : ""}${c.options ? " (une valeur parmi : " + c.options.list.map((o) => o[0]).join(", ") + ")" : ""}`);
+  return [
+    "Tu aides un horloger amateur à identifier une montre ou un mouvement à partir de photos.",
+    "",
+    `Photos jointes, dans l'ordre : ${ps.map((p, n) => `${n + 1} = ${PHOTO_SUJETS.label(p.sujet).toLowerCase()}${p.legende ? " (" + p.legende + ")" : ""}`).join(" ; ")}.`,
+    indices.length ? "Indices déjà relevés à la main :\n" + indices.join("\n") : "Aucun indice relevé à la main pour l'instant.",
+    "",
+    "Règles strictes :",
+    "- Ne propose une valeur que si un indice visible sur les photos la justifie. Ne devine jamais une référence, un numéro ou une date illisible.",
+    "- Pour chaque proposition, décris l'indice exact (texte lu, logo, forme, emplacement) et le numéro de la photo.",
+    "- confiance = \"probable\" si l'indice est direct et lisible (texte gravé ou imprimé), \"suppose\" si c'est une déduction visuelle (forme des ponts, style). Jamais \"confirme\".",
+    "- Distingue ce que tu lis de ce que tu reconnais. Si rien ne permet de conclure, laisse la liste vide.",
+    "- Indique les photos supplémentaires qui permettraient de conclure.",
+    "",
+    "Champs autorisés :",
+    ...champs,
+    "",
+    "Réponds uniquement avec ce JSON, sans texte autour :",
+    '{"propositions":[{"champ":"marque","valeur":"…","confiance":"probable","indices":"…","photo":1}],"photos_a_ajouter":["…"],"remarques":"…"}',
+    "",
+    `(${CONSIGNE_VERSION})`
+  ].join("\n");
+}
+async function idfFichiers(ps) {
+  const out = [];
+  for (const [n, p] of ps.entries()) {
+    const b = await localStore.assets.get(p.asset_id);
+    if (!b) continue;
+    const ext = (b.type || "image/jpeg").split("/")[1].replace("jpeg", "jpg");
+    out.push(new File([b], `${n + 1}-${p.sujet}.${ext}`, { type: b.type || "image/jpeg" }));
+  }
+  return out;
+}
+async function copier(txt) {
+  try { await navigator.clipboard.writeText(txt); return true; }
+  catch {
+    const t = h("textarea", { style: "position:fixed;opacity:0" }, txt); document.body.append(t); t.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch {} t.remove(); return ok;
+  }
+}
+function sheetClaude(x) {
+  const ps = idfPhotos(x);
+  const consigne = consigneClaude(x, ps);
+  let fichiers = null;
+  const etat = h("p", { class: "note", text: "Préparation des photos…" });
+  const btnPartager = h("button", { class: "btn primary", type: "button", disabled: true }, "1. Partager vers Claude");
+  idfFichiers(ps).then((f) => {
+    fichiers = f;
+    const ok = typeof navigator.share === "function" && navigator.canShare && f.length && navigator.canShare({ files: f });
+    btnPartager.disabled = !ok;
+    etat.textContent = ok ? `${f.length} photo(s) prêtes.` : "Ce navigateur ne sait pas partager des photos vers une autre appli. Copie la consigne, puis joins les photos à la main dans Claude.";
+  }, () => { etat.textContent = "Photos illisibles depuis le stockage local."; });
+  btnPartager.addEventListener("click", () => {
+    if (!fichiers) return;
+    copier(consigne);
+    navigator.share({ files: fichiers, text: consigne, title: `${x.code} · ${x.intitule}` })
+      .then(() => toast("Partagé. Colle la réponse de Claude ici ensuite."))
+      .catch((e) => { if (!e || e.name !== "AbortError") toast("Partage impossible : copie la consigne et joins les photos à la main."); });
+  });
+  openSheet("Analyser avec Claude",
+    h("ol", { class: "small", style: "margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px" },
+      h("li", { text: "Partage les photos vers l'appli Claude. La consigne est jointe et copiée dans le presse-papier : si elle n'apparaît pas dans Claude, colle-la." }),
+      h("li", { text: "Envoie le message dans Claude et attends sa réponse." }),
+      h("li", { text: "Copie toute la réponse, reviens ici et touche « Coller la réponse »." })),
+    etat,
+    h("div", { class: "btns" },
+      btnPartager,
+      h("button", { class: "btn", type: "button", onclick: async () => toast((await copier(consigne)) ? "Consigne copiée" : "Copie impossible : sélectionne le texte ci-dessous") }, "Copier la consigne seule"),
+      h("button", { class: "btn", type: "button", onclick: () => { closeSheet(); formReponseClaude(x); } }, "2. Coller la réponse")),
+    h("details", { class: "how" }, h("summary", { text: "Voir la consigne envoyée" }), h("pre", { class: "textblock small mono", style: "margin:8px 0 0" }, consigne)),
+    h("p", { class: "note", text: "Les photos ne quittent ton téléphone que par ce partage, vers l'appli que tu choisis. Horologium n'envoie rien lui-même." }));
+}
+function lireReponseClaude(txt) {
+  let s = String(txt || "").trim();
+  const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fence) s = fence[1].trim();
+  const a = s.indexOf("{"), b = s.lastIndexOf("}");
+  if (a < 0 || b <= a) throw new Error("Aucun bloc JSON trouvé dans la réponse. Demande à Claude de répondre avec le JSON seul.");
+  let data;
+  try { data = JSON.parse(s.slice(a, b + 1)); } catch { throw new Error("Le JSON de la réponse est mal formé. Copie toute la réponse, ou redemande le JSON à Claude."); }
+  if (!data || typeof data !== "object") throw new Error("Réponse inattendue.");
+  const props = [], ecartees = [];
+  for (const r of Array.isArray(data.propositions) ? data.propositions : []) {
+    const def = r && champIdf(String(r.champ || "").trim());
+    if (!def) { ecartees.push(`champ inconnu « ${r && r.champ} »`); continue; }
+    const valeur = normaliserValeur(def, r.valeur);
+    if (valeur == null) { ecartees.push(`${def.l} : valeur vide ou invalide`); continue; }
+    const indices = String(r.indices || "").trim();
+    let confiance = r.confiance === "probable" ? "probable" : "suppose";
+    if (!indices) confiance = "suppose";
+    props.push({ champ: def.k, valeur, confiance, indices: indices || "Aucun indice cité par Claude", photo: Number.isInteger(r.photo) ? r.photo : null, demandee: r.confiance });
+  }
+  const aAjouter = (Array.isArray(data.photos_a_ajouter) ? data.photos_a_ajouter : []).map((v) => String(v).trim()).filter(Boolean).slice(0, 8);
+  return { props, ecartees, photos_a_ajouter: aAjouter, remarques: typeof data.remarques === "string" ? data.remarques.trim().slice(0, 400) : "" };
+}
+function formReponseClaude(x) {
+  openForm({
+    title: "Coller la réponse de Claude",
+    intro: h("p", { class: "note", text: "Colle la réponse entière. Elle est conservée telle quelle, puis découpée en propositions à valider." }),
+    fields: [{ name: "texte", label: "Réponse de Claude", type: "textarea", required: true, placeholder: '{"propositions":[…]}' }],
+    submit: "Lire la réponse",
+    onSubmit: async (v) => {
+      const r = lireReponseClaude(v.texte);
+      const ps = idfPhotos(x);
+      const aid = uid(), quand = nowISO();
+      const cur = clone((byId("identifications", x.id) || x).propositions || []);
+      for (const p of r.props) {
+        const ph = p.photo && ps[p.photo - 1];
+        cur.push({ id: uid(), champ: p.champ, valeur: p.valeur, confiance: p.confiance, indices: p.indices + (p.demandee === "confirme" ? " (Claude avait indiqué « confirmé », ramené à « supposé »)" : ""), origine: "ia", analyse_id: aid, photo_id: ph ? ph.id : null, propose_le: quand, decision: null });
+      }
+      const analyses = clone((byId("identifications", x.id) || x).analyses || []);
+      analyses.push({ id: aid, outil: "Claude (appli), réponse collée", consigne_version: CONSIGNE_VERSION, recu_le: quand, photos_ids: ps.map((p) => p.id), texte_brut: v.texte.slice(0, 20000), nb_propositions: r.props.length, ecartees: r.ecartees, photos_a_ajouter: r.photos_a_ajouter, remarques: r.remarques });
+      await patch("identifications", x.id, { propositions: cur, analyses });
+      return r.props.length ? `${r.props.length} proposition(s) à valider${r.ecartees.length ? ` · ${r.ecartees.length} écartée(s)` : ""}` : "Aucune proposition : Claude n'a pas pu conclure";
+    }
+  });
+}
+function analyseSheet(a) {
+  openSheet(`Analyse du ${fmtDate(a.recu_le)}`,
+    h("dl", { class: "dl" },
+      h("dt", { text: "Outil" }), h("dd", { text: a.outil }),
+      h("dt", { text: "Reçue le" }), h("dd", { text: new Date(a.recu_le).toLocaleString("fr-FR") }),
+      h("dt", { text: "Photos" }), h("dd", { text: String((a.photos_ids || []).length) }),
+      h("dt", { text: "Propositions" }), h("dd", { text: String(a.nb_propositions) }),
+      (a.ecartees || []).length ? [h("dt", { text: "Écartées" }), h("dd", { text: a.ecartees.join(" ; ") })] : null,
+      a.remarques ? [h("dt", { text: "Remarques" }), h("dd", { text: a.remarques })] : null),
+    h("p", { class: "eyebrow", text: "Réponse brute" }),
+    h("pre", { class: "textblock small mono card", style: "margin:0" }, a.texte_brut));
+}
+
 function viewSpace(k) {
   const s = SPACES[k];
   return [s.t, [
@@ -1495,6 +2013,8 @@ function viewPlus() {
   const importInput = h("input", { type: "file", accept: "application/json,.json", id: "import-file", hidden: true });
   importInput.addEventListener("change", () => { const f = importInput.files && importInput.files[0]; importInput.value = ""; if (f) importData(f); });
   return ["Plus", [
+    h("section", null, secHead("Espaces"),
+      h("div", { class: "list" }, rowBtn({ onclick: () => push({ t: "identifier" }), lead: h("span", { class: "thumb-ph" }, icon("scan")), title: "Identifier", sub: "Photos, indices relevés, analyse par ton appli Claude", end: idfEnCours() ? [pill(`${idfEnCours()} en cours`, "accent")] : null }))),
     h("section", null, secHead("Espaces à venir"),
       h("div", { class: "tiles" }, Object.entries(SPACES).map(([k, s]) => h("button", { class: "tile", type: "button", onclick: () => push({ t: "space", id: k }) }, icon(s.ic), s.t, h("span", { class: "muted", text: s.phase }))))),
     standalone ? null : h("section", null, secHead("Installer sur le téléphone"),
@@ -1515,10 +2035,10 @@ function viewPlus() {
         importInput)),
     h("section", null, secHead("Sur cet appareil"),
       h("div", { class: "card" }, h("ul", { style: "margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:.88rem" },
-        h("li", { text: `Montres : ${S.data.montres.length} · restaurations : ${S.data.restaurations.length} · photos : ${S.data.photos.length} · lignes d'argent : ${S.data.depenses.length + S.data.encaissements.length}` }),
+        h("li", { text: `Montres : ${S.data.montres.length} · identifications : ${S.data.identifications.length} · restaurations : ${S.data.restaurations.length} · photos : ${S.data.photos.length} · lignes d'argent : ${S.data.depenses.length + S.data.encaissements.length}` }),
         h("li", { text: S.usage ? `Espace utilisé : ${(S.usage.usage / 1048576).toFixed(1).replace(".", ",")} Mo` + (S.usage.quota ? ` sur ${Math.round(S.usage.quota / 1048576)} Mo disponibles` : "") : "Espace utilisé : inconnu" }),
         h("li", { text: S.persisted === true ? "Stockage protégé : le système ne l'effacera pas pour libérer de la place." : S.persisted === false ? "Stockage non protégé : le système peut l'effacer s'il manque de place. Installer l'application réduit ce risque ; garde des exports." : "Protection du stockage : inconnue." }),
-        h("li", { text: "Rien n'est envoyé sur internet : ni fiches, ni photos, ni montants." }),
+        h("li", { text: "Rien n'est envoyé sur internet : ni fiches, ni photos, ni montants. Seul un partage que tu lances vers ton appli Claude (Identifier) fait sortir des photos." }),
         h("li", { text: "Les photos sont conservées en original. Une photo HEIC illisible ici est convertie en JPEG, et c'est indiqué sur la photo." }))))
   ]];
 }
@@ -1591,7 +2111,7 @@ async function importData(file) {
   openForm({
     title: "Restaurer la sauvegarde", submit: "Remplacer mes données", danger: true,
     fields: [
-      { type: "info", text: `Sauvegarde du ${fmtDate(payload.exporte_le)} : ${n("montres")} montres, ${n("restaurations")} restaurations, ${n("depenses") + n("encaissements")} lignes d'argent, ${nbFichiers} photos.` },
+      { type: "info", text: `Sauvegarde du ${fmtDate(payload.exporte_le)} : ${n("montres")} montres, ${n("restaurations")} restaurations, ${n("depenses") + n("encaissements")} lignes d'argent, ${n("identifications")} identifications, ${nbFichiers} photos.` },
       photosSansFichier ? { type: "info", text: `${photosSansFichier} photo(s) n'ont pas de fichier dans cette sauvegarde : leur fiche sera gardée sans image.` } : { type: "info", text: "" },
       { type: "info", text: "Toutes les données actuelles de ce téléphone seront remplacées. Exporte-les d'abord si tu veux les garder." },
       { name: "ok", label: "J'ai compris que mes données actuelles seront remplacées", type: "check" }
@@ -1604,7 +2124,7 @@ async function importData(file) {
         fichiers.push([id, await (await fetch(url)).blob()]);
       }
       const clean = {};
-      for (const k of ["montres", "restaurations", "depenses", "encaissements", "taux", "photos"]) clean[k] = Array.isArray(d[k]) ? d[k].filter((x) => x && typeof x === "object" && typeof x.id === "string") : [];
+      for (const k of ["montres", "restaurations", "depenses", "encaissements", "taux", "photos", "identifications"]) clean[k] = Array.isArray(d[k]) ? d[k].filter((x) => x && typeof x === "object" && typeof x.id === "string") : [];
       await localStore.replaceAll(clean, fichiers);
       setTimeout(() => location.reload(), 400);
       return "Sauvegarde restaurée";

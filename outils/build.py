@@ -13,6 +13,22 @@ assert '/_blob/' not in src
 rep('''return (e && e.message) || "Erreur inconnue.";''', '''if (code === "quota_exceeded") return "Le téléphone n'a plus assez d'espace pour l'application.";
   return (e && e.message) || "Erreur inconnue.";''')
 rep('"Le stockage n\'est pas disponible dans cette vue : rien ne peut être enregistré. Ouvre l\'application depuis son lien claude.ai en étant connecté."', '"Ce navigateur ne donne pas accès au stockage local (navigation privée ?) : rien ne peut être enregistré."')
+# ---------- Espace Identifier (outils/identifier.js) ----------
+identifier = (base / 'identifier.js').read_text()
+rep('const COLS = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos"];', 'const COLS = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos", "identifications"];')
+rep('["facture", "Facture"], ["autre", "Autre"]]);', '["facture", "Facture"], ["ia", "Analyse IA (proposition)"], ["autre", "Autre"]]);')
+rep('  for (const f of fields) {\n    if (f.type === "info")', '  for (const f of fields.filter(Boolean)) {\n    if (f.type === "info")')
+rep('      else if (cur.t === "taux") [title, content] = viewTaux();', '      else if (cur.t === "taux") [title, content] = viewTaux();\n      else if (cur.t === "identifier") [title, content] = viewIdentifier();\n      else if (cur.t === "idf") [title, content] = viewIdentification(cur.id);')
+rep('"Saisir une recette", h("span", { class: "muted", text: "Argent réellement reçu" })))),',
+    '"Saisir une recette", h("span", { class: "muted", text: "Argent réellement reçu" })),\n'
+    '        h("button", { class: "tile", type: "button", style: "grid-column:1/-1", onclick: () => push({ t: "identifier" }) }, icon("scan"), "Identifier une montre", h("span", { class: "muted", text: idfEnCours() ? `${idfEnCours()} dossier(s) en cours` : "Photos, indices, analyse par Claude" })))),')
+rep('text: "Touchez un champ pour voir ses sources et en ajouter une. Rien n\'est écrasé." })),',
+    'text: "Touchez un champ pour voir ses sources et en ajouter une. Rien n\'est écrasé." }),\n'
+    '      idfsDeMontre(m.id).length ? h("div", { class: "list", style: "margin-top:10px" }, idfsDeMontre(m.id).map((x) => idfRow(x, true))) : null,\n'
+    '      h("div", { class: "btns", style: "margin-top:10px" }, h("button", { class: "btn small", type: "button", onclick: () => formIdentification(m.id) }, icon("scan"), "Identifier avec des photos"))),')
+i = src.index('  identifier: { t: "Identifier"'); j = src.index('\n', i)
+src = src[:i] + src[j+1:]
+rep('function viewSpace(k) {', identifier + '\nfunction viewSpace(k) {')
 # replace viewPlus .. viewTaux
 i = src.index('function viewPlus() {'); j = src.index('function viewTaux() {')
 src = src[:i] + plus.split('function blobToDataURL')[0] + src[j:]
