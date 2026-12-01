@@ -1,0 +1,1420 @@
+<title>Horologium</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Atelier contemporain : fond papier froid, encre graphite, accent bleu des vis bleuies, laiton pour l'argent. Une colonne mobile, barre d'onglets en bas. */
+:root {
+  --bg: #F2F3F1;
+  --surface: #FFFFFF;
+  --surface-2: #E7E9E6;
+  --ink: #17202A;
+  --muted: #586271;
+  --line: #D3D7D3;
+  --accent: #2A4699;
+  --accent-soft: #DDE3F4;
+  --accent-ink: #FFFFFF;
+  --brass: #7D5F16;
+  --ok: #2B7448;
+  --ok-soft: #DCEFE3;
+  --warn: #9A5B00;
+  --warn-soft: #F6E8D2;
+  --bad: #B0281F;
+  --bad-soft: #F7DEDB;
+  --shadow: 0 1px 2px rgba(23,32,42,.06), 0 4px 16px rgba(23,32,42,.06);
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r: 10px;
+  --nav-h: 64px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1217; --surface: #161B22; --surface-2: #1E252E; --ink: #E6E9ED; --muted: #98A2AF;
+    --line: #2A323D; --accent: #8FA7F3; --accent-soft: #1F2A45; --accent-ink: #0E1217; --brass: #D4B46A;
+    --ok: #6CC493; --ok-soft: #173225; --warn: #E2A54C; --warn-soft: #3A2A12; --bad: #F08A80; --bad-soft: #3D1A17;
+    --shadow: 0 1px 2px rgba(0,0,0,.3); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1217; --surface: #161B22; --surface-2: #1E252E; --ink: #E6E9ED; --muted: #98A2AF;
+  --line: #2A323D; --accent: #8FA7F3; --accent-soft: #1F2A45; --accent-ink: #0E1217; --brass: #D4B46A;
+  --ok: #6CC493; --ok-soft: #173225; --warn: #E2A54C; --warn-soft: #3A2A12; --bad: #F08A80; --bad-soft: #3D1A17;
+  --shadow: 0 1px 2px rgba(0,0,0,.3); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.45; -webkit-tap-highlight-color: transparent; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: 1.45rem; font-weight: 700; }
+h2 { font-size: 1.02rem; font-weight: 600; }
+p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.num, .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.num { font-size: .95em; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.eyebrow { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+
+/* Barre du haut */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.topbar-in { display: flex; align-items: center; gap: 8px; min-height: 52px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 720px; margin: 0 auto; }
+.topbar .t { font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand svg { width: 22px; height: 22px; color: var(--accent); }
+
+main { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 24px); display: flex; flex-direction: column; gap: 20px; }
+section { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+/* Barre d'onglets */
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.nav-in { display: grid; grid-template-columns: repeat(5, 1fr); max-width: 720px; margin: 0 auto; height: var(--nav-h); }
+.nav button { background: none; border: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: .7rem; color: var(--muted); cursor: pointer; font-weight: 500; }
+.nav button svg { width: 22px; height: 22px; }
+.nav button[aria-current="page"] { color: var(--accent); }
+.nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+
+/* Composants */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; min-width: 0; }
+.list { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; width: 100%; min-height: 52px; cursor: pointer; }
+.row:first-child { border-top: 0; }
+button.row:active { background: var(--surface-2); }
+.row .grow { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.row .ttl { font-weight: 600; overflow-wrap: anywhere; }
+.row .sub { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.row .end { text-align: right; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.row.struck .ttl, .row.struck .end .num { text-decoration: line-through; color: var(--muted); }
+.row .chev { color: var(--muted); flex-shrink: 0; width: 16px; height: 16px; }
+.empty { padding: 18px 14px; color: var(--muted); font-size: .9rem; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; cursor: pointer; font-size: .92rem; white-space: nowrap; }
+.btn svg { width: 18px; height: 18px; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.danger { color: var(--bad); border-color: var(--bad); background: transparent; }
+.btn.small { min-height: 36px; padding: 0 12px; font-size: .85rem; }
+.btn:disabled { opacity: .55; cursor: default; }
+.btn:focus-visible, .row:focus-visible, .chip-btn:focus-visible, .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); cursor: pointer; text-align: left; min-height: 84px; font-weight: 600; }
+.tile svg { width: 22px; height: 22px; color: var(--accent); }
+.tile .muted { font-weight: 400; font-size: .8rem; }
+.tile:active { background: var(--surface-2); }
+
+.pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; font-size: .74rem; font-weight: 600; background: var(--surface-2); color: var(--ink); white-space: nowrap; }
+.pill.accent { background: var(--accent-soft); color: var(--accent); }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip-btn { min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: .85rem; font-weight: 500; }
+.chip-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.kpi .v { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-size: 1.2rem; font-weight: 500; overflow-wrap: anywhere; }
+.kpi .l { font-size: .78rem; color: var(--muted); }
+.kpi.money .v { color: var(--brass); }
+.kpi.wide { grid-column: 1 / -1; }
+
+.facts { display: flex; flex-direction: column; }
+.fact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 11px 14px; border-top: 1px solid var(--line); background: none; border-left: 0; border-right: 0; border-bottom: 0; text-align: left; width: 100%; cursor: pointer; }
+.fact:first-child { border-top: 0; }
+.fact .k { font-size: .78rem; color: var(--muted); grid-column: 1; }
+.fact .v { font-weight: 600; grid-column: 1; overflow-wrap: anywhere; }
+.fact .v.unknown { color: var(--muted); font-weight: 400; font-style: italic; }
+.fact .c { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.fact .s { grid-column: 1 / -1; font-size: .78rem; color: var(--muted); overflow-wrap: anywhere; }
+
+.banner { border-radius: var(--r); padding: 12px 14px; font-size: .88rem; border: 1px solid var(--line); background: var(--surface-2); }
+.banner.warn { background: var(--warn-soft); border-color: transparent; color: var(--ink); }
+.banner.bad { background: var(--bad-soft); border-color: transparent; }
+.note { font-size: .84rem; color: var(--muted); }
+
+.photos { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+.photo { flex: 0 0 auto; width: 104px; height: 104px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); padding: 0; cursor: pointer; scroll-snap-align: start; position: relative; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo .tag { position: absolute; left: 4px; bottom: 4px; font-size: .65rem; background: rgba(0,0,0,.6); color: #fff; padding: 1px 6px; border-radius: 4px; }
+.photo.add { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--accent); font-size: .78rem; font-weight: 600; border-style: dashed; }
+.photo.add svg { width: 24px; height: 24px; }
+.thumb { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; background: var(--surface-2); flex-shrink: 0; }
+.thumb-ph { width: 44px; height: 44px; border-radius: 6px; background: var(--surface-2); flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.thumb-ph svg { width: 22px; height: 22px; }
+
+.bars { display: flex; flex-direction: column; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; font-size: .88rem; }
+.bar-track { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.bar-fill { height: 100%; background: var(--brass); border-radius: 4px; }
+
+.chrono { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.chrono .big { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-size: 1.7rem; font-weight: 500; }
+.chrono.on { border-color: var(--accent); background: var(--accent-soft); }
+
+.search { width: 100%; min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); padding: 0 16px; }
+details.how { font-size: .85rem; color: var(--muted); }
+details.how summary { cursor: pointer; font-weight: 600; color: var(--ink); min-height: 32px; display: flex; align-items: center; }
+details.how ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.textblock { white-space: pre-wrap; overflow-wrap: anywhere; }
+.dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; font-size: .9rem; }
+.dl dt { color: var(--muted); }
+.dl dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Feuille (formulaires) */
+.sheet-wrap { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; background: rgba(10,14,20,.45); }
+.sheet { background: var(--bg); width: 100%; max-width: 640px; max-height: calc(100% - env(safe-area-inset-top, 0px) - 24px); border-radius: 16px 16px 0 0; display: flex; flex-direction: column; overflow: hidden; }
+.sheet-head { display: flex; align-items: center; gap: 8px; padding: 12px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); background: var(--surface); }
+.sheet-head h2 { flex: 1; min-width: 0; }
+.icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+.icon-btn svg { width: 20px; height: 20px; }
+.sheet-body { overflow-y: auto; padding: 16px max(16px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 14px; }
+.form { display: flex; flex-direction: column; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.field label, .field .lbl { font-size: .82rem; font-weight: 600; }
+.field .hint { font-size: .78rem; color: var(--muted); }
+.field input[type=text], .field input[type=date], .field input[type=number], .field input[type=file], .field select, .field textarea { width: 100%; min-height: 46px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 10px 12px; font-size: 16px; }
+.field textarea { min-height: 88px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus, .search:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.field .with-unit { display: flex; align-items: center; gap: 8px; }
+.field .with-unit input { flex: 1; }
+.field .with-unit span { color: var(--muted); font-family: var(--f-mono); font-size: .9rem; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: .95rem; }
+.check input { width: 22px; height: 22px; accent-color: var(--accent); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-err { color: var(--bad); font-size: .88rem; font-weight: 500; }
+.form-actions { display: flex; gap: 8px; flex-wrap: wrap; position: sticky; bottom: 0; }
+.form-actions .btn.primary { flex: 1; }
+.hist { display: flex; flex-direction: column; gap: 8px; }
+.hist-item { border-left: 3px solid var(--line); padding: 4px 0 4px 10px; font-size: .86rem; }
+.hist-item.on { border-left-color: var(--accent); }
+.big-photo { width: 100%; border-radius: 8px; background: var(--surface-2); }
+
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 12px); z-index: 60; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: .88rem; font-weight: 500; max-width: calc(100% - 32px); }
+.placeholder-phase { font-family: var(--f-mono); font-size: .8rem; color: var(--accent); }
+@media (max-width: 360px) { .tiles, .kpis { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) { .sheet { animation: up .18s ease-out; } @keyframes up { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } } }
+</style>
+
+<header class="topbar"><div class="topbar-in" id="topbar"></div></header>
+<main id="main" aria-live="polite"></main>
+<nav class="nav" aria-label="Espaces"><div class="nav-in" id="nav"></div></nav>
+<div id="sheet-root"></div>
+<div id="toast-root"></div>
+
+<script>
+"use strict";
+/* ---------- Icônes (chemins constants) ---------- */
+const ICONS = {
+  home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
+  wrench: '<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/>',
+  watch: '<circle cx="12" cy="12" r="5.5"/><path d="M12 9.5V12l1.6 1.2"/><path d="M9 6.8 9.6 3h4.8l.6 3.8M9 17.2l.6 3.8h4.8l.6-3.8"/>',
+  coin: '<circle cx="12" cy="12" r="8.5"/><path d="M15 8.6a4 4 0 1 0 0 6.8"/><path d="M7.5 11h6M7.5 13.2h6"/>',
+  grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  chev: '<path d="M9 5l7 7-7 7"/>',
+  camera: '<path d="M4 8.5h3l1.5-2.5h7L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3.5"/>',
+  play: '<path d="M8 5.5v13l10.5-6.5z"/>',
+  stop: '<rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/>',
+  receipt: '<path d="M6 3.5h12v17l-2.5-1.5-2 1.5-1.5-1.2-1.5 1.2-2-1.5L6 20.5z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/>',
+  in: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
+  book: '<path d="M5 4.5h9.5a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h9.5"/>',
+  cap: '<path d="M3 9.5 12 5l9 4.5-9 4.5z"/><path d="M7 11.5v4.5c3 2 7 2 10 0v-4.5"/>',
+  wave: '<path d="M3 12h3l2-5 3 10 3-12 2.5 9 1.5-2H21"/>',
+  scan: '<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3.5"/>',
+  euro: '<path d="M16.5 7a6 6 0 1 0 0 10"/><path d="M5 10.5h8M5 13.5h8"/>',
+  download: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/>',
+  logo: '<circle cx="12" cy="12" r="8.5"/><path d="M12 6.5V12l3.5 2.2"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'
+};
+function icon(name) {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("fill", "none"); s.setAttribute("stroke", "currentColor");
+  s.setAttribute("stroke-width", "1.7"); s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round");
+  s.setAttribute("aria-hidden", "true");
+  s.innerHTML = ICONS[name] || "";
+  return s;
+}
+
+/* ---------- Construction DOM (texte toujours via textContent) ---------- */
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2), v);
+    else if (k === "class") el.className = v;
+    else if (k === "text") el.textContent = v;
+    else if (v === true) el.setAttribute(k, "");
+    else el.setAttribute(k, String(v));
+  }
+  for (const c of kids.flat(Infinity)) {
+    if (c == null || c === false) continue;
+    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+
+/* ---------- Listes fermées ---------- */
+const L = (pairs) => ({ list: pairs, label: (v) => (pairs.find((p) => p[0] === v) || [, v || "—"])[1] });
+const CONFIANCE = L([["confirme", "Confirmé"], ["probable", "Probable"], ["suppose", "Supposé"], ["inconnu", "Inconnu"]]);
+const CONF_CLASS = { confirme: "ok", probable: "accent", suppose: "warn", inconnu: "" };
+const SOURCE_TYPES = L([["observation", "Observation directe"], ["document", "Document technique"], ["web", "Page web"], ["fournisseur", "Fournisseur"], ["facture", "Facture"], ["autre", "Autre"]]);
+const ETAT_ID = L([["non_identifiee", "Non identifiée"], ["partielle", "Partielle"], ["proposee", "Proposée"], ["confirmee", "Confirmée"]]);
+const ETAT_ID_CLASS = { non_identifiee: "", partielle: "warn", proposee: "accent", confirmee: "ok" };
+const FINALITE = L([["collection", "Collection"], ["a_revendre", "À revendre"], ["client", "Client"]]);
+const SITUATION = L([["en_possession", "En possession"], ["confiee", "Confiée par un client"], ["rendue", "Rendue"], ["vendue", "Vendue"], ["cedee", "Cédée"], ["perdue", "Perdue"]]);
+const TECHNO = L([["manuel", "Mécanique à remontage manuel"], ["automatique", "Mécanique automatique"], ["quartz", "Quartz"], ["autre", "Autre"], ["inconnue", "Inconnue"]]);
+const STATUTS = L([["a_diagnostiquer", "À diagnostiquer"], ["devis_a_faire", "Devis à faire"], ["attente_accord", "En attente d'accord"], ["en_cours", "En cours"], ["attente_pieces", "En attente de pièces"], ["terminee", "Terminée"], ["livree", "Livrée"], ["annulee", "Annulée"]]);
+const STATUT_CLASS = { a_diagnostiquer: "warn", devis_a_faire: "warn", attente_accord: "warn", en_cours: "accent", attente_pieces: "warn", terminee: "ok", livree: "ok", annulee: "bad" };
+const FERMES = ["terminee", "livree", "annulee"];
+const ETAPE_CATS = L([["diagnostic", "Diagnostic"], ["demontage", "Démontage"], ["nettoyage", "Nettoyage"], ["reparation", "Réparation"], ["remontage", "Remontage"], ["lubrification", "Lubrification"], ["reglage", "Réglage"], ["boite_verre", "Boîte et verre"], ["controle", "Contrôle"], ["autre", "Autre"]]);
+const ETAPE_STATUTS = L([["a_faire", "À faire"], ["en_cours", "En cours"], ["faite", "Faite"], ["abandonnee", "Abandonnée"]]);
+const ETAPE_CLASS = { a_faire: "", en_cours: "accent", faite: "ok", abandonnee: "bad" };
+const PIECE_ACTIONS = L([["deposee", "Déposée"], ["remplacee", "Remplacée"], ["reparee", "Réparée"], ["conservee", "Conservée"], ["ajoutee", "Ajoutée"]]);
+const PIECE_ORIGINES = L([["achat_dedie", "Achat dédié"], ["stock", "Stock"], ["recuperee", "Récupérée sur une autre montre"]]);
+const COMPOSANTS = L([["ressort_barillet", "Ressort de barillet"], ["verre", "Verre"], ["couronne", "Couronne"], ["tige", "Tige de remontoir"], ["joint", "Joint"], ["balancier", "Balancier"], ["spiral", "Spiral"], ["pierre", "Pierre (rubis)"], ["aiguilles", "Aiguilles"], ["cadran", "Cadran"], ["bracelet", "Bracelet"], ["pile", "Pile"], ["consommable", "Consommable (forfait)"], ["autre", "Autre"]]);
+const DEP_CATS = L([["achat_montre", "Achat de montre"], ["frais_acquisition", "Frais d'acquisition"], ["piece", "Pièce"], ["consommable", "Consommable"], ["outillage", "Outillage"], ["frais_vente", "Frais de vente"], ["envoi", "Envoi"], ["autre", "Autre"]]);
+const ENC_NATURES = L([["vente", "Vente"], ["acompte", "Acompte"], ["solde", "Solde"], ["remboursement", "Remboursement reçu"], ["autre", "Autre"]]);
+const MOYENS = L([["especes", "Espèces"], ["virement", "Virement"], ["carte", "Carte"], ["plateforme", "Plateforme en ligne"], ["autre", "Autre"]]);
+const BASES = L([["ttc", "TTC"], ["ht", "HT"], ["non_precise", "Non précisé"]]);
+const PHOTO_SUJETS = L([["montre", "Montre entière"], ["cadran", "Cadran"], ["fond", "Fond"], ["interieur_fond", "Intérieur du fond"], ["mouvement", "Mouvement"], ["piece", "Pièce isolée"], ["demonte", "Ensemble démonté"], ["justificatif", "Justificatif"], ["autre", "Autre"]]);
+const PHOTO_PHASES = L([["reception", "Réception"], ["avant", "Avant"], ["pendant", "Pendant"], ["apres", "Après"], ["sans_objet", "Sans objet"]]);
+
+const CHAMPS_MONTRE = [
+  { k: "marque", l: "Marque" },
+  { k: "famille", l: "Modèle ou famille" },
+  { k: "reference", l: "Référence du modèle", hint: "Seulement si elle est lisible ou documentée." },
+  { k: "annee", l: "Année ou période", hint: "Une année ou un intervalle, par exemple 1960-1965." },
+  { k: "numero_serie_boite", l: "Numéro de série (boîte)" }
+];
+const CHAMPS_MOUVEMENT = [
+  { k: "calibre_fabricant", l: "Fabricant du calibre" },
+  { k: "calibre_reference", l: "Référence du calibre", hint: "Telle qu'elle est gravée ou écrite par le fabricant." },
+  { k: "technologie", l: "Technologie", options: TECHNO },
+  { k: "frequence", l: "Fréquence", unite: "A/h", numeric: true },
+  { k: "rubis", l: "Rubis", unite: "rubis", numeric: true },
+  { k: "reserve_marche", l: "Réserve de marche", unite: "h", numeric: true },
+  { k: "diametre", l: "Diamètre", unite: "mm", numeric: true },
+  { k: "hauteur", l: "Hauteur", unite: "mm", numeric: true },
+  { k: "numero_mouvement", l: "Numéro du mouvement" },
+  { k: "fonctions", l: "Fonctions", hint: "Par exemple date, chronographe, petite seconde." }
+];
+
+/* ---------- Utilitaires ---------- */
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : "id-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+const nowISO = () => new Date().toISOString();
+function today() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+const clone = (o) => JSON.parse(JSON.stringify(o ?? null));
+const EUR = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
+function fmtMoney(c, cur) {
+  if (c == null || isNaN(c)) return "—";
+  try { return new Intl.NumberFormat("fr-FR", { style: "currency", currency: cur || "EUR" }).format(c / 100); } catch { return EUR.format(c / 100); }
+}
+function fmtMin(m) {
+  m = Math.round(m || 0);
+  if (m < 60) return `${m} min`;
+  const hh = Math.floor(m / 60), mm = m % 60;
+  return mm ? `${hh} h ${String(mm).padStart(2, "0")}` : `${hh} h`;
+}
+function fmtDate(s) {
+  if (!s) return "—";
+  const d = new Date(s.length === 10 ? s + "T12:00:00" : s);
+  if (isNaN(d)) return s;
+  return d.toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" });
+}
+function fmtElapsed(fromISO) {
+  const s = Math.max(0, Math.floor((Date.now() - new Date(fromISO).getTime()) / 1000));
+  const hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
+  return `${hh}:${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
+}
+function parseMoney(str) {
+  if (str == null) return null;
+  const s = String(str).replace(/[\s €]/g, "").replace(",", ".");
+  if (s === "") return null;
+  if (!/^-?\d+(\.\d{1,2})?$/.test(s)) return NaN;
+  return Math.round(parseFloat(s) * 100);
+}
+function parseDecimal(str) {
+  const s = String(str ?? "").replace(/\s/g, "").replace(",", ".");
+  if (s === "") return null;
+  if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
+  return parseFloat(s);
+}
+function parseDuree(str) {
+  const s = String(str ?? "").trim().toLowerCase().replace(/\s/g, "");
+  if (!s) return null;
+  let m;
+  if (/^\d+$/.test(s)) return parseInt(s, 10);
+  if ((m = s.match(/^(\d+)h(\d{1,2})?(min)?$/))) return parseInt(m[1], 10) * 60 + (m[2] ? parseInt(m[2], 10) : 0);
+  if ((m = s.match(/^(\d+):(\d{1,2})$/))) return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+  if ((m = s.match(/^(\d+)min$/))) return parseInt(m[1], 10);
+  return NaN;
+}
+const centsFromInput = (c) => (c == null ? "" : (c / 100).toFixed(2).replace(".", ","));
+const valeurTemps = (min, tauxC) => (tauxC == null ? null : Math.round((min * tauxC) / 60));
+
+/* ---------- État ---------- */
+const COLS = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos"];
+const S = {
+  db: null, assets: null, downloads: null,
+  status: "loading", // loading | ok | absent | error
+  slow: false, error: null, readOnly: false,
+  data: Object.fromEntries(COLS.map((c) => [c, []])),
+  loaded: {},
+  tab: "accueil", stack: [],
+  periode: "mois", atelierFiltre: "ouvertes", montreQ: "", showArchived: false
+};
+const TABS = [
+  ["accueil", "Accueil", "home"], ["atelier", "Atelier", "wrench"], ["catalogue", "Montres", "watch"],
+  ["finances", "Finances", "coin"], ["plus", "Plus", "grid"]
+];
+
+/* ---------- Sélecteurs ---------- */
+const byId = (col, id) => S.data[col].find((x) => x.id === id);
+const montresActives = () => S.data.montres.filter((m) => !m.archive_le);
+const restosActives = () => S.data.restaurations.filter((r) => !r.archive_le);
+const photosDe = (type, id) => S.data.photos.filter((p) => p.cible_type === type && p.cible_id === id && !p.archive_le).sort((a, b) => (a.importee_le || "").localeCompare(b.importee_le || ""));
+function faitRetenu(m, k) { const arr = (m.faits && m.faits[k]) || []; return arr.length ? arr[arr.length - 1] : null; }
+function montreLabel(m) {
+  if (!m) return "Montre introuvable";
+  return m.intitule || m.code;
+}
+function montreSousTitre(m) {
+  const parts = [];
+  const ma = faitRetenu(m, "marque"), fa = faitRetenu(m, "famille"), re = faitRetenu(m, "reference"), ca = faitRetenu(m, "calibre_reference");
+  if (ma && ma.valeur) parts.push(ma.valeur);
+  if (fa && fa.valeur) parts.push(fa.valeur);
+  if (re && re.valeur) parts.push("réf. " + re.valeur);
+  if (ca && ca.valeur) parts.push("cal. " + ca.valeur);
+  return parts.length ? parts.join(" · ") : "Identification à faire";
+}
+function tauxEnVigueur(date) {
+  const d = date || today();
+  return S.data.taux.filter((t) => !t.annulee_le && t.applicable_depuis <= d).sort((a, b) => b.applicable_depuis.localeCompare(a.applicable_depuis) || (b.cree_le || "").localeCompare(a.cree_le || ""))[0] || null;
+}
+function coutsResto(r) {
+  const deps = S.data.depenses.filter((d) => d.restauration_id === r.id && !d.annulee_le);
+  const depTotal = deps.reduce((s, d) => s + (d.montant_centimes || 0), 0);
+  const pieces = (r.pieces || []).filter((p) => !p.annulee_le);
+  const horsAchat = pieces.filter((p) => p.origine !== "achat_dedie");
+  const piecesTotal = horsAchat.reduce((s, p) => s + Math.round((p.quantite || 0) * (p.cout_unitaire_centimes || 0)), 0);
+  const sansDepense = pieces.filter((p) => p.origine === "achat_dedie" && !p.depense_id && (p.cout_unitaire_centimes || 0) > 0).length;
+  const temps = (r.temps || []).filter((t) => !t.annulee_le);
+  const minutes = temps.reduce((s, t) => s + (t.duree_min || 0), 0);
+  let valorise = 0, nonValorise = 0;
+  for (const t of temps) { const v = valeurTemps(t.duree_min, t.taux_centimes); if (v == null) nonValorise += t.duree_min; else valorise += v; }
+  return { depTotal, piecesTotal, decaisse: depTotal + piecesTotal, minutes, valorise, nonValorise, sansDepense, nbDeps: deps.length };
+}
+function inPeriode(dateStr) {
+  if (!dateStr) return false;
+  const t = today();
+  if (S.periode === "mois") return dateStr.slice(0, 7) === t.slice(0, 7);
+  if (S.periode === "annee") return dateStr.slice(0, 4) === t.slice(0, 4);
+  return true;
+}
+function nextCode(prefix, list, width) {
+  let max = 0;
+  const re = new RegExp("^" + prefix.replace(/[-]/g, "\\-") + "(\\d+)$");
+  for (const x of list) { const m = (x.code || "").match(re); if (m) max = Math.max(max, parseInt(m[1], 10)); }
+  return prefix + String(max + 1).padStart(width, "0");
+}
+
+/* ---------- Écritures (une à la fois par document) ---------- */
+const queues = {};
+function errMsg(e) {
+  const code = e && e.code;
+  if (code === "invalid_argument") return "Écriture refusée. Seul le propriétaire de l'application peut modifier ces données.";
+  if (code === "quota_exceeded") return "Le stockage de l'application est plein : " + (e.message || "");
+  if (code === "resource_exhausted" || code === "rate_limited") return "Trop d'écritures d'un coup. Réessaie dans quelques secondes.";
+  if (code === "revoked") return "L'accès au stockage a été retiré pour cette page.";
+  if (code === "unavailable") return "Le stockage ne répond pas pour l'instant. Réessaie dans un moment.";
+  if (code === "too_large") return "Photo trop lourde (20 Mo maximum).";
+  if (code === "unsupported_type") return "Format de photo non accepté. Utilise du JPEG, PNG ou WebP.";
+  return (e && e.message) || "Erreur inconnue.";
+}
+function withQueue(path, fn) {
+  const p = (queues[path] || Promise.resolve()).catch(() => {}).then(fn);
+  queues[path] = p;
+  return p;
+}
+async function put(col, id, data) {
+  if (!S.db) throw new Error("Le stockage n'est pas disponible dans cette vue.");
+  const path = col + "/" + id;
+  try { await withQueue(path, () => S.db.collection(col).doc(id).set(data)); }
+  catch (e) { throw new Error(errMsg(e)); }
+}
+async function patch(col, id, data) {
+  if (!S.db) throw new Error("Le stockage n'est pas disponible dans cette vue.");
+  const path = col + "/" + id;
+  try { await withQueue(path, () => S.db.collection(col).doc(id).update({ ...data, modifie_le: nowISO() })); }
+  catch (e) { throw new Error(errMsg(e)); }
+}
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function toast(msg) {
+  const root = document.getElementById("toast-root");
+  root.replaceChildren(h("div", { class: "toast", role: "status", text: msg }));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => root.replaceChildren(), 2600);
+}
+
+/* ---------- Feuilles et formulaires ---------- */
+let lastFocus = null;
+function closeSheet() {
+  document.getElementById("sheet-root").replaceChildren();
+  document.removeEventListener("keydown", escClose);
+  if (lastFocus && lastFocus.isConnected) lastFocus.focus();
+}
+function escClose(e) { if (e.key === "Escape") closeSheet(); }
+function openSheet(title, ...content) {
+  lastFocus = document.activeElement;
+  const closeBtn = h("button", { class: "icon-btn", type: "button", "aria-label": "Fermer", onclick: closeSheet }, icon("close"));
+  const wrap = h("div", { class: "sheet-wrap", onclick: (e) => { if (e.target === wrap) closeSheet(); } },
+    h("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-label": title },
+      h("div", { class: "sheet-head" }, h("h2", { text: title }), closeBtn),
+      h("div", { class: "sheet-body" }, content)));
+  document.getElementById("sheet-root").replaceChildren(wrap);
+  document.addEventListener("keydown", escClose);
+  setTimeout(() => { const f = wrap.querySelector("input:not([type=checkbox]):not([type=file]), select, textarea"); (f && !matchMedia("(pointer: coarse)").matches ? f : closeBtn).focus(); }, 30);
+}
+let formSeq = 0;
+function opts(list, withEmpty) {
+  const o = [];
+  if (withEmpty) o.push(["", withEmpty]);
+  return o.concat(list);
+}
+function openForm({ title, intro, fields, submit = "Enregistrer", danger = false, onSubmit, extra }) {
+  const key = "f" + (++formSeq);
+  const inputs = {};
+  const form = h("form", { class: "form", novalidate: true });
+  if (intro) form.append(...[].concat(intro));
+  let pair = null;
+  for (const f of fields) {
+    if (f.type === "info") { form.append(h("p", { class: "note", text: f.text })); continue; }
+    const id = `${key}-${f.name}`;
+    let input;
+    if (f.type === "textarea") input = h("textarea", { id, name: f.name, rows: 3 }, f.value ?? "");
+    else if (f.type === "select") {
+      input = h("select", { id, name: f.name }, f.options.map(([v, l]) => h("option", { value: v, disabled: f.disabledValues && f.disabledValues.includes(v) }, l)));
+      input.value = f.value ?? f.options[0][0];
+    } else if (f.type === "check") input = h("input", { id, name: f.name, type: "checkbox" });
+    else if (f.type === "file") input = h("input", { id, name: f.name, type: "file", accept: f.accept || "image/*" });
+    else input = h("input", { id, name: f.name, type: f.type === "date" ? "date" : "text", inputmode: f.inputmode || (f.type === "money" || f.type === "decimal" ? "decimal" : f.type === "duree" ? "text" : undefined), autocomplete: "off", placeholder: f.placeholder, value: f.value ?? "" });
+    if (f.type === "check") input.checked = !!f.value;
+    if (f.type !== "check" && f.type !== "file" && f.type !== "select" && f.type !== "textarea") input.value = f.value ?? "";
+    inputs[f.name] = { f, input };
+    let node;
+    if (f.type === "check") node = h("label", { class: "check", for: id }, input, f.label);
+    else {
+      const ctl = f.unit ? h("div", { class: "with-unit" }, input, h("span", { text: f.unit })) : input;
+      node = h("div", { class: "field" }, h("label", { for: id }, f.label + (f.required ? " *" : "")), ctl, f.hint ? h("span", { class: "hint", text: f.hint }) : null);
+    }
+    if (f.half) {
+      if (pair) { pair.append(node); pair = null; }
+      else { pair = h("div", { class: "two" }, node); form.append(pair); }
+    } else { pair = null; form.append(node); }
+  }
+  const err = h("p", { class: "form-err", role: "alert", hidden: true });
+  const btn = h("button", { class: "btn primary" + (danger ? " danger-solid" : ""), type: "submit" }, submit);
+  if (danger) { btn.className = "btn danger"; btn.style.flex = "1"; }
+  const actions = h("div", { class: "form-actions" }, btn,
+    (extra || []).map((x) => h("button", { class: "btn" + (x.danger ? " danger" : ""), type: "button", onclick: async () => { try { await x.onClick(); } catch (e) { err.textContent = e.message; err.hidden = false; } } }, x.label)));
+  form.append(err, actions);
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    const vals = {};
+    try {
+      for (const [name, { f, input }] of Object.entries(inputs)) {
+        let v;
+        if (f.type === "check") v = input.checked;
+        else if (f.type === "file") v = input.files && input.files[0] ? input.files[0] : null;
+        else v = input.value.trim();
+        if (f.required && (v === "" || v == null)) throw new Error(`« ${f.label} » est obligatoire.`);
+        if (f.type === "money") { v = parseMoney(v); if (Number.isNaN(v)) throw new Error(`« ${f.label} » : montant invalide. Exemple : 12,50`); }
+        if (f.type === "decimal") { v = parseDecimal(v); if (Number.isNaN(v)) throw new Error(`« ${f.label} » : nombre invalide.`); }
+        if (f.type === "duree") { v = parseDuree(v); if (Number.isNaN(v) || (v != null && v <= 0)) throw new Error(`« ${f.label} » : durée invalide. Exemples : 45, 1h30, 1:30`); }
+        if (f.type === "int") { if (v !== "" && !/^\d+$/.test(v)) throw new Error(`« ${f.label} » : nombre entier attendu.`); v = v === "" ? null : parseInt(v, 10); }
+        vals[name] = v;
+      }
+      btn.disabled = true;
+      const msg = await onSubmit(vals);
+      closeSheet();
+      toast(typeof msg === "string" ? msg : "Enregistré");
+    } catch (x) {
+      err.textContent = x.message || String(x);
+      err.hidden = false;
+      btn.disabled = false;
+    }
+  });
+  openSheet(title, form);
+}
+function askCancel(title, what, onCancel) {
+  openForm({
+    title, submit: "Annuler la ligne", danger: true,
+    fields: [
+      { type: "info", text: `${what} La ligne reste visible, barrée, et n'est plus comptée. Rien n'est effacé.` },
+      { name: "motif", label: "Motif de l'annulation", type: "text", required: true, placeholder: "Erreur de saisie, doublon…" }
+    ],
+    onSubmit: async (v) => { await onCancel(v.motif); return "Ligne annulée"; }
+  });
+}
+
+/* ---------- Navigation ---------- */
+function go(tab) {
+  S.tab = tab; S.stack = [];
+  try { if (location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab); } catch {}
+  render(true);
+}
+function push(view) { S.stack.push(view); render(true); }
+function back() { S.stack.pop(); render(true); }
+window.addEventListener("hashchange", () => {
+  const t = location.hash.slice(1);
+  if (TABS.some((x) => x[0] === t) && t !== S.tab) { S.tab = t; S.stack = []; render(true); }
+});
+
+/* ---------- Rendu ---------- */
+let renderPending = false;
+function scheduleRender() {
+  if (renderPending) return;
+  renderPending = true;
+  requestAnimationFrame(() => { renderPending = false; render(false); });
+}
+function render(toTop) {
+  const y = window.scrollY;
+  const top = document.getElementById("topbar");
+  const main = document.getElementById("main");
+  const cur = S.stack[S.stack.length - 1];
+  let title, content;
+  try {
+    if (cur) {
+      if (cur.t === "montre") [title, content] = viewMontre(cur.id);
+      else if (cur.t === "resto") [title, content] = viewResto(cur.id);
+      else if (cur.t === "space") [title, content] = viewSpace(cur.id);
+      else if (cur.t === "taux") [title, content] = viewTaux();
+    } else {
+      [title, content] = ({ accueil: viewAccueil, atelier: viewAtelier, catalogue: viewCatalogue, finances: viewFinances, plus: viewPlus })[S.tab]();
+    }
+  } catch (e) {
+    console.error(e);
+    title = "Erreur"; content = [h("div", { class: "banner bad", text: "Cet écran n'a pas pu s'afficher : " + (e.message || e) })];
+  }
+  top.replaceChildren(
+    cur ? h("button", { class: "icon-btn", type: "button", "aria-label": "Retour", onclick: back }, icon("back"))
+        : h("span", { class: "brand" }, icon("logo")),
+    h("span", { class: "t", text: title }),
+    statusDot() || ""
+  );
+  main.replaceChildren(...[].concat(storageBanner(), content).filter(Boolean));
+  const nav = document.getElementById("nav");
+  nav.replaceChildren(...TABS.map(([k, l, ic]) => h("button", { type: "button", "aria-current": S.tab === k ? "page" : null, onclick: () => go(k) }, icon(ic), l)));
+  window.scrollTo(0, toTop ? 0 : y);
+  tickChronos();
+}
+function statusDot() {
+  if (S.status === "ok" && !S.slow) return null;
+  const label = S.status === "loading" ? (S.slow ? "Lent" : "Chargement") : S.status === "ok" ? "Hors ligne ?" : "Non enregistré";
+  return h("span", { class: "pill " + (S.status === "loading" && !S.slow ? "" : "warn") }, h("span", { class: "dot" }), label);
+}
+function storageBanner() {
+  if (S.status === "absent") return h("div", { class: "banner warn", text: "Le stockage n'est pas disponible dans cette vue : rien ne peut être enregistré. Ouvre l'application depuis son lien claude.ai en étant connecté." });
+  if (S.status === "error") return h("div", { class: "banner bad", text: "Le stockage a renvoyé une erreur : " + (S.error || "") + ". Recharge la page." });
+  if (S.slow && S.status === "loading") return h("div", { class: "banner warn", text: "Les données ne répondent pas encore. Ce qui s'affiche peut être incomplet." });
+  return null;
+}
+function rowBtn({ onclick, lead, title, sub, end, struck }) {
+  return h("button", { class: "row" + (struck ? " struck" : ""), type: "button", onclick },
+    lead, h("span", { class: "grow" }, h("span", { class: "ttl", text: title }), sub ? h("span", { class: "sub", text: sub }) : null),
+    end ? h("span", { class: "end" }, end) : null, chevIcon());
+}
+function chevIcon() { const c = icon("chev"); c.setAttribute("class", "chev"); return c;
+}
+function pill(text, cls) { return h("span", { class: "pill " + (cls || "") }, text); }
+function listOrEmpty(items, emptyText) { return h("div", { class: "list" }, items.length ? items : h("p", { class: "empty", text: emptyText })); }
+function secHead(title, ...actions) { return h("div", { class: "sec-head" }, h("h2", { text: title }), actions.length ? h("div", { class: "btns" }, actions) : null); }
+function addBtn(label, onclick, primary) { return h("button", { class: "btn small" + (primary ? " primary" : ""), type: "button", onclick }, icon("plus"), label); }
+function photoThumb(m) {
+  const p = photosDe("montre", m.id)[0];
+  if (!p) return h("span", { class: "thumb-ph" }, icon("watch"));
+  const img = h("img", { class: "thumb", src: "/_blob/" + p.asset_id, alt: "", loading: "lazy" });
+  img.addEventListener("error", () => img.replaceWith(h("span", { class: "thumb-ph" }, icon("watch"))));
+  return img;
+}
+
+/* ---------- Accueil ---------- */
+function viewAccueil() {
+  const t = today();
+  const ouvertes = restosActives().filter((r) => !FERMES.includes(r.statut)).sort((a, b) => (b.modifie_le || "").localeCompare(a.modifie_le || ""));
+  const chronos = restosActives().filter((r) => r.chrono && r.chrono.debut);
+  const mois = t.slice(0, 7);
+  const depMois = S.data.depenses.filter((d) => !d.annulee_le && (d.survenu_le || "").slice(0, 7) === mois);
+  let minMois = 0, valMois = 0;
+  for (const r of S.data.restaurations) for (const x of r.temps || []) if (!x.annulee_le && (x.survenu_le || "").slice(0, 7) === mois) { minMois += x.duree_min || 0; valMois += valeurTemps(x.duree_min, x.taux_centimes) || 0; }
+  const dateLong = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  return ["Horologium", [
+    h("section", null,
+      h("p", { class: "eyebrow", text: dateLong }),
+      h("h1", { text: ouvertes.length ? `${ouvertes.length} restauration${ouvertes.length > 1 ? "s" : ""} en cours` : "L'établi est libre" })),
+    chronos.map((r) => chronoCard(r, true)),
+    h("section", null,
+      h("div", { class: "tiles" },
+        h("button", { class: "tile", type: "button", onclick: () => formMontre() }, icon("watch"), "Nouvelle montre", h("span", { class: "muted", text: "Fiche, photos, mouvement" })),
+        h("button", { class: "tile", type: "button", onclick: () => formResto() }, icon("wrench"), "Ouvrir une restauration", h("span", { class: "muted", text: "Étapes, pièces, temps" })),
+        h("button", { class: "tile", type: "button", onclick: () => formDepense() }, icon("receipt"), "Saisir une dépense", h("span", { class: "muted", text: "Achat, pièce, outillage" })),
+        h("button", { class: "tile", type: "button", onclick: () => formEncaissement() }, icon("in"), "Saisir une recette", h("span", { class: "muted", text: "Argent réellement reçu" })))),
+    h("section", null,
+      secHead("En cours à l'atelier"),
+      listOrEmpty(ouvertes.slice(0, 6).map(restoRow), "Aucune restauration ouverte. Commence par créer la fiche d'une montre, puis ouvre une restauration.")),
+    h("section", null,
+      secHead("Ce mois-ci"),
+      h("div", { class: "kpis" },
+        kpi("Dépenses", fmtMoney(depMois.reduce((s, d) => s + (d.montant_centimes || 0), 0)), true),
+        kpi("Temps à l'établi", fmtMin(minMois)),
+        kpi("Temps valorisé", fmtMoney(valMois), true, "Au taux figé sur chaque saisie"),
+        kpi("Montres suivies", String(montresActives().length)))),
+    h("section", null,
+      secHead("Dernières mesures"),
+      h("p", { class: "note", text: "Le Timegrapher arrive en phase 2 : les relevés de marche, d'amplitude et d'erreur de repère s'afficheront ici." }))
+  ]];
+}
+function kpi(label, value, money, hint) {
+  return h("div", { class: "kpi" + (money ? " money" : "") }, h("span", { class: "l", text: label }), h("span", { class: "v", text: value }), hint ? h("span", { class: "l", text: hint }) : null);
+}
+
+/* ---------- Montres ---------- */
+function viewCatalogue() {
+  const listBox = h("div");
+  const fill = () => {
+    const q = S.montreQ.toLowerCase();
+    const items = S.data.montres
+      .filter((m) => S.showArchived || !m.archive_le)
+      .filter((m) => !q || [m.code, m.intitule, montreSousTitre(m), m.provenance].join(" ").toLowerCase().includes(q))
+      .sort((a, b) => (b.code || "").localeCompare(a.code || ""));
+    listBox.replaceChildren(listOrEmpty(items.map((m) => rowBtn({
+      onclick: () => push({ t: "montre", id: m.id }),
+      lead: photoThumb(m),
+      title: montreLabel(m),
+      sub: `${m.code} · ${montreSousTitre(m)}`,
+      end: [m.archive_le ? pill("Archivée", "bad") : pill(ETAT_ID.label(m.etat_identification), ETAT_ID_CLASS[m.etat_identification])]
+    })), q ? "Aucune montre ne correspond à cette recherche." : "Aucune montre pour l'instant. Une fiche peut exister sans marque ni calibre connus : l'état « non identifiée » est normal."));
+  };
+  fill();
+  const search = h("input", { class: "search", id: "search-montres", type: "search", placeholder: "Chercher : code, marque, calibre…", value: S.montreQ, "aria-label": "Chercher une montre" });
+  search.addEventListener("input", () => { S.montreQ = search.value; fill(); });
+  const archBtn = h("button", { class: "chip-btn", type: "button", "aria-pressed": S.showArchived ? "true" : "false", onclick: () => { S.showArchived = !S.showArchived; render(false); } }, "Afficher les archivées");
+  return ["Mes montres", [
+    h("section", null, secHead(`${montresActives().length} montre${montresActives().length > 1 ? "s" : ""}`, addBtn("Montre", () => formMontre(), true)), search, h("div", { class: "chips" }, archBtn), listBox),
+    h("p", { class: "note", text: "Le catalogue des modèles recherchés et leurs cotes arrivent en phase 5. Aucune cote n'est affichée sans source." })
+  ]];
+}
+function formMontre(m) {
+  const edit = !!m;
+  openForm({
+    title: edit ? "Modifier la fiche" : "Nouvelle montre",
+    fields: [
+      { name: "intitule", label: "Intitulé", required: true, value: m?.intitule, placeholder: "Montre homme acier, cadran argenté", hint: "Une description libre, même si la montre n'est pas identifiée." },
+      { name: "etat_identification", label: "État de l'identification", type: "select", options: ETAT_ID.list, value: m?.etat_identification || "non_identifiee", half: true },
+      { name: "finalite", label: "Finalité", type: "select", options: FINALITE.list, value: m?.finalite || "collection", half: true, disabledValues: ["client"] },
+      { name: "situation", label: "Situation", type: "select", options: SITUATION.list, value: m?.situation || "en_possession" },
+      { name: "provenance", label: "Provenance", type: "textarea", value: m?.provenance, hint: "Vendeur, lieu, contexte. Le prix d'achat se saisit comme une dépense rattachée." },
+      { name: "etat_general", label: "État général à l'entrée", type: "textarea", value: m?.etat_general }
+    ],
+    onSubmit: async (v) => {
+      if (edit) { await patch("montres", m.id, v); return "Fiche mise à jour"; }
+      const id = uid(), code = nextCode("M-", S.data.montres, 4);
+      await put("montres", id, { code, ...v, proprietaire: "moi", faits: {}, cree_le: nowISO(), modifie_le: nowISO(), archive_le: null });
+      push({ t: "montre", id });
+      return `${code} créée`;
+    }
+  });
+}
+function factRow(m, def) {
+  const f = faitRetenu(m, def.k);
+  const has = f && f.valeur;
+  const val = has ? (def.options ? def.options.label(f.valeur) : f.valeur) + (def.unite && has ? " " + def.unite : "") : (f && f.confiance === "inconnu" ? "Inconnu, à rechercher" : "Non renseigné");
+  const src = f ? `${SOURCE_TYPES.label(f.source_type)}${f.source_ref ? " : " + f.source_ref : ""} · ${fmtDate(f.constate_le)}` : null;
+  return h("button", { class: "fact", type: "button", onclick: () => formFait(m, def) },
+    h("span", { class: "k", text: def.l }),
+    h("span", { class: "v" + (has ? "" : " unknown"), text: val }),
+    h("span", { class: "c" }, f ? pill(CONFIANCE.label(f.confiance), CONF_CLASS[f.confiance]) : null),
+    src ? h("span", { class: "s", text: src }) : null);
+}
+function formFait(m, def) {
+  const arr = ((m.faits && m.faits[def.k]) || []).slice().reverse();
+  const hist = arr.length ? h("div", { class: "hist" }, h("p", { class: "eyebrow", text: "Historique (le plus récent est retenu)" }),
+    arr.map((a, i) => h("div", { class: "hist-item" + (i === 0 ? " on" : "") },
+      h("div", null, h("strong", { text: (a.valeur ? (def.options ? def.options.label(a.valeur) : a.valeur) + (def.unite ? " " + def.unite : "") : "—") + "  " }), pill(CONFIANCE.label(a.confiance), CONF_CLASS[a.confiance])),
+      h("div", { class: "muted", text: `${SOURCE_TYPES.label(a.source_type)}${a.source_ref ? " : " + a.source_ref : ""} · constaté le ${fmtDate(a.constate_le)}` }),
+      a.note ? h("div", { class: "muted", text: a.note }) : null))) : h("p", { class: "note", text: "Aucune attestation pour l'instant." });
+  openForm({
+    title: def.l,
+    intro: [hist, h("p", { class: "eyebrow", text: "Nouvelle attestation" })],
+    fields: [
+      def.options ? { name: "valeur", label: "Valeur", type: "select", options: opts(def.options.list, "Choisir…") }
+        : { name: "valeur", label: "Valeur" + (def.unite ? ` (${def.unite})` : ""), type: def.numeric ? "decimal" : "text", unit: def.unite, hint: def.hint, inputmode: def.numeric ? "decimal" : undefined },
+      { name: "confiance", label: "Confiance", type: "select", options: CONFIANCE.list, value: "suppose", half: true },
+      { name: "constate_le", label: "Constaté le", type: "date", value: today(), required: true, half: true },
+      { name: "source_type", label: "Source", type: "select", options: SOURCE_TYPES.list, value: "observation" },
+      { name: "source_ref", label: "Référence de la source", placeholder: "« Gravé sur le pont de balancier », titre, URL…", hint: "Ne cite qu'une source réellement consultée." },
+      { name: "note", label: "Indice ou doute", type: "textarea" }
+    ],
+    submit: "Ajouter l'attestation",
+    onSubmit: async (v) => {
+      let valeur = v.valeur;
+      if (valeur != null && typeof valeur === "number") valeur = String(valeur).replace(".", ",");
+      if ((valeur == null || valeur === "") && v.confiance !== "inconnu") throw new Error("Saisis une valeur, ou choisis la confiance « Inconnu ».");
+      const att = { id: uid(), valeur: valeur ?? "", unite: def.unite || null, confiance: v.confiance, source_type: v.source_type, source_ref: v.source_ref, constate_le: v.constate_le, note: v.note, saisi_le: nowISO() };
+      const cur = clone((m.faits && m.faits[def.k]) || []);
+      cur.push(att);
+      await patch("montres", m.id, { faits: { [def.k]: cur } });
+      return "Attestation ajoutée";
+    }
+  });
+}
+function viewMontre(id) {
+  const m = byId("montres", id);
+  if (!m) return ["Montre", [h("p", { class: "empty", text: S.status === "loading" ? "Chargement…" : "Cette montre n'existe plus." })]];
+  const restos = restosActives().filter((r) => r.montre_id === m.id).sort((a, b) => (b.recue_le || "").localeCompare(a.recue_le || ""));
+  const deps = S.data.depenses.filter((d) => d.montre_id === m.id).sort((a, b) => (b.survenu_le || "").localeCompare(a.survenu_le || ""));
+  const encs = S.data.encaissements.filter((d) => d.montre_id === m.id);
+  const depTot = deps.filter((d) => !d.annulee_le).reduce((s, d) => s + d.montant_centimes, 0);
+  const encTot = encs.filter((d) => !d.annulee_le).reduce((s, d) => s + d.montant_centimes, 0);
+  let tempsVal = 0, tempsMin = 0;
+  for (const r of restos) { const c = coutsResto(r); tempsVal += c.valorise; tempsMin += c.minutes; }
+  return [m.code, [
+    h("section", null,
+      h("p", { class: "eyebrow mono", text: m.code + (m.archive_le ? " · archivée" : "") }),
+      h("h1", { text: m.intitule }),
+      h("div", { class: "chips" }, pill(ETAT_ID.label(m.etat_identification), ETAT_ID_CLASS[m.etat_identification]), pill(FINALITE.label(m.finalite)), pill(SITUATION.label(m.situation))),
+      h("div", { class: "btns" }, h("button", { class: "btn small", type: "button", onclick: () => formMontre(m) }, "Modifier la fiche"))),
+    photoStrip("montre", m.id),
+    h("section", null, secHead("Identification"),
+      h("div", { class: "list facts" }, CHAMPS_MONTRE.map((d) => factRow(m, d))),
+      h("p", { class: "note", text: "Touchez un champ pour voir ses sources et en ajouter une. Rien n'est écrasé." })),
+    h("section", null, secHead("Mouvement"),
+      h("div", { class: "list facts" }, CHAMPS_MOUVEMENT.map((d) => factRow(m, d))),
+      h("p", { class: "note", text: "Le mouvement est rattaché à cette montre. Un calibre saisi de mémoire reste « supposé » tant qu'aucun document ne le confirme." })),
+    h("section", null, secHead("Restaurations", addBtn("Ouvrir", () => formResto(m.id))),
+      listOrEmpty(restos.map(restoRow), "Aucune restauration pour cette montre.")),
+    h("section", null, secHead("Argent", addBtn("Dépense", () => formDepense({ montre_id: m.id }))),
+      h("div", { class: "kpis" }, kpi("Dépensé pour cette montre", fmtMoney(depTot), true), kpi("Encaissé", fmtMoney(encTot), true),
+        kpi("Temps passé", fmtMin(tempsMin)), kpi("Temps valorisé", fmtMoney(tempsVal), true)),
+      deps.length ? h("div", { class: "list" }, deps.map(depRow)) : null,
+      h("p", { class: "note", text: "Le prix d'achat et les frais d'acquisition sont des dépenses rattachées à la montre, jamais un champ de la fiche." })),
+    (m.provenance || m.etat_general) ? h("section", null, secHead("Notes d'entrée"),
+      h("div", { class: "card" }, h("dl", { class: "dl" },
+        m.provenance ? [h("dt", { text: "Provenance" }), h("dd", { class: "textblock", text: m.provenance })] : null,
+        m.etat_general ? [h("dt", { text: "État général" }), h("dd", { class: "textblock", text: m.etat_general })] : null))) : null,
+    h("section", null,
+      h("p", { class: "note", text: `Créée le ${fmtDate(m.cree_le)} · modifiée le ${fmtDate(m.modifie_le)}` }),
+      h("div", { class: "btns" }, m.archive_le
+        ? h("button", { class: "btn small", type: "button", onclick: async () => { try { await patch("montres", m.id, { archive_le: null }); toast("Montre désarchivée"); } catch (e) { toast(e.message); } } }, "Désarchiver")
+        : h("button", { class: "btn small danger", type: "button", onclick: () => openForm({
+            title: "Archiver la montre", submit: "Archiver", danger: true,
+            fields: [{ type: "info", text: "La fiche sort de la liste mais reste consultable avec « Afficher les archivées ». Ses restaurations, photos et dépenses sont conservées." }],
+            onSubmit: async () => { await patch("montres", m.id, { archive_le: nowISO() }); back(); return "Montre archivée"; }
+          }) }, "Archiver")))
+  ]];
+}
+
+/* ---------- Photos ---------- */
+function photoStrip(type, id, phaseDefault) {
+  const ps = photosDe(type, id);
+  return h("section", null,
+    secHead(`Photos${ps.length ? " (" + ps.length + ")" : ""}`),
+    h("div", { class: "photos" },
+      ps.map((p) => {
+        const img = h("img", { src: "/_blob/" + p.asset_id, alt: p.legende || PHOTO_SUJETS.label(p.sujet), loading: "lazy" });
+        return h("button", { class: "photo", type: "button", onclick: () => photoSheet(p), "aria-label": "Voir la photo" }, img, h("span", { class: "tag", text: PHOTO_PHASES.label(p.phase) }));
+      }),
+      S.assets ? h("button", { class: "photo add", type: "button", onclick: () => formPhoto(type, id, phaseDefault) }, icon("camera"), "Ajouter") : null),
+    !S.assets && S.status !== "loading" ? h("p", { class: "note", text: "L'ajout de photos n'est pas disponible dans cette vue." }) : null);
+}
+function photoSheet(p) {
+  lastFocus = document.activeElement;
+  const img = h("img", { class: "big-photo", src: "/_blob/" + p.asset_id, alt: p.legende || "" });
+  img.addEventListener("error", () => img.replaceWith(h("p", { class: "banner", text: "Image introuvable ou non accessible depuis cette vue." })));
+  openSheet(PHOTO_SUJETS.label(p.sujet), img,
+    h("dl", { class: "dl" },
+      h("dt", { text: "Phase" }), h("dd", { text: PHOTO_PHASES.label(p.phase) }),
+      p.legende ? [h("dt", { text: "Légende" }), h("dd", { text: p.legende })] : null,
+      h("dt", { text: "Importée le" }), h("dd", { text: fmtDate(p.importee_le) }),
+      h("dt", { text: "Fichier" }), h("dd", { class: "small", text: `${p.nom_fichier || "—"} · ${p.largeur_px || "?"}×${p.hauteur_px || "?"} px · ${Math.round((p.taille_octets || 0) / 1024)} Ko${p.reencodee ? " · converti en JPEG" : ""}` }),
+      p.empreinte_sha256 ? [h("dt", { text: "SHA-256" }), h("dd", { class: "mono small", text: p.empreinte_sha256.slice(0, 16) + "…" })] : null),
+    h("button", { class: "btn danger", type: "button", onclick: async () => { try { await patch("photos", p.id, { archive_le: nowISO() }); closeSheet(); toast("Photo retirée de la fiche"); } catch (e) { toast(e.message); } } }, "Retirer de la fiche"),
+    h("p", { class: "note", text: "Retirer masque la photo ; le fichier original reste conservé." }));
+}
+async function sha256Hex(blob) {
+  try { const buf = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer()); return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
+  catch { return null; }
+}
+async function imageSize(blob) {
+  try { const b = await createImageBitmap(blob); const r = { w: b.width, h: b.height }; b.close && b.close(); return r; } catch { return { w: null, h: null }; }
+}
+async function toJpeg(file) {
+  let bmp;
+  try { bmp = await createImageBitmap(file); } catch { throw new Error("Ce format de photo ne peut pas être lu ici (HEIC ?). Choisis « Plus compatible » dans les réglages de l'appareil photo, ou exporte en JPEG."); }
+  const max = 4096, k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return await new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error("Conversion impossible."))), "image/jpeg", 0.92));
+}
+function formPhoto(type, id, phaseDefault) {
+  openForm({
+    title: "Ajouter une photo",
+    fields: [
+      { name: "fichier", label: "Photo", type: "file", required: true, hint: "Prends la photo ou choisis-la dans ta galerie. L'original est conservé tel quel." },
+      { name: "sujet", label: "Sujet", type: "select", options: PHOTO_SUJETS.list, value: type === "depense" ? "justificatif" : "montre", half: true },
+      { name: "phase", label: "Phase", type: "select", options: PHOTO_PHASES.list, value: phaseDefault || (type === "restauration" ? "avant" : "reception"), half: true },
+      { name: "legende", label: "Légende" }
+    ],
+    submit: "Envoyer",
+    onSubmit: async (v) => { await uploadPhoto(v.fichier, { cible_type: type, cible_id: id, sujet: v.sujet, phase: v.phase, legende: v.legende }); return "Photo enregistrée"; }
+  });
+}
+async function uploadPhoto(file, meta) {
+  if (!S.assets) throw new Error("L'envoi de photos n'est pas disponible dans cette vue.");
+  if (!file) throw new Error("Choisis une photo.");
+  const accepted = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+  let blob = file, reenc = false;
+  if (!accepted.includes(file.type) || file.size > 20 * 1024 * 1024) { blob = await toJpeg(file); reenc = true; }
+  const [sha, size] = await Promise.all([sha256Hex(file), imageSize(blob)]);
+  if (sha && S.data.photos.some((p) => p.empreinte_sha256 === sha && p.cible_id === meta.cible_id && !p.archive_le)) throw new Error("Cette photo est déjà rattachée ici.");
+  let r;
+  try { r = await S.assets.upload(blob, blob.type ? undefined : { type: "image/jpeg" }); } catch (e) { throw new Error(errMsg(e)); }
+  const pid = uid();
+  await put("photos", pid, { asset_id: r.id, ...meta, type_mime: r.contentType, taille_octets: r.sizeBytes, largeur_px: size.w, hauteur_px: size.h, empreinte_sha256: sha, nom_fichier: file.name || null, reencodee: reenc, importee_le: nowISO(), statut_envoi: "confirme", archive_le: null });
+  return pid;
+}
+
+/* ---------- Atelier ---------- */
+function restoRow(r) {
+  const m = byId("montres", r.montre_id);
+  const c = coutsResto(r);
+  return rowBtn({
+    onclick: () => push({ t: "resto", id: r.id }),
+    title: `${r.code} · ${montreLabel(m)}`,
+    sub: `${fmtMin(c.minutes)} · ${fmtMoney(c.decaisse)} décaissés${r.chrono && r.chrono.debut ? " · chrono en marche" : ""}`,
+    end: [pill(STATUTS.label(r.statut), STATUT_CLASS[r.statut])]
+  });
+}
+function viewAtelier() {
+  const all = restosActives().sort((a, b) => (b.code || "").localeCompare(a.code || ""));
+  const f = S.atelierFiltre;
+  const items = all.filter((r) => f === "toutes" || (f === "ouvertes" ? !FERMES.includes(r.statut) : FERMES.includes(r.statut)));
+  const chip = (k, l) => h("button", { class: "chip-btn", type: "button", "aria-pressed": f === k ? "true" : "false", onclick: () => { S.atelierFiltre = k; render(false); } }, l);
+  return ["Atelier", [
+    h("section", null,
+      secHead("Restaurations", addBtn("Restauration", () => formResto(), true)),
+      h("div", { class: "chips" }, chip("ouvertes", "En cours"), chip("fermees", "Terminées"), chip("toutes", "Toutes")),
+      listOrEmpty(items.map(restoRow), f === "ouvertes" ? "Aucune restauration en cours." : "Rien ici pour l'instant.")),
+    h("p", { class: "note", text: "Phase 1 : restaurations personnelles uniquement. Clients, devis et factures viendront avec le premier client." })
+  ]];
+}
+function formResto(montreId) {
+  const ms = montresActives();
+  if (!ms.length) {
+    openForm({ title: "Ouvrir une restauration", fields: [{ type: "info", text: "Une restauration se rattache à une montre. Crée d'abord sa fiche." }], submit: "Créer la fiche de la montre", onSubmit: async () => { setTimeout(() => formMontre(), 50); return "Crée d'abord la montre"; } });
+    return;
+  }
+  const t = tauxEnVigueur(today());
+  openForm({
+    title: "Ouvrir une restauration",
+    fields: [
+      { name: "montre_id", label: "Montre", type: "select", required: true, options: ms.map((m) => [m.id, `${m.code} · ${montreLabel(m)}`]), value: montreId || ms[0].id },
+      { name: "type", label: "Type", type: "select", options: [["personnel", "Personnel"], ["achat_revente", "Achat-revente (plus tard)"], ["client", "Client (plus tard)"]], value: "personnel", disabledValues: ["achat_revente", "client"], half: true },
+      { name: "recue_le", label: "Début", type: "date", value: today(), required: true, half: true },
+      { name: "etat_reception", label: "État constaté avant intervention", type: "textarea" },
+      { name: "diagnostic_initial", label: "Diagnostic initial", type: "textarea" },
+      { name: "travaux_demandes", label: "Travaux prévus", type: "textarea" },
+      { type: "info", text: t ? `Taux horaire copié dans le dossier : ${fmtMoney(t.montant_centimes)}/h (${t.base || "brut"}, en vigueur depuis le ${fmtDate(t.applicable_depuis)}). Une hausse future ne revalorisera pas ce dossier.` : "Aucun taux horaire n'est défini : le temps sera enregistré sans valorisation. Ajoute un taux dans Plus › Taux horaire." }
+    ],
+    submit: "Ouvrir le dossier",
+    onSubmit: async (v) => {
+      const year = (v.recue_le || today()).slice(0, 4);
+      const code = nextCode(`R-${year}-`, S.data.restaurations, 3);
+      const id = uid();
+      const taux = tauxEnVigueur(v.recue_le);
+      await put("restaurations", id, {
+        code, montre_id: v.montre_id, type: "personnel", statut: "a_diagnostiquer",
+        recue_le: v.recue_le, terminee_le: null, livree_le: null,
+        etat_reception: v.etat_reception, diagnostic_initial: v.diagnostic_initial, travaux_demandes: v.travaux_demandes, travaux_realises: "",
+        taux_horaire: taux ? { centimes: taux.montant_centimes, devise: taux.devise || "EUR", taux_id: taux.id } : null,
+        historique: [{ de: null, vers: "a_diagnostiquer", le: nowISO(), note: "Ouverture du dossier" }],
+        etapes: [], temps: [], pieces: [], chrono: null,
+        cree_le: nowISO(), modifie_le: nowISO(), archive_le: null
+      });
+      push({ t: "resto", id });
+      return `${code} ouvert`;
+    }
+  });
+}
+function chronoCard(r, withTitle) {
+  const on = r.chrono && r.chrono.debut;
+  const m = byId("montres", r.montre_id);
+  return h("div", { class: "card chrono" + (on ? " on" : "") },
+    h("div", null,
+      h("p", { class: "eyebrow", text: withTitle ? `Chrono · ${r.code} · ${montreLabel(m)}` : on ? "Chrono en marche" : "Chrono" }),
+      h("p", { class: "big", "data-since": on ? r.chrono.debut : null, text: on ? fmtElapsed(r.chrono.debut) : "0:00:00" })),
+    on ? h("button", { class: "btn primary", type: "button", onclick: () => stopChrono(r) }, icon("stop"), "Arrêter")
+       : h("button", { class: "btn primary", type: "button", onclick: async () => { try { await patch("restaurations", r.id, { chrono: { debut: nowISO() } }); toast("Chrono démarré"); } catch (e) { toast(e.message); } } }, icon("play"), "Démarrer"));
+}
+function tickChronos() { document.querySelectorAll("[data-since]").forEach((el) => { el.textContent = fmtElapsed(el.getAttribute("data-since")); }); }
+setInterval(tickChronos, 1000);
+function etapeOptions(r) { return opts((r.etapes || []).slice().sort((a, b) => a.ordre - b.ordre).map((e) => [e.id, `${e.ordre}. ${e.intitule}`]), "Sans étape"); }
+function stopChrono(r) {
+  const debut = r.chrono.debut, fin = nowISO();
+  const minutes = Math.max(1, Math.round((new Date(fin) - new Date(debut)) / 60000));
+  openForm({
+    title: "Enregistrer le temps",
+    fields: [
+      { type: "info", text: `Chrono démarré à ${new Date(debut).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}, mesuré : ${fmtMin(minutes)}.` },
+      { name: "duree", label: "Durée retenue", type: "duree", value: String(minutes), required: true, hint: "En minutes, ou 1h30. Corrige si tu as fait une pause." },
+      { name: "etape_id", label: "Étape", type: "select", options: etapeOptions(r) },
+      { name: "note", label: "Note" }
+    ],
+    submit: "Enregistrer",
+    extra: [{ label: "Jeter ce chrono", danger: true, onClick: async () => { await patch("restaurations", r.id, { chrono: null }); closeSheet(); toast("Chrono arrêté sans enregistrement"); } }],
+    onSubmit: async (v) => {
+      const fresh = byId("restaurations", r.id);
+      const entry = { id: uid(), etape_id: v.etape_id || null, survenu_le: debut.slice(0, 10) === fin.slice(0, 10) ? today() : today(), duree_min: v.duree, mode_saisie: v.duree === minutes ? "chronometre" : "chronometre_corrige", chrono_debut: debut, chrono_fin: fin, duree_mesuree_min: minutes, taux_centimes: fresh.taux_horaire ? fresh.taux_horaire.centimes : null, devise: fresh.taux_horaire ? fresh.taux_horaire.devise : "EUR", note: v.note, saisi_le: nowISO(), annulee_le: null };
+      await patch("restaurations", r.id, { temps: [...(fresh.temps || []), entry], chrono: null });
+      return `${fmtMin(v.duree)} enregistrées`;
+    }
+  });
+}
+function formTemps(r) {
+  openForm({
+    title: "Saisir du temps",
+    fields: [
+      { name: "duree", label: "Durée", type: "duree", required: true, placeholder: "45 ou 1h30", half: true },
+      { name: "survenu_le", label: "Date", type: "date", value: today(), required: true, half: true },
+      { name: "etape_id", label: "Étape", type: "select", options: etapeOptions(r) },
+      { name: "note", label: "Note" },
+      { type: "info", text: r.taux_horaire ? `Valorisé au taux du dossier : ${fmtMoney(r.taux_horaire.centimes)}/h.` : "Ce dossier n'a pas de taux horaire : le temps ne sera pas valorisé." }
+    ],
+    onSubmit: async (v) => {
+      const fresh = byId("restaurations", r.id);
+      const entry = { id: uid(), etape_id: v.etape_id || null, survenu_le: v.survenu_le, duree_min: v.duree, mode_saisie: "manuelle", taux_centimes: fresh.taux_horaire ? fresh.taux_horaire.centimes : null, devise: fresh.taux_horaire ? fresh.taux_horaire.devise : "EUR", note: v.note, saisi_le: nowISO(), annulee_le: null };
+      await patch("restaurations", r.id, { temps: [...(fresh.temps || []), entry] });
+      return "Temps enregistré";
+    }
+  });
+}
+function formEtape(r, e) {
+  const nextOrdre = (r.etapes || []).reduce((mx, x) => Math.max(mx, x.ordre || 0), 0) + 1;
+  openForm({
+    title: e ? `Étape ${e.ordre}` : "Nouvelle étape",
+    fields: [
+      { name: "intitule", label: "Intitulé", required: true, value: e?.intitule, placeholder: "Démontage du mouvement" },
+      { name: "categorie", label: "Catégorie", type: "select", options: ETAPE_CATS.list, value: e?.categorie || "demontage", half: true },
+      { name: "statut", label: "Statut", type: "select", options: ETAPE_STATUTS.list, value: e?.statut || "a_faire", half: true },
+      { name: "ordre", label: "Ordre", type: "int", value: String(e?.ordre ?? nextOrdre), inputmode: "numeric" },
+      { name: "notes", label: "Constats, difficultés", type: "textarea", value: e?.notes }
+    ],
+    onSubmit: async (v) => {
+      const fresh = byId("restaurations", r.id);
+      const list = clone(fresh.etapes || []);
+      if (e) { const i = list.findIndex((x) => x.id === e.id); list[i] = { ...list[i], ...v, ordre: v.ordre ?? list[i].ordre, modifie_le: nowISO() }; }
+      else list.push({ id: uid(), ...v, ordre: v.ordre ?? nextOrdre, cree_le: nowISO() });
+      await patch("restaurations", r.id, { etapes: list });
+      return e ? "Étape mise à jour" : "Étape ajoutée";
+    }
+  });
+}
+function formPiece(r) {
+  openForm({
+    title: "Pièce ou consommable",
+    fields: [
+      { name: "designation", label: "Désignation", required: true, placeholder: "Ressort de barillet" },
+      { name: "type_composant", label: "Type", type: "select", options: COMPOSANTS.list, value: "autre", half: true },
+      { name: "action", label: "Action", type: "select", options: PIECE_ACTIONS.list, value: "remplacee", half: true },
+      { name: "quantite", label: "Quantité", type: "decimal", value: "1", required: true, half: true },
+      { name: "unite", label: "Unité", value: "pièce", half: true },
+      { name: "cout_unitaire", label: "Coût unitaire (€)", type: "money", placeholder: "0,00", hint: "Figé à la saisie. Laisse vide pour une pièce conservée sans coût.", half: true },
+      { name: "origine", label: "Origine", type: "select", options: PIECE_ORIGINES.list, value: "achat_dedie", half: true },
+      { name: "depense_id", label: "Dépense qui l'a payée", type: "select", options: opts(S.data.depenses.filter((d) => !d.annulee_le).sort((a, b) => (b.survenu_le || "").localeCompare(a.survenu_le || "")).slice(0, 50).map((d) => [d.id, `${fmtDate(d.survenu_le)} · ${d.libelle} · ${fmtMoney(d.montant_centimes)}`]), "Aucune"), hint: "Pour une pièce achetée exprès : son coût est compté via cette dépense, pas deux fois." },
+      { name: "fabricant", label: "Fabricant", half: true },
+      { name: "reference_fabricant", label: "Réf. fabricant", half: true, hint: "Jamais inventée." },
+      { name: "fournisseur", label: "Fournisseur", half: true },
+      { name: "reference_fournisseur", label: "Réf. fournisseur", half: true },
+      { name: "etape_id", label: "Étape", type: "select", options: etapeOptions(r) }
+    ],
+    onSubmit: async (v) => {
+      if (v.quantite == null || v.quantite <= 0) throw new Error("La quantité doit être positive.");
+      const fresh = byId("restaurations", r.id);
+      const p = { id: uid(), ...v, cout_unitaire: undefined, cout_unitaire_centimes: v.cout_unitaire ?? 0, devise: "EUR", depense_id: v.depense_id || null, etape_id: v.etape_id || null, saisi_le: nowISO(), annulee_le: null };
+      delete p.cout_unitaire;
+      await patch("restaurations", r.id, { pieces: [...(fresh.pieces || []), p] });
+      return "Pièce ajoutée";
+    }
+  });
+}
+function formStatut(r) {
+  openForm({
+    title: "Changer le statut",
+    fields: [
+      { name: "statut", label: "Nouveau statut", type: "select", options: STATUTS.list, value: r.statut },
+      { name: "date", label: "Date", type: "date", value: today(), required: true },
+      { name: "note", label: "Note" }
+    ],
+    onSubmit: async (v) => {
+      if (v.statut === r.statut) throw new Error("Choisis un statut différent.");
+      const fresh = byId("restaurations", r.id);
+      const p = { statut: v.statut, historique: [...(fresh.historique || []), { de: fresh.statut, vers: v.statut, le: nowISO(), date: v.date, note: v.note }] };
+      if (v.statut === "terminee" && !fresh.terminee_le) p.terminee_le = v.date;
+      if (v.statut === "livree" && !fresh.livree_le) p.livree_le = v.date;
+      await patch("restaurations", r.id, p);
+      return "Statut : " + STATUTS.label(v.statut);
+    }
+  });
+}
+function formDossier(r) {
+  openForm({
+    title: "Dossier technique",
+    fields: [
+      { name: "etat_reception", label: "État constaté avant intervention", type: "textarea", value: r.etat_reception },
+      { name: "diagnostic_initial", label: "Diagnostic initial", type: "textarea", value: r.diagnostic_initial },
+      { name: "travaux_demandes", label: "Travaux prévus", type: "textarea", value: r.travaux_demandes },
+      { name: "travaux_realises", label: "Travaux réalisés", type: "textarea", value: r.travaux_realises, hint: "À remplir à la clôture." }
+    ],
+    onSubmit: async (v) => { await patch("restaurations", r.id, v); return "Dossier mis à jour"; }
+  });
+}
+function cancelInArray(r, field, itemId, label) {
+  askCancel("Annuler " + label, "", async (motif) => {
+    const fresh = byId("restaurations", r.id);
+    const arr = clone(fresh[field] || []).map((x) => (x.id === itemId ? { ...x, annulee_le: nowISO(), motif_annulation: motif } : x));
+    await patch("restaurations", r.id, { [field]: arr });
+  });
+}
+function viewResto(id) {
+  const r = byId("restaurations", id);
+  if (!r) return ["Restauration", [h("p", { class: "empty", text: S.status === "loading" ? "Chargement…" : "Ce dossier n'existe plus." })]];
+  const m = byId("montres", r.montre_id);
+  const c = coutsResto(r);
+  const etapes = (r.etapes || []).slice().sort((a, b) => a.ordre - b.ordre);
+  const etapeNom = (eid) => { const e = etapes.find((x) => x.id === eid); return e ? `${e.ordre}. ${e.intitule}` : null; };
+  const minParEtape = {};
+  for (const t of r.temps || []) if (!t.annulee_le && t.etape_id) minParEtape[t.etape_id] = (minParEtape[t.etape_id] || 0) + t.duree_min;
+  const temps = (r.temps || []).slice().sort((a, b) => (b.survenu_le || "").localeCompare(a.survenu_le || "") || (b.saisi_le || "").localeCompare(a.saisi_le || ""));
+  const deps = S.data.depenses.filter((d) => d.restauration_id === r.id).sort((a, b) => (b.survenu_le || "").localeCompare(a.survenu_le || ""));
+  return [r.code, [
+    h("section", null,
+      h("p", { class: "eyebrow mono", text: `${r.code} · Personnel` }),
+      h("h1", { text: montreLabel(m) }),
+      h("div", { class: "chips" }, pill(STATUTS.label(r.statut), STATUT_CLASS[r.statut]), pill("Début " + fmtDate(r.recue_le)), r.terminee_le ? pill("Terminée " + fmtDate(r.terminee_le)) : null),
+      h("div", { class: "btns" },
+        h("button", { class: "btn small", type: "button", onclick: () => formStatut(r) }, "Changer le statut"),
+        m ? h("button", { class: "btn small", type: "button", onclick: () => push({ t: "montre", id: m.id }) }, "Fiche de la montre") : null)),
+    chronoCard(r, false),
+    h("section", null, secHead("Coûts du dossier"),
+      h("div", { class: "kpis" },
+        kpi("Coût décaissé", fmtMoney(c.decaisse), true, `${fmtMoney(c.depTotal)} de dépenses + ${fmtMoney(c.piecesTotal)} de pièces hors achat`),
+        kpi("Temps passé", fmtMin(c.minutes)),
+        kpi("Temps valorisé", fmtMoney(c.valorise), true, r.taux_horaire ? `Taux du dossier ${fmtMoney(r.taux_horaire.centimes)}/h` : "Pas de taux dans ce dossier"),
+        kpi("Coût avec main-d'œuvre", fmtMoney(c.decaisse + c.valorise), true)),
+      c.sansDepense ? h("div", { class: "banner warn", text: `${c.sansDepense} pièce${c.sansDepense > 1 ? "s" : ""} « achat dédié » sans dépense rattachée : saisis la dépense correspondante pour qu'elle soit comptée.` }) : null,
+      c.nonValorise ? h("p", { class: "note", text: `${fmtMin(c.nonValorise)} saisies sans taux horaire ne sont pas valorisées.` }) : null),
+    h("section", null, secHead("Étapes", addBtn("Étape", () => formEtape(r))),
+      listOrEmpty(etapes.map((e) => rowBtn({ onclick: () => formEtape(r, e), title: `${e.ordre}. ${e.intitule}`, sub: [ETAPE_CATS.label(e.categorie), minParEtape[e.id] ? fmtMin(minParEtape[e.id]) : null, e.notes].filter(Boolean).join(" · "), end: [pill(ETAPE_STATUTS.label(e.statut), ETAPE_CLASS[e.statut])] })), "Aucune étape. Exemple : diagnostic, démontage, nettoyage…")),
+    h("section", null, secHead("Temps", addBtn("Temps", () => formTemps(r))),
+      listOrEmpty(temps.map((t) => rowBtn({
+        struck: !!t.annulee_le,
+        onclick: () => t.annulee_le ? toast("Ligne annulée : " + (t.motif_annulation || "")) : cancelInArray(r, "temps", t.id, "ce temps"),
+        title: fmtMin(t.duree_min) + (t.mode_saisie !== "manuelle" ? " · chrono" + (t.mode_saisie === "chronometre_corrige" ? " corrigé" : "") : ""),
+        sub: [fmtDate(t.survenu_le), etapeNom(t.etape_id), t.note, t.annulee_le ? "Annulée : " + t.motif_annulation : null].filter(Boolean).join(" · "),
+        end: [h("span", { class: "num", text: t.taux_centimes != null ? fmtMoney(valeurTemps(t.duree_min, t.taux_centimes)) : "non valorisé" })]
+      })), "Aucun temps saisi. Lance le chrono ou saisis une durée.")),
+    h("section", null, secHead("Pièces", addBtn("Pièce", () => formPiece(r))),
+      listOrEmpty((r.pieces || []).map((p) => rowBtn({
+        struck: !!p.annulee_le,
+        onclick: () => p.annulee_le ? toast("Ligne annulée : " + (p.motif_annulation || "")) : cancelInArray(r, "pieces", p.id, "cette pièce"),
+        title: p.designation,
+        sub: [PIECE_ACTIONS.label(p.action), `${String(p.quantite).replace(".", ",")} ${p.unite || ""}`.trim(), PIECE_ORIGINES.label(p.origine), p.reference_fabricant ? "réf. " + p.reference_fabricant : null, p.annulee_le ? "Annulée : " + p.motif_annulation : null].filter(Boolean).join(" · "),
+        end: [h("span", { class: "num", text: fmtMoney(Math.round((p.quantite || 0) * (p.cout_unitaire_centimes || 0))) }), p.origine === "achat_dedie" ? h("span", { class: "small muted", text: p.depense_id ? "via dépense" : "dépense ?" }) : null]
+      })), "Aucune pièce. Les consommables se saisissent en forfait (type « Consommable »).")),
+    photoStrip("restauration", r.id, "pendant"),
+    h("section", null, secHead("Dépenses rattachées", addBtn("Dépense", () => formDepense({ restauration_id: r.id, montre_id: r.montre_id }))),
+      listOrEmpty(deps.map(depRow), "Aucune dépense rattachée à ce dossier.")),
+    h("section", null, secHead("Dossier technique", h("button", { class: "btn small", type: "button", onclick: () => formDossier(r) }, "Modifier")),
+      h("div", { class: "card" }, h("dl", { class: "dl" },
+        [["État avant intervention", r.etat_reception], ["Diagnostic initial", r.diagnostic_initial], ["Travaux prévus", r.travaux_demandes], ["Travaux réalisés", r.travaux_realises]]
+          .map(([k, v]) => [h("dt", { text: k }), h("dd", { class: "textblock" + (v ? "" : " muted"), text: v || "—" })])))),
+    h("section", null, secHead("Historique des statuts"),
+      h("div", { class: "hist" }, (r.historique || []).slice().reverse().map((x, i) => h("div", { class: "hist-item" + (i === 0 ? " on" : "") },
+        h("strong", { text: STATUTS.label(x.vers) }), h("span", { class: "muted", text: ` · ${fmtDate(x.date || x.le)}${x.note ? " · " + x.note : ""}` })))))
+  ]];
+}
+
+/* ---------- Finances ---------- */
+function depRow(d) {
+  const m = d.montre_id ? byId("montres", d.montre_id) : null;
+  return rowBtn({
+    struck: !!d.annulee_le,
+    onclick: () => moneySheet("depense", d),
+    title: d.libelle,
+    sub: [fmtDate(d.survenu_le), DEP_CATS.label(d.categorie), m ? m.code : null, d.payee ? null : "à régler", d.annulee_le ? "annulée" : null].filter(Boolean).join(" · "),
+    end: [h("span", { class: "num", text: "−" + fmtMoney(d.montant_centimes, d.devise) }), !d.payee && !d.annulee_le ? pill("À régler", "warn") : null]
+  });
+}
+function encRow(e) {
+  return rowBtn({
+    struck: !!e.annulee_le,
+    onclick: () => moneySheet("encaissement", e),
+    title: e.libelle || ENC_NATURES.label(e.nature),
+    sub: [fmtDate(e.survenu_le), ENC_NATURES.label(e.nature), MOYENS.label(e.moyen), e.annulee_le ? "annulée" : null].filter(Boolean).join(" · "),
+    end: [h("span", { class: "num", text: (e.montant_centimes >= 0 ? "+" : "") + fmtMoney(e.montant_centimes, e.devise) })]
+  });
+}
+function restoOptions() { return opts(restosActives().sort((a, b) => (b.code || "").localeCompare(a.code || "")).map((r) => [r.id, `${r.code} · ${montreLabel(byId("montres", r.montre_id))}`]), "Aucune"); }
+function montreOptions() { return opts(montresActives().map((m) => [m.id, `${m.code} · ${montreLabel(m)}`]), "Aucune"); }
+function formDepense(pre) {
+  pre = pre || {};
+  openForm({
+    title: "Saisir une dépense",
+    fields: [
+      { name: "libelle", label: "Libellé", required: true, placeholder: "Jeu de tournevis, ressort…" },
+      { name: "montant", label: "Montant (€)", type: "money", required: true, placeholder: "0,00", half: true },
+      { name: "survenu_le", label: "Date", type: "date", value: today(), required: true, half: true },
+      { name: "categorie", label: "Catégorie", type: "select", options: DEP_CATS.list, value: pre.restauration_id ? "piece" : "outillage", half: true },
+      { name: "base_fiscale", label: "Montant", type: "select", options: BASES.list, value: "ttc", half: true },
+      { name: "payee", label: "Déjà payée", type: "check", value: true },
+      { name: "fournisseur", label: "Fournisseur ou vendeur" },
+      { name: "montre_id", label: "Montre", type: "select", options: montreOptions(), value: pre.montre_id || "", half: true },
+      { name: "restauration_id", label: "Restauration", type: "select", options: restoOptions(), value: pre.restauration_id || "", half: true },
+      { name: "justificatif", label: "Justificatif (photo)", type: "file", hint: "Facultatif : ticket, facture, capture." },
+      { name: "note", label: "Note", type: "textarea" }
+    ],
+    onSubmit: async (v) => {
+      if (v.montant <= 0) throw new Error("Le montant d'une dépense doit être positif.");
+      const id = uid();
+      await put("depenses", id, {
+        libelle: v.libelle, montant_centimes: v.montant, devise: "EUR", base_fiscale: v.base_fiscale, tva_centimes: null,
+        survenu_le: v.survenu_le, categorie: v.categorie, payee: v.payee, fournisseur: v.fournisseur,
+        montre_id: v.montre_id || null, restauration_id: v.restauration_id || null, note: v.note,
+        annulee_le: null, motif_annulation: null, cree_le: nowISO(), modifie_le: nowISO()
+      });
+      if (v.justificatif) {
+        try { const pid = await uploadPhoto(v.justificatif, { cible_type: "depense", cible_id: id, sujet: "justificatif", phase: "sans_objet", legende: v.libelle }); await patch("depenses", id, { justificatif_photo_id: pid }); }
+        catch (e) { return "Dépense enregistrée, mais pas la photo : " + e.message; }
+      }
+      return "Dépense enregistrée";
+    }
+  });
+}
+function formEncaissement(pre) {
+  pre = pre || {};
+  openForm({
+    title: "Saisir une recette",
+    fields: [
+      { type: "info", text: "Uniquement l'argent réellement reçu. Un remboursement se saisit en positif, il est compté comme une rentrée." },
+      { name: "libelle", label: "Libellé", placeholder: "Vente d'une montre, remboursement…" },
+      { name: "montant", label: "Montant (€)", type: "money", required: true, placeholder: "0,00", half: true },
+      { name: "survenu_le", label: "Date", type: "date", value: today(), required: true, half: true },
+      { name: "nature", label: "Nature", type: "select", options: ENC_NATURES.list, value: "vente", half: true },
+      { name: "moyen", label: "Moyen", type: "select", options: MOYENS.list, value: "virement", half: true },
+      { name: "base_fiscale", label: "Montant", type: "select", options: BASES.list, value: "ttc" },
+      { name: "montre_id", label: "Montre", type: "select", options: montreOptions(), value: pre.montre_id || "", half: true },
+      { name: "restauration_id", label: "Restauration", type: "select", options: restoOptions(), value: pre.restauration_id || "", half: true },
+      { name: "note", label: "Note", type: "textarea" }
+    ],
+    onSubmit: async (v) => {
+      if (v.montant <= 0) throw new Error("Saisis un montant positif.");
+      await put("encaissements", uid(), {
+        libelle: v.libelle, montant_centimes: v.montant, devise: "EUR", base_fiscale: v.base_fiscale, survenu_le: v.survenu_le,
+        nature: v.nature, moyen: v.moyen, montre_id: v.montre_id || null, restauration_id: v.restauration_id || null, note: v.note,
+        annulee_le: null, motif_annulation: null, cree_le: nowISO(), modifie_le: nowISO()
+      });
+      return "Recette enregistrée";
+    }
+  });
+}
+function moneySheet(kind, x) {
+  const col = kind === "depense" ? "depenses" : "encaissements";
+  const m = x.montre_id ? byId("montres", x.montre_id) : null;
+  const r = x.restauration_id ? byId("restaurations", x.restauration_id) : null;
+  const ph = x.justificatif_photo_id ? byId("photos", x.justificatif_photo_id) : null;
+  const rows = [
+    ["Montant", `${fmtMoney(x.montant_centimes, x.devise)} ${BASES.label(x.base_fiscale)}`],
+    ["Date", fmtDate(x.survenu_le)],
+    kind === "depense" ? ["Catégorie", DEP_CATS.label(x.categorie)] : ["Nature", ENC_NATURES.label(x.nature)],
+    kind === "depense" ? ["Réglée", x.payee ? "Oui" : "Non, à régler"] : ["Moyen", MOYENS.label(x.moyen)],
+    x.fournisseur ? ["Fournisseur", x.fournisseur] : null,
+    m ? ["Montre", `${m.code} · ${montreLabel(m)}`] : null,
+    r ? ["Restauration", r.code] : null,
+    x.note ? ["Note", x.note] : null,
+    ["Saisie le", fmtDate(x.cree_le)],
+    x.annulee_le ? ["Annulée le", `${fmtDate(x.annulee_le)} · ${x.motif_annulation || ""}`] : null
+  ].filter(Boolean);
+  const img = ph ? h("img", { class: "big-photo", src: "/_blob/" + ph.asset_id, alt: "Justificatif" }) : null;
+  openSheet(x.libelle || (kind === "depense" ? "Dépense" : "Recette"),
+    h("dl", { class: "dl" }, rows.map(([k, v]) => [h("dt", { text: k }), h("dd", { class: "textblock", text: v })])),
+    img,
+    x.annulee_le ? null : h("div", { class: "btns" },
+      kind === "depense" && !x.payee ? h("button", { class: "btn primary", type: "button", onclick: async () => { try { await patch(col, x.id, { payee: true, payee_le: today() }); closeSheet(); toast("Marquée comme payée"); } catch (e) { toast(e.message); } } }, "Marquer payée") : null,
+      kind === "depense" && !ph && S.assets ? h("button", { class: "btn", type: "button", onclick: () => { closeSheet(); openForm({ title: "Ajouter le justificatif", fields: [{ name: "f", label: "Photo", type: "file", required: true }], onSubmit: async (v) => { const pid = await uploadPhoto(v.f, { cible_type: "depense", cible_id: x.id, sujet: "justificatif", phase: "sans_objet", legende: x.libelle }); await patch(col, x.id, { justificatif_photo_id: pid }); return "Justificatif ajouté"; } }); } }, "Ajouter le justificatif") : null,
+      h("button", { class: "btn danger", type: "button", onclick: () => { closeSheet(); askCancel("Annuler la ligne", "Une erreur se corrige en annulant la ligne puis en la saisissant à nouveau.", async (motif) => { await patch(col, x.id, { annulee_le: nowISO(), motif_annulation: motif }); }); } }, "Annuler la ligne")));
+}
+function viewFinances() {
+  const deps = S.data.depenses.filter((d) => inPeriode(d.survenu_le));
+  const encs = S.data.encaissements.filter((e) => inPeriode(e.survenu_le));
+  const actD = deps.filter((d) => !d.annulee_le), actE = encs.filter((e) => !e.annulee_le);
+  const paye = actD.filter((d) => d.payee).reduce((s, d) => s + d.montant_centimes, 0);
+  const aRegler = actD.filter((d) => !d.payee).reduce((s, d) => s + d.montant_centimes, 0);
+  const encaisse = actE.reduce((s, e) => s + e.montant_centimes, 0);
+  let minutes = 0, valorise = 0;
+  for (const r of S.data.restaurations) for (const t of r.temps || []) if (!t.annulee_le && inPeriode(t.survenu_le)) { minutes += t.duree_min || 0; valorise += valeurTemps(t.duree_min, t.taux_centimes) || 0; }
+  const parCat = {};
+  for (const d of actD) parCat[d.categorie] = (parCat[d.categorie] || 0) + d.montant_centimes;
+  const cats = Object.entries(parCat).sort((a, b) => b[1] - a[1]);
+  const maxCat = cats.length ? cats[0][1] : 1;
+  const bases = new Set([...actD, ...actE].map((x) => x.base_fiscale));
+  const journal = [...deps.map((d) => ({ k: "d", d: d.survenu_le, x: d })), ...encs.map((e) => ({ k: "e", d: e.survenu_le, x: e }))]
+    .sort((a, b) => (b.d || "").localeCompare(a.d || "") || (b.x.cree_le || "").localeCompare(a.x.cree_le || ""));
+  const chip = (k, l) => h("button", { class: "chip-btn", type: "button", "aria-pressed": S.periode === k ? "true" : "false", onclick: () => { S.periode = k; render(false); } }, l);
+  const periodeLabel = { mois: new Date().toLocaleDateString("fr-FR", { month: "long", year: "numeric" }), annee: "Année " + today().slice(0, 4), tout: "Depuis le début" }[S.periode];
+  return ["Finances", [
+    h("section", null,
+      h("div", { class: "chips" }, chip("mois", "Ce mois"), chip("annee", "Cette année"), chip("tout", "Tout")),
+      h("p", { class: "eyebrow", text: periodeLabel })),
+    h("section", null,
+      h("div", { class: "kpis" },
+        kpi("Dépenses payées", fmtMoney(paye), true),
+        kpi("Commandé, à régler", fmtMoney(aRegler), true),
+        kpi("Recettes encaissées", fmtMoney(encaisse), true),
+        kpi("Solde de trésorerie", fmtMoney(encaisse - paye), true, "Encaissé − dépenses payées"),
+        h("div", { class: "kpi wide" }, h("span", { class: "l", text: "Temps à l'établi (à part, ce n'est pas de l'argent sorti)" }), h("span", { class: "v", text: `${fmtMin(minutes)} · ${fmtMoney(valorise)}` }), h("span", { class: "l", text: "Valorisé au taux figé sur chaque saisie" }))),
+      bases.size > 1 ? h("p", { class: "banner warn", text: "Cette période mélange des montants TTC, HT ou non précisés : les totaux les additionnent tels quels." }) : null,
+      h("div", { class: "btns" }, addBtn("Dépense", () => formDepense(), true), addBtn("Recette", () => formEncaissement()))),
+    cats.length ? h("section", null, secHead("Dépenses par catégorie"),
+      h("div", { class: "card bars" }, cats.map(([k, v]) => h("div", { class: "bar-row" },
+        h("span", { text: DEP_CATS.label(k) }), h("span", { class: "num", text: fmtMoney(v) }),
+        h("div", { class: "bar-track" }, h("div", { class: "bar-fill", style: `width:${Math.max(2, Math.round((v / maxCat) * 100))}%` })))))) : null,
+    h("section", null, secHead("Journal"),
+      listOrEmpty(journal.map((j) => (j.k === "d" ? depRow(j.x) : encRow(j.x))), "Aucun mouvement sur cette période.")),
+    h("details", { class: "how" }, h("summary", { text: "Comment ces chiffres sont calculés" }),
+      h("ul", null,
+        h("li", { text: "Dépenses payées : somme des dépenses non annulées marquées payées, datées dans la période." }),
+        h("li", { text: "À régler : dépenses non annulées pas encore payées." }),
+        h("li", { text: "Recettes : argent réellement reçu, lignes non annulées." }),
+        h("li", { text: "Solde de trésorerie = recettes − dépenses payées. Ce n'est ni un bénéfice ni une marge." }),
+        h("li", { text: "Coût d'un dossier = dépenses rattachées + pièces venant du stock ou récupérées. Une pièce « achat dédié » est comptée par sa dépense, jamais deux fois." }),
+        h("li", { text: "Temps valorisé = minutes ÷ 60 × taux figé sur la ligne. Il reste séparé de l'argent réellement sorti." }),
+        h("li", { text: "Une ligne annulée reste visible, barrée, et sort des totaux. Rien n'est effacé." }),
+        h("li", { text: "Indicateurs de suivi personnel, pas une comptabilité certifiée. Tout est en euros (H4)." })))
+  ]];
+}
+
+/* ---------- Plus, espaces à venir, réglages ---------- */
+const SPACES = {
+  identifier: { t: "Identifier", ic: "scan", phase: "Phase 4", intro: "Prendre ou importer une photo de la montre, du cadran, du fond ou du mouvement, et recevoir des propositions d'identification.", items: ["Propositions avec niveau de confiance et indices visibles", "Confirmer, corriger ou rejeter chaque proposition", "État « non identifié » plutôt qu'une réponse forcée", "Photos complémentaires suggérées (intérieur du fond, marquages)", "Rattachement direct à la fiche de la montre"] },
+  timegrapher: { t: "Timegrapher", ic: "wave", phase: "Phase 2", intro: "Saisir à la main les relevés d'un timegrapher externe et comparer avant et après restauration.", items: ["Marche (s/j), amplitude (°), erreur de repère (ms), fréquence (A/h)", "Angle de levée toujours visible", "Sessions multi-positions : cadran haut, cadran bas, couronne bas…", "Données brutes conservées, jamais lissées", "Comparaison avant/après seulement si les conditions sont comparables"] },
+  documentation: { t: "Documentation", ic: "book", phase: "Phase 3", intro: "Bibliothèque de manuels, vues éclatées et procédures, toujours avec leur source.", items: ["Fiches calibre", "Procédures en étapes cochables", "Source, édition et date de chaque document", "Procédure constructeur, source tierce ou conseil générique clairement distingués"] },
+  academie: { t: "Académie", ic: "cap", phase: "Phase 6", intro: "Exercices courts pour apprendre à reconnaître pièces, calibres et défauts.", items: ["Reconnaître une pièce sur photo", "Remettre les étapes d'un démontage dans l'ordre", "Interpréter des relevés de timegrapher", "Corrigés sourcés, suivi des acquis, révision rapide"] }
+};
+function viewSpace(k) {
+  const s = SPACES[k];
+  return [s.t, [
+    h("section", null, h("p", { class: "placeholder-phase", text: s.phase + " · pas encore construit" }), h("h1", { text: s.t }), h("p", { text: s.intro })),
+    h("section", null, secHead("Prévu"), h("div", { class: "card" }, h("ul", { style: "margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px" }, s.items.map((i) => h("li", { text: i }))))),
+    h("p", { class: "note", text: "Rien n'est simulé ici : cet espace s'ouvrira quand il fonctionnera réellement." })
+  ]];
+}
+function viewPlus() {
+  const t = tauxEnVigueur();
+  return ["Plus", [
+    h("section", null, secHead("Espaces à venir"),
+      h("div", { class: "tiles" }, Object.entries(SPACES).map(([k, s]) => h("button", { class: "tile", type: "button", onclick: () => push({ t: "space", id: k }) }, icon(s.ic), s.t, h("span", { class: "muted", text: s.phase }))))),
+    h("section", null, secHead("Réglages"),
+      h("div", { class: "list" },
+        rowBtn({ onclick: () => push({ t: "taux" }), title: "Taux horaire", sub: t ? `${fmtMoney(t.montant_centimes)}/h ${t.base || ""} depuis le ${fmtDate(t.applicable_depuis)}` : "Aucun taux défini", end: null }),
+        S.downloads ? rowBtn({ onclick: exportData, title: "Exporter mes données", sub: "Un fichier JSON avec toutes les fiches, dossiers et lignes d'argent" }) : null)),
+    h("section", null, secHead("À propos de cette V1"),
+      h("div", { class: "card" }, h("ul", { style: "margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:.88rem" },
+        h("li", { text: "Les données sont enregistrées dans le stockage de cette application Claude, privé : seul toi peux les lire et les modifier." }),
+        h("li", { text: "Les photos sont conservées en original. Les photos HEIC illisibles ici sont converties en JPEG, et c'est indiqué sur la photo." }),
+        h("li", { text: "Pas d'installation sur l'écran d'accueil ni de mode hors ligne dans cette V1 : ce sera la version React (PWA)." }),
+        h("li", { text: `Montres : ${S.data.montres.length} · restaurations : ${S.data.restaurations.length} · photos : ${S.data.photos.length} · lignes d'argent : ${S.data.depenses.length + S.data.encaissements.length}` }))))
+  ]];
+}
+function viewTaux() {
+  const list = S.data.taux.slice().sort((a, b) => b.applicable_depuis.localeCompare(a.applicable_depuis));
+  const cur = tauxEnVigueur();
+  return ["Taux horaire", [
+    h("section", null,
+      h("p", { class: "eyebrow", text: "En vigueur aujourd'hui" }),
+      h("h1", { class: "num", text: cur ? `${fmtMoney(cur.montant_centimes)}/h` : "Aucun taux" }),
+      h("p", { class: "note", text: "Chaque hausse est une nouvelle ligne datée. Une restauration copie le taux en vigueur à son ouverture : une hausse ne revalorise jamais le temps déjà passé." })),
+    h("section", null, secHead("Historique", addBtn("Nouveau taux", formTaux, true)),
+      list.length ? h("div", { class: "hist" }, list.map((t) => h("div", { class: "hist-item card" + (cur && t.id === cur.id ? " on" : "") },
+        h("div", null, h("strong", { class: "num", text: `${fmtMoney(t.montant_centimes)}/h ` }), h("span", { class: "muted", text: `${t.base || ""} · depuis le ${fmtDate(t.applicable_depuis)}` })),
+        t.motif ? h("div", { text: t.motif }) : null,
+        t.calcul ? h("div", { class: "muted small", text: "Calcul : " + t.calcul }) : null,
+        t.source ? h("div", { class: "muted small", text: "Source : " + t.source }) : null))) : h("p", { class: "empty", text: "Aucun taux. Ajoute ton taux de départ." }))
+  ]];
+}
+function formTaux() {
+  openForm({
+    title: "Nouveau taux horaire",
+    fields: [
+      { name: "montant", label: "Montant par heure (€)", type: "money", required: true, half: true },
+      { name: "applicable_depuis", label: "Applicable depuis", type: "date", value: today(), required: true, half: true },
+      { name: "base", label: "Base", type: "select", options: [["brut", "Brut (coût salarié)"], ["net", "Net"], ["facture", "Tarif facturé"]], value: "brut" },
+      { name: "motif", label: "Motif", placeholder: "Après 10 révisions" },
+      { name: "calcul", label: "Calcul", type: "textarea" },
+      { name: "source", label: "Source" }
+    ],
+    onSubmit: async (v) => {
+      if (v.montant <= 0) throw new Error("Le taux doit être positif.");
+      await put("taux", uid(), { montant_centimes: v.montant, devise: "EUR", base: v.base, applicable_depuis: v.applicable_depuis, motif: v.motif, calcul: v.calcul, source: v.source, cree_le: nowISO() });
+      return "Taux ajouté";
+    }
+  });
+}
+async function exportData() {
+  try {
+    const payload = { application: "Horologium V1", exporte_le: nowISO(), donnees: S.data };
+    await S.downloads.save({ filename: `horologium-export-${today()}.json`, data: JSON.stringify(payload, null, 2) });
+  } catch (e) {
+    if (e && (e.code === "dismissed" || e.code === "cancelled" || e.code === "denied")) return;
+    toast("Export impossible : " + ((e && e.message) || "erreur inconnue"));
+  }
+}
+
+/* ---------- Démarrage ---------- */
+async function boot() {
+  const h0 = location.hash.slice(1);
+  if (TABS.some((x) => x[0] === h0)) S.tab = h0;
+  render(true);
+  const c = window.claude;
+  if (!c || typeof c.use !== "function") { S.status = "absent"; render(false); return; }
+  const slowTimer = setTimeout(() => { if (S.status === "loading") { S.slow = true; render(false); } }, 10000);
+  let db, assets, downloads;
+  try { [db, assets, downloads] = await Promise.all([c.use("db"), c.use("assets").catch(() => null), c.use("downloads").catch(() => null)]); }
+  catch { db = null; }
+  S.assets = assets; S.downloads = downloads;
+  if (!db) { clearTimeout(slowTimer); S.status = "absent"; render(false); return; }
+  S.db = db;
+  for (const col of COLS) {
+    db.collection(col).onSnapshot((snap) => {
+      S.data[col] = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
+      if (!snap.metadata.fromCache) S.loaded[col] = true;
+      if (COLS.every((k) => S.loaded[k]) && S.status === "loading") { S.status = "ok"; S.slow = false; clearTimeout(slowTimer); }
+      scheduleRender();
+    }, (e) => {
+      clearTimeout(slowTimer);
+      S.status = "error"; S.error = errMsg(e);
+      scheduleRender();
+    });
+  }
+}
+boot();
+</script>
