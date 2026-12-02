@@ -60,6 +60,13 @@ PAGES = {
     "Omega Electroquartz": "Omega Electroquartz",
     "MoonSwatch": "MoonSwatch",
     "Memovox": "Memovox",
+    "Futurematic": "Futurematic",
+    "Breitling Chronomat": "Breitling Chronomat",
+    "Breitling Colt": "Breitling Colt",
+    "Breitling Aerospace": "Breitling Aerospace",
+    "Vacheron Constantin Overseas": "Vacheron Constantin Overseas",
+    "Chanel J12": "Chanel J12",
+    "Junghans Mega": "Junghans Mega",
 }
 LICENCE_WP = "CC BY-SA 4.0"
 

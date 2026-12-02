@@ -421,3 +421,70 @@ EQUIPEMENTS += [
     ("mod-jaeger-lecoultre-memovox", "cal-jaeger-lecoultre-k916", "Memovox", "The calibre K916 was used from 1969 in Memovox models", "probable", "à partir de 1969"),
     ("mod-jaeger-lecoultre-memovox", "cal-jaeger-lecoultre-k956", "Memovox", "The Memovox was fitted with the caliber K956", "probable", "2003"),
 ]
+
+
+# Relevés du 2026-12-02, deuxième passe (articles de modèles : Breitling, Vacheron Constantin, Chanel…).
+MARQUES.update({
+    "breitling": "Breitling",
+    "vacheron-constantin": "Vacheron Constantin",
+    "chanel": "Chanel",
+    "kenissi": "Kenissi",
+    "junghans": "Junghans",
+})
+
+CALIBRES += [
+    ("cal-jaeger-lecoultre-k497", "jaeger-lecoultre", "K497", "Futurematic", "The watch calibres K497, K497/1, or KP827 were used for the model E501", {}),
+    ("cal-jaeger-lecoultre-k817", "jaeger-lecoultre", "K817", "Futurematic", "whereas the E502 contained K817, K817/1, or KP837", {}),
+    ("cal-breitling-b01", "breitling", "B01", "Breitling Chronomat", "featuring the in-house B01 caliber", {"reserve_h": 70}),
+    ("cal-breitling-17", "breitling", "17", "Breitling Colt", "The Chronomat Colt Automatic 41 uses the ETA 2824-based Breitling 17 movement", {}),
+    ("cal-breitling-b13", "breitling", "B13", "Breitling Colt", "The Colt Chronograph Automatic uses the caliber B13, which is a COSC-certified version of the ETA 7750", {}),
+    ("cal-eta-988-332", "eta", "988.332", "Breitling Aerospace", "featured a quartz movement based on the ETA 988.332", {"remontage": "quartz"}),
+    ("cal-vacheron-constantin-1310", "vacheron-constantin", "1310", "Vacheron Constantin Overseas", "with a case size of 37 mm and a Caliber 1310 movement", {}),
+    ("cal-vacheron-constantin-5100", "vacheron-constantin", "5100", "Vacheron Constantin Overseas", "the Caliber 5100 for a 41 mm version of the watch", {}),
+    ("cal-vacheron-constantin-5200", "vacheron-constantin", "5200", "Vacheron Constantin Overseas", "Chronograph models received the Caliber 5200", {}),
+    ("cal-vacheron-constantin-5300", "vacheron-constantin", "5300", "Vacheron Constantin Overseas", "small diameter models the Caliber 5300", {}),
+    ("cal-kenissi-12-1", "kenissi", "12.1 (Chanel)", "Chanel J12", "The Calibre 12.1 automatic movement is specially developed by Kenissi", {"remontage": "automatique", "reserve_h": 70}),
+    ("cal-junghans-w605", "junghans", "W605", "Junghans Mega", "The movement is a quartz mechanism of the w605 type", {"remontage": "quartz"}),
+]
+
+LIENS_CALIBRES += [
+    ("cal-breitling-17", "derive_de", "cal-eta-2824-2", "Breitling Colt", "the ETA 2824-based Breitling 17 movement", "probable",
+     "La source écrit « ETA 2824 » sans le suffixe -2."),
+    ("cal-breitling-b13", "variante_de", "cal-valjoux-7750", "Breitling Colt", "the caliber B13, which is a COSC-certified version of the ETA 7750", "probable",
+     "La source écrit « ETA 7750 » : c'est le Valjoux 7750, produit par ETA."),
+    ("cal-breitling-b01", "remplace", "cal-valjoux-7750", "Breitling Chronomat", "The previous model had a Valjoux 7750 movement", "suppose",
+     "Phrase marquée « citation nécessaire » dans l'article."),
+]
+
+MODELES += [
+    ("mod-jaeger-lecoultre-futurematic", "jaeger-lecoultre", "Futurematic", None, "Futurematic", "It was the world's first watch without a crown for winding the mainspring", {}),
+    ("mod-jaeger-lecoultre-futurematic-e501", "jaeger-lecoultre", "Futurematic E501", "mod-jaeger-lecoultre-futurematic", "Futurematic", "were used for the model E501", {}),
+    ("mod-jaeger-lecoultre-futurematic-e502", "jaeger-lecoultre", "Futurematic E502", "mod-jaeger-lecoultre-futurematic", "Futurematic", "whereas the E502 contained K817", {}),
+    ("mod-breitling-chronomat", "breitling", "Chronomat", None, "Breitling Chronomat", "The current Chronomat was released in 2009", {}),
+    ("mod-breitling-colt", "breitling", "Colt", None, "Breitling Colt", "Breitling Colt models are powered by COSC-certified automatic movements", {}),
+    ("mod-breitling-colt-automatic-41", "breitling", "Chronomat Colt Automatic 41", "mod-breitling-colt", "Breitling Colt", "The Chronomat Colt Automatic 41 uses", {}),
+    ("mod-breitling-colt-chronograph-automatic", "breitling", "Colt Chronograph Automatic", "mod-breitling-colt", "Breitling Colt", "The Colt Chronograph Automatic uses the caliber B13", {}),
+    ("mod-breitling-aerospace", "breitling", "Aerospace", None, "Breitling Aerospace", "The Breitling Aerospace was introduced in 1985 with the reference number 80360", {"debut": 1985}),
+    ("mod-vacheron-constantin-overseas", "vacheron-constantin", "Overseas", None, "Vacheron Constantin Overseas", "The first version of the Overseas was released in 1996", {"debut": 1996}),
+    ("mod-chanel-j12", "chanel", "J12", None, "Chanel J12", "The J12 is the first wristwatch equipped with the new Calibre 12.1", {}),
+    ("mod-junghans-mega", "junghans", "Mega", None, "Junghans Mega", "The movement is a quartz mechanism of the w605 type", {}),
+]
+
+EQUIPEMENTS += [
+    ("mod-jaeger-lecoultre-futurematic-e501", "cal-jaeger-lecoultre-k497", "Futurematic", "The watch calibres K497, K497/1, or KP827 were used for the model E501", "probable",
+     "la source cite aussi K497/1 et KP827"),
+    ("mod-jaeger-lecoultre-futurematic-e502", "cal-jaeger-lecoultre-k817", "Futurematic", "whereas the E502 contained K817, K817/1, or KP837", "probable",
+     "la source cite aussi K817/1 et KP837"),
+    ("mod-breitling-chronomat", "cal-breitling-b01", "Breitling Chronomat", "The current Chronomat was released in 2009 and was the first watch produced entirely by Breitling, featuring the in-house B01 caliber", "probable", "depuis 2009"),
+    ("mod-breitling-chronomat", "cal-valjoux-7750", "Breitling Chronomat", "The previous model had a Valjoux 7750 movement", "suppose", "modèle précédent (citation nécessaire)"),
+    ("mod-breitling-colt-automatic-41", "cal-breitling-17", "Breitling Colt", "The Chronomat Colt Automatic 41 uses the ETA 2824-based Breitling 17 movement", "probable", None),
+    ("mod-breitling-colt-chronograph-automatic", "cal-breitling-b13", "Breitling Colt", "The Colt Chronograph Automatic uses the caliber B13", "probable", None),
+    ("mod-breitling-aerospace", "cal-eta-988-332", "Breitling Aerospace", "featured a quartz movement based on the ETA 988.332", "probable", "1985, réf. 80360 ; mouvement « basé sur »"),
+    ("mod-vacheron-constantin-overseas", "cal-vacheron-constantin-1310", "Vacheron Constantin Overseas", "The first version of the Overseas was released in 1996 with a case size of 37 mm and a Caliber 1310 movement", "probable", "1re génération (1996)"),
+    ("mod-vacheron-constantin-overseas", "cal-vacheron-constantin-5100", "Vacheron Constantin Overseas", "the Caliber 5100 for a 41 mm version of the watch", "probable", "3e génération, 41 mm"),
+    ("mod-vacheron-constantin-overseas", "cal-vacheron-constantin-5200", "Vacheron Constantin Overseas", "Chronograph models received the Caliber 5200", "probable", "3e génération, chronographes"),
+    ("mod-vacheron-constantin-overseas", "cal-vacheron-constantin-5300", "Vacheron Constantin Overseas", "small diameter models the Caliber 5300", "probable", "3e génération, petit diamètre"),
+    ("mod-chanel-j12", "cal-kenissi-12-1", "Chanel J12", "The J12 is the first wristwatch equipped with the new Calibre 12.1 manufactured by Kenissi", "probable", "depuis 2019"),
+    ("mod-junghans-mega", "cal-junghans-w605", "Junghans Mega", "The movement is a quartz mechanism of the w605 type", "suppose",
+     "l'article ne précise pas quelles versions de la Mega l'utilisent"),
+]

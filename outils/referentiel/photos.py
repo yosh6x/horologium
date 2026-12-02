@@ -27,6 +27,10 @@ UA = "Horologium-referentiel/1.0 (application libre d'atelier horloger)"
 LARGEUR = 480
 LICENCES_LIBRES = re.compile(r"^(public domain|pd|cc0|cc[ -]by([ -]sa)?[ -]?[0-9.]*( [a-z]{2,})?)$", re.I)
 MOTS_MOUVEMENT = re.compile(r"\bcal\.|movement|calibre|caliber|calibro|kaliber|werk|mouvement|movimento", re.I)
+# Noms de gamme repris dans le nom d'autres modèles (« Oyster Perpetual Datejust ») : la photo va au modèle précis.
+GENERIQUES = {"oyster perpetual"}
+EXCLUS = re.compile(r"homage|hommage|replica|fake|counterfeit|\bstyle\b|three watches", re.I)
+MOTS_MONTRE = ["watch", "wristwatch", "montre", "orologio", "armbanduhr", "uhr", "chronograph"]
 MOTS_RECHERCHE = ["movement", "calibre", "caliber", "calibro", "kaliber", "uhrwerk", "mouvement", "movimento"]
 
 
@@ -63,7 +67,9 @@ def texte(v):
 def info_fichiers(titres):
     """Métadonnées (auteur, licence, vignette) de fichiers de Commons, par paquets de 40."""
     res = {}
-    titres = sorted(set(titres))
+    fc = CACHE / "infos_fichiers.json"  # résultat par fichier, pour ne redemander que les nouveaux
+    connus = json.loads(fc.read_text()) if fc.exists() else {}
+    titres = sorted(set(titres) - set(connus))
     for k in range(0, len(titres), 40):
         # en.wikipedia sert les métadonnées des fichiers de Commons (dépôt partagé), avec un débit moins contraint
         d = api("en.wikipedia.org", {"action": "query", "prop": "imageinfo", "titles": "|".join(titres[k:k + 40]),
@@ -88,7 +94,12 @@ def info_fichiers(titres):
                 "licence_url": md.get("LicenseUrl", {}).get("value"),
                 "description": texte(md.get("ImageDescription", {}).get("value"))[:240],
             }
-    return res
+        for t in titres[k:k + 40]:
+            connus[t] = res.get(t)
+        for p in d["query"].get("normalized", []):
+            connus[p["from"]] = res.get(p["to"])
+        fc.write_text(json.dumps(connus, ensure_ascii=False))
+    return {t: v for t, v in connus.items() if v}
 
 
 def images_legendees(wiki):
@@ -129,7 +140,7 @@ def chercher(cache, data):
                 pageimages[p["title"]] = "File:" + p["pageimage"].replace("_", " ")
     # 2) Modèles et calibres : image (P18) des éléments Wikidata.
     p18 = {}
-    qids = {x["wikidata"]: k for col in ("modeles", "calibres") for k, x in data[col].items() if x.get("wikidata") and not x.get("parent")}
+    qids = {x["wikidata"]: k for col in ("modeles", "calibres") for k, x in data[col].items() if x.get("wikidata")}
     lq = sorted(qids)
     for k in range(0, len(lq), 50):
         d = api("www.wikidata.org", {"action": "wbgetentities", "ids": "|".join(lq[k:k + 50]), "props": "claims"})
@@ -139,26 +150,43 @@ def chercher(cache, data):
     # 3) Calibres : fichiers de Commons dont le titre nomme la marque et un mot « mouvement »,
     #    une recherche par marque (le débit de Wikimedia ne permet pas une recherche par calibre),
     #    puis rapprochement local avec la désignation de chaque calibre.
-    fichiers_marque = {}
-    refus = False
-    for mq in sorted({c["fabricant"] for c in data["calibres"].values()}):
-        if refus:
-            break
-        marque = data["marques"][mq]["nom"].split(" /")[0]
-        mots = " OR ".join(MOTS_RECHERCHE)
+    def en_cache(srsearch):
+        params = dict({"action": "query", "list": "search", "srnamespace": "6", "srlimit": "500", "sroffset": "0",
+                       "srsearch": srsearch}, format="json", formatversion="2")
+        url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params)
+        return (CACHE / (hashlib.sha256(url.encode()).hexdigest()[:24] + ".json")).exists()
+
+    def recherche(srsearch, maxi):
         titres, offset = [], 0
-        while offset is not None and offset < 1000:
+        while offset is not None and offset < maxi:
             d = api("commons.wikimedia.org", {"action": "query", "list": "search", "srnamespace": "6", "srlimit": "500",
-                                               "sroffset": str(offset), "srsearch": f'intitle:"{marque}" {mots}'}, essais=3)
-            if d is None:  # Commons refuse : on s'arrête là, une relance reprend (les réponses obtenues restent en cache)
-                refus = True
-                break
+                                               "sroffset": str(offset), "srsearch": srsearch}, essais=6)
+            if d is None:  # Commons refuse : une relance reprendra (les réponses obtenues restent en cache)
+                return titres, False
             titres += [r["title"] for r in d.get("query", {}).get("search", [])]
             offset = d.get("continue", {}).get("sroffset")
-        if refus:
-            break
-        fichiers_marque[mq] = [t for t in titres if marque.split()[0].lower() in t.lower() and MOTS_MOUVEMENT.search(t)]
-        print("marque", marque, len(fichiers_marque[mq]), "fichiers", flush=True)
+        return titres, True
+
+    fichiers_marque, tous_marque, manquees = {}, {}, []
+    marques = sorted({c["fabricant"] for c in data["calibres"].values()} | {m["marque"] for m in data["modeles"].values()})
+    for mq in marques:
+        marque = data["marques"][mq]["nom"].split(" /")[0]
+        mvt, ok1 = recherche(f'intitle:"{marque}" ' + " OR ".join(MOTS_RECHERCHE), 1000)
+        if not any(m["marque"] == mq for m in data["modeles"].values()):
+            tous, ok2 = [], True  # fabricant de mouvements seulement : pas de recherche de modèles
+        elif en_cache(f'intitle:"{marque}"'):
+            tous, ok2 = recherche(f'intitle:"{marque}"', 2000)  # réponses déjà obtenues
+        else:
+            tous, ok2 = recherche(f'intitle:"{marque}" ' + " OR ".join(MOTS_MONTRE), 1000)
+        if not (ok1 and ok2):
+            manquees.append(marque)
+        premier = marque.split()[0].lower()
+        tous = [t for t in dict.fromkeys(mvt + tous) if premier in t.lower()]
+        tous_marque[mq] = tous
+        fichiers_marque[mq] = [t for t in tous if MOTS_MOUVEMENT.search(t)]
+        print("marque", marque, len(tous), "fichiers dont", len(fichiers_marque[mq]), "mouvements", flush=True)
+    if manquees:
+        print("Recherche incomplète (Commons a refusé) :", ", ".join(manquees), flush=True)
     candidats = {}
     for cid, c in sorted(data["calibres"].items()):
         nom = c["nom"].split(" (")[0]
@@ -172,6 +200,36 @@ def chercher(cache, data):
         if ok:
             candidats[cid] = ok[:3]
             print("photo", cid, ok[:3], flush=True)
+    # 3 bis) Modèles : fichiers de Commons dont le titre nomme la marque et le modèle
+    #        (et, pour une référence, son numéro).
+    plat = lambda t: re.sub(r"[\s._\-'’]+", " ", t.lower()).strip()
+    mod_titres = {}
+    for mid, m in sorted(data["modeles"].items()):
+        if "(" in m["nom"]:
+            continue  # « Royal Oak (premiers modèles) », « Astron (1969) » : une photo de la gamme ne suffit pas
+        parent = data["modeles"].get(m.get("parent") or "", None)
+        if parent:
+            ref = m["nom"].split()[-1]
+            if "réf." not in m["nom"] and len(re.sub(r"\D", "", ref)) < 4:
+                continue  # « Seamaster Professional 300 » : le dernier mot n'est pas une référence
+            nom_fam, ref = parent["nom"], plat(ref)
+        else:
+            nom_fam, ref = m["nom"], None
+        fam = plat(re.sub(r"\s*\(.*\)", "", nom_fam))
+        if len(fam.replace(" ", "")) < 3 and not ref:
+            fam = plat(data["marques"][m["marque"]]["nom"].split(" /")[0]) + " " + fam
+        mf = re.compile(r"(?<![0-9a-z])" + re.escape(fam).replace("\\ ", " ?") + r"(?![0-9a-z])")
+        mr = re.compile(r"(?<![0-9a-z])" + re.escape(ref) + r"(?![0-9a-z])") if ref else None
+        autres = {plat(re.sub(r"\s*réf\..*$", "", x["nom"])) for k2, x in data["modeles"].items() if x["marque"] == m["marque"]
+                  and k2 != mid and "(" not in x["nom"] and len(x["nom"]) > 3}
+        autres |= {w for a in autres for w in a.split() if len(w) >= 6 and w.isalpha()}  # « deepsea », « dweller »
+        autres = [a for a in autres if a not in fam]
+        ok = [t for t in tous_marque.get(m["marque"], [])
+              if mf.search(plat(t)) and (not mr or mr.search(plat(t))) and not MOTS_MOUVEMENT.search(t)
+              and not EXCLUS.search(t) and (mr or fam not in GENERIQUES or not any(a in plat(t) for a in autres))]
+        if ok:
+            mod_titres[mid] = ok[:3]
+            print("photo", mid, ok[:3], flush=True)
     # 4) Calibres : images des articles Wikipédia déjà lus, quand leur légende nomme un calibre
     #    cité par ce même article (ex. « Omega calibre 1611 Chrono-Quartz movement »).
     from construire import PAGES, fichier, slug
@@ -191,7 +249,8 @@ def chercher(cache, data):
                 if motif.search(re.sub(r"[_\-.']", "", leg.lower())):
                     legendes.setdefault(cid, []).append((f, leg, titre))
     infos = info_fichiers(list(pageimages.values()) + list(p18.values()) + [t for v in candidats.values() for t in v]
-                          + [f for v in legendes.values() for f, _, _ in v])
+                          + [f for v in legendes.values() for f, _, _ in v]
+                          + [t for v in mod_titres.values() for t in v])
     sortie = {"modeles": {}, "calibres": {}}
     for titre, mids in articles.items():
         f = pageimages.get(titre)
@@ -202,6 +261,10 @@ def chercher(cache, data):
         col = "modeles" if k.startswith("mod-") else "calibres"
         if f in infos and not any(x["fichier"] == f for x in sortie[col].get(k, [])):
             sortie[col].setdefault(k, []).append(dict(infos[f], origine="Image (P18) de l'élément Wikidata"))
+    for mid, fs in mod_titres.items():
+        for f in fs:
+            if f in infos and not any(x["fichier"] == f for x in sortie["modeles"].get(mid, [])):
+                sortie["modeles"].setdefault(mid, []).append(dict(infos[f], origine="Fichier de Commons dont le titre nomme ce modèle" + (" et cette référence" if data["modeles"][mid].get("parent") else "")))
     for cid, lst in legendes.items():
         for f, leg, titre in lst:
             if f in infos and not any(x["fichier"] == f for x in sortie["calibres"].get(cid, [])):
