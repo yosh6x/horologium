@@ -19,6 +19,7 @@ from wikitable import tables  # noqa: E402
 import releves as R  # noqa: E402
 import wikidata as W  # noqa: E402
 import documents as D  # noqa: E402
+import photos as PH  # noqa: E402
 
 # Clé de page -> titre exact de l'article sur en.wikipedia.org
 PAGES = {
@@ -42,6 +43,23 @@ PAGES = {
     "TAG Heuer Monaco": "TAG Heuer Monaco",
     "Audemars Piguet Royal Oak": "Audemars Piguet Royal Oak",
     "Blancpain": "Blancpain",
+    "Rolex Explorer II": "Rolex Explorer II",
+    "Rolex Yacht-Master II": "Rolex Yacht-Master II",
+    "Rolex Sky-Dweller": "Rolex Sky-Dweller",
+    "Rolex 1908": "Rolex 1908",
+    "Rolex Oyster Perpetual": "Rolex Oyster Perpetual",
+    "Rolex Cellini": "Rolex Cellini",
+    "Rolex Land-Dweller": "Rolex Land-Dweller",
+    "Rolex Padellone": "Rolex Padellone",
+    "Omega Flightmaster": "Omega Flightmaster",
+    "Omega Seamaster Omegamatic": "Omega Seamaster Omegamatic",
+    "Omega Bullhead": "Omega Bullhead",
+    "Omega 28.9 chronograph": "Omega 28.9 chronograph",
+    "Omega Chrono-Quartz": "Omega Chrono-Quartz",
+    "Omega Marine Chronometer": "Omega Marine Chronometer",
+    "Omega Electroquartz": "Omega Electroquartz",
+    "MoonSwatch": "MoonSwatch",
+    "Memovox": "Memovox",
 }
 LICENCE_WP = "CC BY-SA 4.0"
 
@@ -392,7 +410,7 @@ def main():
     if b.erreurs:
         print("\n".join(b.erreurs)); sys.exit(1)
     data = b.json()
-    err = D.appliquer(data)
+    err = D.appliquer(data) + PH.appliquer(data)
     if err:
         print("\n".join(err)); sys.exit(1)
     sortie.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))

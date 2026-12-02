@@ -108,7 +108,7 @@ function viewReferentiel() {
         .filter(([, c]) => !REF.marque || c.fabricant === REF.marque)
         .filter(([, c]) => !q || [refMarque(c.fabricant), c.nom, ...(c.alias || [])].join(" ").toLowerCase().includes(q))
         .sort((a, b) => refCalNom(a[0]).localeCompare(refCalNom(b[0]), "fr", { numeric: true }))
-        .map(([id, c]) => rowBtn({ onclick: () => push({ t: "refcal", id }), title: refCalNom(id), sub: [c.alias && c.alias.length ? c.alias.join(", ") : null, refResume(c)].filter(Boolean).join(" · ") }));
+        .map(([id, c]) => rowBtn({ onclick: () => push({ t: "refcal", id }), lead: refVignette(c), title: refCalNom(id), sub: [c.alias && c.alias.length ? c.alias.join(", ") : null, refResume(c)].filter(Boolean).join(" · ") }));
     } else {
       items = Object.entries(d.modeles)
         .filter(([, m]) => !REF.marque || m.marque === REF.marque)
@@ -116,7 +116,7 @@ function viewReferentiel() {
         .sort((a, b) => refModNom(a[0]).localeCompare(refModNom(b[0]), "fr", { numeric: true }))
         .map(([id, m]) => {
           const cals = refLiensDe(id).filter((l) => l.type === "equipe").map((l) => d.calibres[l.vers] ? d.calibres[l.vers].nom : l.vers);
-          return rowBtn({ onclick: () => push({ t: "refmod", id }), title: refModNom(id), sub: cals.length ? "Calibre " + [...new Set(cals)].join(", ") : (m.parent ? "Famille " + refModNom(m.parent) : "Famille") });
+          return rowBtn({ onclick: () => push({ t: "refmod", id }), lead: refVignette(m), title: refModNom(id), sub: cals.length ? "Calibre " + [...new Set(cals)].join(", ") : (m.parent ? "Famille " + refModNom(m.parent) : "Famille") });
         });
     }
     box.replaceChildren(listOrEmpty(items.slice(0, 400), q ? "Rien ne correspond à cette recherche dans le référentiel." : "Aucune entrée pour ce filtre."));
@@ -160,6 +160,7 @@ function viewRefCalibre(id) {
       h("h1", { text: refCalNom(id) }),
       c.alias && c.alias.length ? h("p", { class: "muted", text: "Aussi appelé " + c.alias.join(", ") }) : null,
       refWikidata(c)),
+    refPhotos(c.photos, "Photo d'un " + refCalNom(id)),
     h("section", null, secHead("Caractéristiques"), refFaitsListe(c, REF_CHAMPS)),
     refDocumentsSection(c),
     h("section", null, secHead("Liens avec d'autres calibres"), blocs.length ? blocs : h("p", { class: "empty", text: "Aucun lien documenté par les sources retenues." })),
@@ -182,6 +183,7 @@ function viewRefModele(id) {
       h("h1", { text: refModNom(id) }),
       m.parent ? h("div", { class: "list" }, rowBtn({ onclick: () => push({ t: "refmod", id: m.parent }), title: refModNom(m.parent), sub: "Famille" })) : null,
       refWikidata(m)),
+    refPhotos(m.photos, refModNom(id)),
     Object.keys(m.faits).length ? h("section", null, secHead("Repères"), refFaitsListe(m, REF_MODELE_CHAMPS)) : null,
     h("section", null, secHead("Calibres"),
       cals.length ? cals.map((l) => refLienRow(l, l.vers, "Calibre")) : h("p", { class: "empty", text: enfants.length ? "Le calibre n'est pas documenté au niveau de la famille ; voir les références ci-dessous." : "Aucune source retenue ne documente le calibre de ce modèle." })),
@@ -192,6 +194,30 @@ function viewRefModele(id) {
     refMarqueSection(m.marque, "Marque"),
     h("section", null, secHead("Sources"), h("div", { class: "list" }, m.sources.map((s) => refSourceBloc({ s, c: "probable" }))))
   ]];
+}
+
+/* Photos libres de Wikimedia Commons : vignette chargée depuis upload.wikimedia.org ou thumb.wikimedia.org puis gardée
+   en cache par le service worker. Auteur, licence et page Commons sont toujours affichés. */
+function refPhotos(photos, alt) {
+  if (!photos || !photos.length) return null;
+  return h("section", null, h("div", { class: "ref-photos" }, photos.map((p) => {
+    const img = h("img", { src: p.vignette, alt: alt, loading: "lazy", referrerpolicy: "no-referrer" });
+    const fig = h("figure", { class: "ref-photo" }, img,
+      h("figcaption", null,
+        h("span", { text: `Photo : ${p.auteur} · ` }),
+        p.licence_url ? h("a", { href: p.licence_url, target: "_blank", rel: "noopener", text: p.licence }) : p.licence,
+        " · ", h("a", { href: p.page, target: "_blank", rel: "noopener", text: "Wikimedia Commons" }),
+        h("span", { class: "ref-photo-origine", text: p.origine })));
+    img.addEventListener("error", () => img.replaceWith(h("div", { class: "ref-photo-hs", text: "Photo indisponible pour l'instant : pas de réseau, ou Wikimedia ne répond pas. Une fois affichée, elle reste disponible hors ligne." })));
+    return fig;
+  })));
+}
+function refVignette(x) {
+  const p = x.photos && x.photos[0];
+  if (!p) return null;
+  const img = h("img", { class: "thumb", src: p.vignette, alt: "", loading: "lazy", referrerpolicy: "no-referrer" });
+  img.addEventListener("error", () => img.replaceWith(h("span", { class: "thumb-ph" }, icon("watch"))));
+  return img;
 }
 
 /* Documents techniques : liens vers les PDF publiés par le fabricant ou par un fournisseur

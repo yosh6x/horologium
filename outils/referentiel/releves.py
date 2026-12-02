@@ -283,3 +283,141 @@ EQUIPEMENTS = [
     ("mod-iwc-ingenieur-2013", "cal-eta-2892-a2", "ETA SA", "The 2892 is also used in certain International Watch Company watches, including newer Ingenieur models introduced in 2013", "probable", None),
     ("mod-blancpain-2763", "cal-blancpain-6763", "Blancpain", "ref. 2763 which used calibre 6763", "probable", None),
 ]
+
+
+# ---------------------------------------------------------------------------
+# Relevés du 2026-12-02 : articles Wikipédia consacrés à un modèle.
+# Les articles « Omega 28.9 chronograph » (une seule source) et « Omega
+# Chrono-Quartz » (sources insuffisantes) sont signalés : confiance « suppose ».
+# ---------------------------------------------------------------------------
+MARQUES.update({
+    "jaeger-lecoultre": "Jaeger-LeCoultre",
+    "swatch": "Swatch",
+})
+
+CALIBRES += [
+    # Rolex
+    ("cal-rolex-1035", "rolex", "1035", "Rolex Oyster Perpetual", "the Oyster Perpetual - Date, which featured the cal. 1035", {}),
+    ("cal-rolex-3132", "rolex", "3132", "Rolex Cellini", "a time-only variant (with a Caliber 3132 movement)", {}),
+    ("cal-rolex-3165", "rolex", "3165", "Rolex Cellini", "a date variant (with a Caliber 3165 movement)", {}),
+    ("cal-rolex-3180", "rolex", "3180", "Rolex Cellini", "a dual-time variant (with a Caliber 3180 movement)", {}),
+    ("cal-rolex-7040", "rolex", "7040", "Rolex Cellini", "All version were powered by the Caliber 7040 movement which was not produced by Rolex themselves but by supplier Aegler", {}),
+    ("cal-rolex-7140", "rolex", "7140", "Rolex 1908", "It is powered by the Rolex calibre 7140, a self-winding mechanical movement developed specifically for the model", {"remontage": "automatique"}),
+    ("cal-rolex-7135", "rolex", "7135", "Rolex Land-Dweller", "The Land-Dweller introduced Rolex's Caliber 7135 with the new Dynapulse escapement", {}),
+    ("cal-rolex-7190", "rolex", "7190", "Rolex Padellone", "Rolex also introduced the new caliber 7190 to power it, being a development of the caliber 7135", {}),
+    ("cal-rolex-9001", "rolex", "9001", "Rolex Sky-Dweller", "Rolex also introduced a new movement to power it: the caliber 9001", {}),
+    ("cal-rolex-9002", "rolex", "9002", "Rolex Sky-Dweller", "In 2023, the caliber 9001 was surpassed by the caliber 9002", {}),
+    ("cal-rolex-4160", "rolex", "4160", "Rolex Yacht-Master II", "Originally, the Yacht-Master II used Rolex's 4160 movement", {}),
+    ("cal-rolex-4161", "rolex", "4161", "Rolex Yacht-Master II", "the movement was updated to the 4161 movement specifically designed for the Yacht-Master II", {}),
+    ("cal-rolex-4162", "rolex", "4162", "Rolex Yacht-Master II", "The movement is the Rolex caliber 4162 automatic chronograph movement", {"remontage": "automatique", "reserve_h": 72}),
+    # Omega
+    ("cal-omega-910", "omega", "910", "Omega Flightmaster", "the 24-hour model used the Omega manual wind calibre 910", {"remontage": "manuel"}),
+    ("cal-omega-911", "omega", "911", "Omega Flightmaster", "The movements used are the 17 jewel Omega manual wind calibre 911", {"remontage": "manuel", "rubis": 17}),
+    ("cal-omega-1400", "omega", "1400", "Omega Seamaster Omegamatic", "Omegamatic used Omega caliber 1400 (ETA 205.111 Rhodium plated), 17 jewel autoquartz", {"rubis": 17}),
+    ("cal-eta-205-111", "eta", "205.111", "Omega Seamaster Omegamatic", "Omegamatic used Omega caliber 1400 (ETA 205.111 Rhodium plated)", {}),
+    ("cal-omega-930", "omega", "930", "Omega Bullhead", "The calibre 930 was introduced in 1969 in both Omega Seamaster Bullhead and De-Ville models", {"remontage": "manuel"}),
+    ("cal-omega-27-chro", "omega", "27 CHRO", "Omega Bullhead", "was an evolution of the calibre 27 CHRO", {}),
+    ("cal-omega-28-9", "omega", "28.9", "Omega 28.9 chronograph", "The calibre 28.9 was introduced as Omega SA watches' first production wrist chronograph in 1932", {}),
+    ("cal-omega-33-3", "omega", "33.3", "Omega 28.9 chronograph", "the Lemania calibre 15CH (Omega 33.3)", {}),
+    ("cal-lemania-15ch", "lemania", "15CH", "Omega 28.9 chronograph", "the Lemania calibre 15CH (Omega 33.3)", {}),
+    ("cal-lemania-2310", "lemania", "2310", "Omega 28.9 chronograph", "the calibre 321 (Lemania 2310)", {}),
+    ("cal-omega-1611", "omega", "1611", "Omega Chrono-Quartz", "The calibre 1611 ‘Albatross'", {}),
+    ("cal-omega-1320", "omega", "1320", "Omega Chrono-Quartz", "the analogue movement (based on calibre 1320)", {}),
+    ("cal-omega-1500", "omega", "1500", "Omega Marine Chronometer", "presented at the Basel Fair in 1970 as calibre 1500", {}),
+    ("cal-omega-1510", "omega", "1510", "Omega Marine Chronometer", "Calibre 1510: A non Marine Chronometer designated watch", {}),
+    ("cal-omega-1511", "omega", "1511", "Omega Marine Chronometer", "The watch was introduced to the market in 1974 under calibre 1511", {}),
+    ("cal-omega-1516", "omega", "1516", "Omega Marine Chronometer", "In 1976 the calibre 1516 Marine Chronometer was introduced", {}),
+    ("cal-omega-1300", "omega", "1300 (Beta 21)", "Omega Electroquartz", "Electroquartz beta 21 calibre 1300", {"remontage": "quartz"}),
+    ("cal-eta-g10-212", "eta", "G10.212", "MoonSwatch", "It has a quartz ETA G10.212 movement", {"remontage": "quartz"}),
+    # Jaeger-LeCoultre
+    ("cal-jaeger-lecoultre-k489", "jaeger-lecoultre", "K489", "Memovox", "These first Memovox models were equipped with the watch calibres K489, K489/1 or K601, which were wound manually", {"remontage": "manuel"}),
+    ("cal-jaeger-lecoultre-k814", "jaeger-lecoultre", "K814", "Memovox", "equipped with the caliber K814 which had a date display", {}),
+    ("cal-jaeger-lecoultre-k825", "jaeger-lecoultre", "K825", "Memovox", "received a date display with the automatic caliber K825", {"remontage": "automatique"}),
+    ("cal-jaeger-lecoultre-k916", "jaeger-lecoultre", "K916", "Memovox", "The calibre K916 was used from 1969 in Memovox models", {}),
+    ("cal-jaeger-lecoultre-k956", "jaeger-lecoultre", "K956", "Memovox", "The Memovox was fitted with the caliber K956", {}),
+]
+
+LIENS_CALIBRES += [
+    ("cal-rolex-7190", "derive_de", "cal-rolex-7135", "Rolex Padellone", "the new caliber 7190 to power it, being a development of the caliber 7135", "probable", None),
+    ("cal-rolex-9002", "remplace", "cal-rolex-9001", "Rolex Sky-Dweller", "In 2023, the caliber 9001 was surpassed by the caliber 9002", "probable", None),
+    ("cal-rolex-4161", "remplace", "cal-rolex-4160", "Rolex Yacht-Master II", "Originally, the Yacht-Master II used Rolex's 4160 movement but with the introduction of the model 116680 in 2013, the movement was updated to the 4161 movement", "probable", None),
+    ("cal-omega-1400", "derive_de", "cal-eta-205-111", "Omega Seamaster Omegamatic", "Omegamatic used Omega caliber 1400 (ETA 205.111 Rhodium plated)", "probable",
+     "La source présente le 1400 comme un ETA 205.111 rhodié."),
+    ("cal-omega-930", "derive_de", "cal-omega-27-chro", "Omega Bullhead", "was an evolution of the calibre 27 CHRO", "probable", None),
+    ("cal-omega-33-3", "derive_de", "cal-lemania-15ch", "Omega 28.9 chronograph", "the Lemania calibre 15CH (Omega 33.3)", "suppose",
+     "Article signalé comme ne citant qu'une source."),
+    ("cal-omega-321", "derive_de", "cal-lemania-2310", "Omega 28.9 chronograph", "the calibre 321 (Lemania 2310)", "suppose",
+     "Article signalé comme ne citant qu'une source."),
+    ("cal-omega-1611", "derive_de", "cal-omega-1320", "Omega Chrono-Quartz", "the analogue movement (based on calibre 1320)", "suppose",
+     "Article signalé comme manquant de sources."),
+    ("cal-omega-1511", "derive_de", "cal-omega-1500", "Omega Marine Chronometer", "By 1974 Omega had developed a more stable production version of the original calibre 1500 Megaquartz", "probable", None),
+    ("cal-omega-1510", "variante_de", "cal-omega-1511", "Omega Marine Chronometer", "The movement in both the 1510 and 1511 is fundamentally identic", "probable",
+     "Selon la source, seule la désignation gravée sur la platine diffère."),
+    ("cal-omega-1516", "remplace", "cal-omega-1511", "Omega Marine Chronometer", "In 1976 Omega refined the design of the Marine Chronometer", "probable", None),
+]
+
+MODELES += [
+    # Rolex (les familles déjà issues de Wikidata gardent leur identifiant)
+    ("mod-rolex-explorer-ii", "rolex", "Explorer II", None, "Rolex Explorer II", "Rolex Explorer II is a self-winding Swiss made wristwatch introduced by Rolex in 1971", {"debut": 1971}),
+    ("mod-rolex-explorer-ii-226570", "rolex", "Explorer II réf. 226570", "mod-rolex-explorer-ii", "Rolex Explorer II", "The most recent reference, the Ref. 226570, features Rolex's cal. 3285", {}),
+    ("mod-rolex-oyster-perpetual", "rolex", "Oyster Perpetual", None, "Rolex Oyster Perpetual", "In 1931, Rolex introduced the Oyster Perpetual", {"debut": 1931}),
+    ("mod-rolex-oyster-perpetual-date", "rolex", "Oyster Perpetual Date", "mod-rolex-oyster-perpetual", "Rolex Oyster Perpetual", "In 1951, Rolex began to produce the Oyster Perpetual - Date", {"debut": 1951}),
+    ("mod-rolex-cellini", "rolex", "Cellini", None, "Rolex Cellini", "The final iteration of the Cellini was introduced in 2014", {}),
+    ("mod-rolex-cellini-prince", "rolex", "Cellini Prince", "mod-rolex-cellini", "Rolex Cellini", "Rolex offered a watch with a rectangular case called the Cellini Prince", {}),
+    ("mod-rolex-1908", "rolex", "1908", None, "Rolex 1908", "The Rolex 1908 is a line of luxury dress watches", {}),
+    ("mod-rolex-land-dweller", "rolex", "Land-Dweller", None, "Rolex Land-Dweller", "The Land-Dweller introduced Rolex's Caliber 7135", {}),
+    ("mod-rolex-padellone", "rolex", "Padellone", None, "Rolex Padellone", "The Rolex Padellone is a line of wristwatches produced by Swiss watchmaker Rolex", {}),
+    ("mod-rolex-sky-dweller", "rolex", "Sky-Dweller", None, "Rolex Sky-Dweller", "The Rolex Sky-Dweller is a line of wristwatches", {}),
+    ("mod-rolex-yacht-master-ii", "rolex", "Yacht-Master II", None, "Rolex Yacht-Master II", "Originally, the Yacht-Master II used Rolex's 4160 movement", {}),
+    ("mod-rolex-yacht-master-ii-116680", "rolex", "Yacht-Master II réf. 116680", "mod-rolex-yacht-master-ii", "Rolex Yacht-Master II", "At Baselworld 2013, the watch was available for the first time in 904L steel, the model 116680", {"debut": 2013}),
+    ("mod-rolex-yacht-master-ii-126680", "rolex", "Yacht-Master II réf. 126680", "mod-rolex-yacht-master-ii", "Rolex Yacht-Master II", "It will be available in Oystersteel (126680) and 18ct yellow gold (126688)", {"debut": 2026}),
+    # Omega
+    ("mod-omega-flightmaster", "omega", "Flightmaster", None, "Omega Flightmaster", "The movements used are the 17 jewel Omega manual wind calibre 911", {}),
+    ("mod-omega-seamaster-omegamatic", "omega", "Seamaster Omegamatic", "mod-omega-seamaster", "Omega Seamaster Omegamatic", "Omegamatic used Omega caliber 1400", {}),
+    ("mod-omega-seamaster-bullhead", "omega", "Seamaster Bullhead", "mod-omega-seamaster", "Omega Bullhead", "The Omega Seamaster Bullhead calibre 930", {"debut": 1969}),
+    ("mod-omega-de-ville-930", "omega", "De Ville chronographe (calibre 930)", None, "Omega Bullhead", "The Omega De-Ville calibre 930 with twin side-by-side chronograph", {}),
+    ("mod-omega-28-9-chronograph", "omega", "Chronographe 28.9", None, "Omega 28.9 chronograph", "The calibre 28.9 was introduced as Omega SA watches' first production wrist chronograph in 1932", {"debut": 1932}),
+    ("mod-omega-chrono-quartz", "omega", "Chrono-Quartz", None, "Omega Chrono-Quartz", "The Omega Chrono-Quartz was the world's first digital/analogue chronograph", {}),
+    ("mod-omega-marine-chronometer", "omega", "Marine Chronometer", None, "Omega Marine Chronometer", "The watch was introduced to the market in 1974 under calibre 1511", {"debut": 1974}),
+    ("mod-omega-constellation-megaquartz", "omega", "Constellation Megaquartz", None, "Omega Marine Chronometer", "branded as the Constellation Megaquartz", {}),
+    ("mod-omega-electroquartz", "omega", "Electroquartz", None, "Omega Electroquartz", "The Omega Electroquartz was introduced in 1969 as the first Swiss quartz", {"debut": 1969}),
+    # Swatch
+    ("mod-swatch-moonswatch", "swatch", "MoonSwatch", None, "MoonSwatch", "It has a quartz ETA G10.212 movement", {}),
+    # Jaeger-LeCoultre
+    ("mod-jaeger-lecoultre-memovox", "jaeger-lecoultre", "Memovox", None, "Memovox", "These first Memovox models were equipped with the watch calibres K489", {}),
+    ("mod-jaeger-lecoultre-memovox-e855", "jaeger-lecoultre", "Memovox Automatic E855", "mod-jaeger-lecoultre-memovox", "Memovox", "Also in 1959, the Memovox Automatic (model E855) received a date display", {"debut": 1959}),
+]
+
+EQUIPEMENTS += [
+    ("mod-rolex-explorer-ii-226570", "cal-rolex-3285", "Rolex Explorer II", "The most recent reference, the Ref. 226570, features Rolex's cal. 3285", "probable", None),
+    ("mod-rolex-oyster-perpetual-date", "cal-rolex-1035", "Rolex Oyster Perpetual", "In 1951, Rolex began to produce the Oyster Perpetual - Date, which featured the cal. 1035", "probable", "à partir de 1951"),
+    ("mod-rolex-cellini-prince", "cal-rolex-7040", "Rolex Cellini", "All version were powered by the Caliber 7040 movement", "probable", None),
+    ("mod-rolex-cellini", "cal-rolex-3132", "Rolex Cellini", "a time-only variant (with a Caliber 3132 movement)", "probable", "2014, version heure seule"),
+    ("mod-rolex-cellini", "cal-rolex-3165", "Rolex Cellini", "a date variant (with a Caliber 3165 movement)", "probable", "2014, version date"),
+    ("mod-rolex-cellini", "cal-rolex-3180", "Rolex Cellini", "a dual-time variant (with a Caliber 3180 movement)", "probable", "2014, version double fuseau"),
+    ("mod-rolex-1908", "cal-rolex-7140", "Rolex 1908", "It is powered by the Rolex calibre 7140", "probable", None),
+    ("mod-rolex-land-dweller", "cal-rolex-7135", "Rolex Land-Dweller", "The Land-Dweller introduced Rolex's Caliber 7135", "probable", None),
+    ("mod-rolex-padellone", "cal-rolex-7190", "Rolex Padellone", "Rolex also introduced the new caliber 7190 to power it", "probable", None),
+    ("mod-rolex-sky-dweller", "cal-rolex-9001", "Rolex Sky-Dweller", "Caliber 9001 (2012-2023)", "probable", "2012-2023"),
+    ("mod-rolex-sky-dweller", "cal-rolex-9002", "Rolex Sky-Dweller", "Caliber 9002 (2023-)", "probable", "depuis 2023"),
+    ("mod-rolex-yacht-master-ii", "cal-rolex-4160", "Rolex Yacht-Master II", "Originally, the Yacht-Master II used Rolex's 4160 movement", "probable", "premiers modèles"),
+    ("mod-rolex-yacht-master-ii-116680", "cal-rolex-4161", "Rolex Yacht-Master II", "with the introduction of the model 116680 in 2013, the movement was updated to the 4161 movement", "probable", None),
+    ("mod-rolex-yacht-master-ii-126680", "cal-rolex-4162", "Rolex Yacht-Master II", "The movement is the Rolex caliber 4162 automatic chronograph movement", "probable", "2e génération (2026)"),
+    ("mod-omega-flightmaster", "cal-omega-911", "Omega Flightmaster", "The movements used are the 17 jewel Omega manual wind calibre 911", "probable", None),
+    ("mod-omega-flightmaster", "cal-omega-910", "Omega Flightmaster", "the 24-hour model used the Omega manual wind calibre 910", "probable", "version 24 heures"),
+    ("mod-omega-seamaster-omegamatic", "cal-omega-1400", "Omega Seamaster Omegamatic", "Omegamatic used Omega caliber 1400", "probable", None),
+    ("mod-omega-seamaster-bullhead", "cal-omega-930", "Omega Bullhead", "The Omega Seamaster Bullhead calibre 930", "probable", None),
+    ("mod-omega-de-ville-930", "cal-omega-930", "Omega Bullhead", "The Omega De-Ville calibre 930 with twin side-by-side chronograph", "probable", None),
+    ("mod-omega-28-9-chronograph", "cal-omega-28-9", "Omega 28.9 chronograph", "The calibre 28.9 was introduced as Omega SA watches' first production wrist chronograph in 1932", "suppose", None),
+    ("mod-omega-chrono-quartz", "cal-omega-1611", "Omega Chrono-Quartz", "the calibre 1611 had a module exclusive to itself", "suppose", None),
+    ("mod-omega-marine-chronometer", "cal-omega-1511", "Omega Marine Chronometer", "The watch was introduced to the market in 1974 under calibre 1511", "probable", "1974"),
+    ("mod-omega-marine-chronometer", "cal-omega-1516", "Omega Marine Chronometer", "In 1976 the calibre 1516 Marine Chronometer was introduced", "probable", "à partir de 1976"),
+    ("mod-omega-constellation-megaquartz", "cal-omega-1510", "Omega Marine Chronometer", "Calibre 1510: A non Marine Chronometer designated watch with an accuracy of 1 second per month branded as the Constellation Megaquartz", "probable", None),
+    ("mod-omega-electroquartz", "cal-omega-1300", "Omega Electroquartz", "Electroquartz beta 21 calibre 1300", "probable", "légende de photo"),
+    ("mod-swatch-moonswatch", "cal-eta-g10-212", "MoonSwatch", "It has a quartz ETA G10.212 movement", "probable", None),
+    ("mod-jaeger-lecoultre-memovox", "cal-jaeger-lecoultre-k489", "Memovox", "These first Memovox models were equipped with the watch calibres K489, K489/1 or K601", "probable", "premiers modèles"),
+    ("mod-jaeger-lecoultre-memovox", "cal-jaeger-lecoultre-k814", "Memovox", "From 1955 on, Memovoxes were also available equipped with the caliber K814", "probable", "à partir de 1955"),
+    ("mod-jaeger-lecoultre-memovox-e855", "cal-jaeger-lecoultre-k825", "Memovox", "the Memovox Automatic (model E855) received a date display with the automatic caliber K825", "probable", None),
+    ("mod-jaeger-lecoultre-memovox", "cal-jaeger-lecoultre-k916", "Memovox", "The calibre K916 was used from 1969 in Memovox models", "probable", "à partir de 1969"),
+    ("mod-jaeger-lecoultre-memovox", "cal-jaeger-lecoultre-k956", "Memovox", "The Memovox was fitted with the caliber K956", "probable", "2003"),
+]
