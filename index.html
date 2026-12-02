@@ -304,6 +304,18 @@ select.search { margin-top: 8px; }
 .ref-photo img { width: 100%; max-height: 320px; object-fit: contain; background: var(--surface-2); border-radius: var(--r); display: block; }
 .ref-photo figcaption { font-size: .74rem; color: var(--muted); margin-top: 6px; overflow-wrap: anywhere; }
 .ref-photo-origine { display: block; }
+.ref-mvt { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); margin-bottom: 10px; }
+.ref-mvt > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 12px 14px; min-height: 44px; }
+.ref-mvt > summary::-webkit-details-marker { display: none; }
+.ref-mvt > summary::after { content: "›"; font-size: 1.3rem; color: var(--muted); transition: transform .15s; }
+.ref-mvt[open] > summary::after { transform: rotate(90deg); }
+.ref-mvt > summary .grow { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.ref-mvt-t { font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.ref-mvt-nom { font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; }
+.ref-mvt > summary .sub { font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
+.ref-mvt-corps { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 12px; }
+.ref-mvt-corps section { margin: 0; }
+.ref-mvt-h { font-size: .82rem; color: var(--muted); font-weight: 600; margin: 4px 0 0; }
 .ref-photo-hs { padding: 30px 14px; text-align: center; font-size: .8rem; color: var(--muted); background: var(--surface-2); border-radius: var(--r); }
 .fact .k { font-size: .78rem; color: var(--muted); grid-column: 1; }
 .fact .v { font-weight: 600; grid-column: 1; overflow-wrap: anywhere; }
@@ -786,6 +798,7 @@ function render(toTop) {
       else if (cur.t === "refcal") [title, content] = viewRefCalibre(cur.id);
       else if (cur.t === "refmod") [title, content] = viewRefModele(cur.id);
       else if (cur.t === "refsrc") [title, content] = viewRefSources();
+      else if (cur.t === "refcals") [title, content] = viewRefCalibres();
     } else {
       [title, content] = ({ accueil: viewAccueil, atelier: viewAtelier, catalogue: viewCatalogue, finances: viewFinances, plus: viewPlus })[S.tab]();
     }
@@ -899,7 +912,7 @@ function viewCatalogue() {
   const archBtn = h("button", { class: "chip-btn", type: "button", "aria-pressed": S.showArchived ? "true" : "false", onclick: () => { S.showArchived = !S.showArchived; render(false); } }, "Afficher les archivées");
   return ["Mes montres", [
     h("section", null, secHead(`${montresActives().length} montre${montresActives().length > 1 ? "s" : ""}`, addBtn("Montre", () => formMontre(), true)), search, h("div", { class: "chips" }, archBtn), listBox),
-    h("section", null, secHead("Référentiel"), h("div", { class: "list" }, rowBtn({ onclick: () => push({ t: "ref" }), lead: h("span", { class: "thumb-ph" }, icon("book")), title: "Calibres et modèles de référence", sub: "Caractéristiques, liens entre calibres, calibre de chaque modèle, avec sources" }))),
+    h("section", null, secHead("Référentiel"), h("div", { class: "list" }, rowBtn({ onclick: () => push({ t: "ref" }), lead: h("span", { class: "thumb-ph" }, icon("book")), title: "Montres de référence", sub: "Chaque montre avec la fiche de son mouvement, photos et sources" }))),
     h("p", { class: "note", text: "Les cotes du marché arrivent en phase 5. Aucune cote n'est affichée sans source." })
   ]];
 }
@@ -2124,49 +2137,139 @@ function refLienRow(l, cible, libelle) {
     refSourceBloc(l));
 }
 
+/* Calibres reliés à un modèle (liens « équipé de »). */
+function refEquipe(id) { return refLiensDe(id).filter((l) => l.type === "equipe" && REF.data.calibres[l.vers]); }
+/* Mouvement d'un modèle, sans rien inventer :
+   - « direct » : une source nomme le calibre de ce modèle ;
+   - « references » : le calibre est documenté pour des références de la famille ;
+   - « famille » : le calibre est documenté pour la famille, pas pour cette référence ;
+   - « inconnu » : aucune source retenue ne le nomme. */
+function refMouvementDe(id) {
+  const d = REF.data, m = d.modeles[id];
+  const direct = refEquipe(id);
+  if (direct.length) return { cas: "direct", liens: direct };
+  const enfants = Object.keys(d.modeles).filter((k) => d.modeles[k].parent === id && refEquipe(k).length);
+  if (enfants.length) return { cas: "references", enfants };
+  if (m && m.parent && refEquipe(m.parent).length) return { cas: "famille", liens: refEquipe(m.parent) };
+  return { cas: "inconnu" };
+}
+function refMouvementResume(id) {
+  const mv = refMouvementDe(id), d = REF.data;
+  const noms = (ls) => [...new Set(ls.map((l) => refCalNom(l.vers)))].join(", ");
+  if (mv.cas === "direct") return "Mouvement " + noms(mv.liens);
+  if (mv.cas === "references") return "Mouvement selon la référence (" + mv.enfants.length + ")";
+  if (mv.cas === "famille") return "Mouvement de la famille : " + noms(mv.liens) + " (non confirmé pour cette référence)";
+  return "Mouvement non documenté";
+}
+
 function viewReferentiel() {
-  if (REF.etat !== "ok") return ["Référentiel", [refAttente()]];
+  if (REF.etat !== "ok") return ["Montres de référence", [refAttente()]];
   const d = REF.data;
   const box = h("div");
   const fill = () => {
     const q = REF.q.trim().toLowerCase();
-    let items;
-    if (REF.vue === "calibres") {
-      items = Object.entries(d.calibres)
-        .filter(([, c]) => !REF.marque || c.fabricant === REF.marque)
-        .filter(([, c]) => !q || [refMarque(c.fabricant), c.nom, ...(c.alias || [])].join(" ").toLowerCase().includes(q))
-        .sort((a, b) => refCalNom(a[0]).localeCompare(refCalNom(b[0]), "fr", { numeric: true }))
-        .map(([id, c]) => rowBtn({ onclick: () => push({ t: "refcal", id }), lead: refVignette(c), title: refCalNom(id), sub: [c.alias && c.alias.length ? c.alias.join(", ") : null, refResume(c)].filter(Boolean).join(" · ") }));
-    } else {
-      items = Object.entries(d.modeles)
-        .filter(([, m]) => !REF.marque || m.marque === REF.marque)
-        .filter(([, m]) => !q || [refMarque(m.marque), m.nom].join(" ").toLowerCase().includes(q))
-        .sort((a, b) => refModNom(a[0]).localeCompare(refModNom(b[0]), "fr", { numeric: true }))
-        .map(([id, m]) => {
-          const cals = refLiensDe(id).filter((l) => l.type === "equipe").map((l) => d.calibres[l.vers] ? d.calibres[l.vers].nom : l.vers);
-          return rowBtn({ onclick: () => push({ t: "refmod", id }), lead: refVignette(m), title: refModNom(id), sub: cals.length ? "Calibre " + [...new Set(cals)].join(", ") : (m.parent ? "Famille " + refModNom(m.parent) : "Famille") });
-        });
-    }
-    box.replaceChildren(listOrEmpty(items.slice(0, 400), q ? "Rien ne correspond à cette recherche dans le référentiel." : "Aucune entrée pour ce filtre."));
+    const items = Object.entries(d.modeles)
+      .filter(([, m]) => !REF.marque || m.marque === REF.marque)
+      .filter(([id, m]) => {
+        if (!q) return true;
+        // la recherche porte aussi sur le mouvement : « 7750 » trouve les montres qui l'utilisent
+        const cals = refEquipe(id).map((l) => refCalNom(l.vers));
+        return [refMarque(m.marque), m.nom, ...cals].join(" ").toLowerCase().includes(q);
+      })
+      .sort((a, b) => refModNom(a[0]).localeCompare(refModNom(b[0]), "fr", { numeric: true }))
+      .map(([id, m]) => rowBtn({ onclick: () => push({ t: "refmod", id }), lead: refVignette(m) || h("span", { class: "thumb-ph" }, icon("watch")), title: refModNom(id), sub: refMouvementResume(id) }));
+    box.replaceChildren(listOrEmpty(items, q ? "Aucune montre ne correspond à cette recherche." : "Aucune montre pour cette marque."));
   };
   fill();
-  const search = h("input", { class: "search", type: "search", placeholder: REF.vue === "calibres" ? "Chercher : 2824, 7750, Seiko 7S26…" : "Chercher : Submariner, Speedmaster…", value: REF.q, "aria-label": "Chercher dans le référentiel" });
+  const search = h("input", { class: "search", type: "search", placeholder: "Chercher : Submariner, Speedmaster, 7750…", value: REF.q, "aria-label": "Chercher une montre" });
   search.addEventListener("input", () => { REF.q = search.value; fill(); });
-  const marques = [...new Set(Object.values(REF.vue === "calibres" ? d.calibres : d.modeles).map((x) => x.fabricant || x.marque))].sort((a, b) => refMarque(a).localeCompare(refMarque(b)));
+  const marques = [...new Set(Object.values(d.modeles).map((x) => x.marque))].sort((a, b) => refMarque(a).localeCompare(refMarque(b)));
   const sel = h("select", { class: "search", "aria-label": "Filtrer par marque" }, h("option", { value: "", text: "Toutes les marques" }), marques.map((m) => h("option", { value: m, text: refMarque(m), selected: REF.marque === m })));
   sel.addEventListener("change", () => { REF.marque = sel.value; fill(); });
-  const onglet = (k, l, n) => h("button", { class: "chip-btn", type: "button", "aria-pressed": REF.vue === k ? "true" : "false", onclick: () => { REF.vue = k; REF.marque = ""; render(false); } }, `${l} (${n})`);
-  return ["Référentiel", [
+  const nbMod = Object.keys(d.modeles).length;
+  const nbDoc = Object.keys(d.modeles).filter((k) => ["direct", "references"].includes(refMouvementDe(k).cas)).length;
+  return ["Montres de référence", [
     h("section", null,
       h("p", { class: "eyebrow", text: "Base de référence, en lecture seule" }),
-      h("h1", { text: "Calibres et modèles" }),
-      h("p", { class: "muted", text: "Chaque valeur cite sa source et sa révision. Touchez une source pour lire l'extrait." })),
+      h("h1", { text: `${nbMod} montres` }),
+      h("p", { class: "muted", text: `Chaque fiche contient la fiche de son mouvement. Mouvement nommé par une source : ${nbDoc} sur ${nbMod}. Chaque valeur cite sa source.` })),
+    h("section", null, search, sel, box),
     h("section", null,
-      h("div", { class: "chips" }, onglet("calibres", "Calibres", Object.keys(d.calibres).length), onglet("modeles", "Modèles", Object.keys(d.modeles).length)),
-      search, sel, box),
-    h("section", null,
-      h("div", { class: "list" }, rowBtn({ onclick: () => push({ t: "refsrc" }), title: "Sources et licence", sub: `${Object.keys(d.sources).length} articles · Wikipédia et Wikidata · base du ${fmtDate(d.genere_le)}` })))
+      h("div", { class: "list" },
+        rowBtn({ onclick: () => push({ t: "refcals" }), title: `Tous les mouvements (${Object.keys(d.calibres).length})`, sub: "Y compris ceux qu'aucune source ne relie encore à une montre" }),
+        rowBtn({ onclick: () => push({ t: "refsrc" }), title: "Sources et licence", sub: `${Object.keys(d.sources).length} articles · Wikipédia, Wikidata, Wikimedia Commons · base du ${fmtDate(d.genere_le)}` })))
   ]];
+}
+
+/* Liste de tous les calibres (accès secondaire : le catalogue part des montres). */
+function viewRefCalibres() {
+  if (REF.etat !== "ok") return ["Mouvements", [refAttente()]];
+  const d = REF.data;
+  const box = h("div");
+  const fill = () => {
+    const q = (REF.qcal || "").trim().toLowerCase();
+    const items = Object.entries(d.calibres)
+      .filter(([, c]) => !q || [refMarque(c.fabricant), c.nom, ...(c.alias || [])].join(" ").toLowerCase().includes(q))
+      .sort((a, b) => refCalNom(a[0]).localeCompare(refCalNom(b[0]), "fr", { numeric: true }))
+      .map(([id, c]) => {
+        const n = refLiensVers(id).filter((l) => l.type === "equipe").length;
+        return rowBtn({ onclick: () => push({ t: "refcal", id }), lead: refVignette(c), title: refCalNom(id), sub: [refResume(c), n ? `dans ${n} montre${n > 1 ? "s" : ""}` : "aucune montre reliée"].join(" · ") });
+      });
+    box.replaceChildren(listOrEmpty(items, "Aucun mouvement ne correspond à cette recherche."));
+  };
+  fill();
+  const search = h("input", { class: "search", type: "search", placeholder: "Chercher : 2824, 7750, Seiko 7S26…", value: REF.qcal || "", "aria-label": "Chercher un mouvement" });
+  search.addEventListener("input", () => { REF.qcal = search.value; fill(); });
+  return ["Mouvements", [
+    h("section", null, h("p", { class: "eyebrow", text: "Base de référence" }), h("h1", { text: "Tous les mouvements" }),
+      h("p", { class: "muted", text: "Pour retrouver un calibre seul. Les montres restent l'entrée principale du catalogue." })),
+    h("section", null, search, box)
+  ]];
+}
+
+/* Fiche du mouvement, intégrée à la fiche montre. */
+function refFicheMouvement(l, titre, ouvert, marqueMontre) {
+  const cid = l.vers, c = REF.data.calibres[cid];
+  const liensCal = [...refLiensDe(cid).filter((x) => x.type !== "equipe").map((x) => [x, x.vers, REF_LIENS[x.type] ? REF_LIENS[x.type][0] : x.type]),
+    ...refLiensVers(cid).filter((x) => x.type !== "equipe").map((x) => [x, x.de, REF_LIENS[x.type] ? REF_LIENS[x.type][1] : x.type])];
+  return h("details", { class: "ref-mvt", open: ouvert ? "" : null },
+    h("summary", null,
+      h("span", { class: "grow" },
+        h("span", { class: "ref-mvt-t", text: titre }),
+        h("span", { class: "ref-mvt-nom", text: refCalNom(cid) }),
+        h("span", { class: "sub", text: [l.periode, refResume(c)].filter(Boolean).join(" · ") }))),
+    h("div", { class: "ref-mvt-corps" },
+      h("div", { class: "ref-commune" }, h("span", { class: "k", text: marqueMontre && l.de !== REF.ficheMontre ? "Source : ce mouvement équipe la famille" : "Source : ce mouvement équipe cette montre" }), refSourceBloc(l)),
+      refPhotos(c.photos, "Photo d'un " + refCalNom(cid)),
+      h("h3", { class: "ref-mvt-h", text: "Caractéristiques" }), refFaitsListe(c, REF_CHAMPS),
+      refDocumentsSection(c),
+      liensCal.length ? h("div", null, h("h3", { class: "ref-mvt-h", text: "Liens avec d'autres calibres" }), liensCal.map(([x, cible, lib]) => refLienRow(x, cible, lib))) : null,
+      c.fabricant !== marqueMontre ? refMarqueSection(c.fabricant, "Fabricant") : null,
+      h("div", { class: "list" }, rowBtn({ onclick: () => push({ t: "refcal", id: cid }), title: "Fiche complète du calibre", sub: "Toutes les montres qui l'utilisent" }))));
+}
+function refSectionMouvement(id) {
+  REF.ficheMontre = id;
+  const mv = refMouvementDe(id), d = REF.data;
+  if (mv.cas === "direct") {
+    const n = mv.liens.length;
+    return h("section", null, secHead(n > 1 ? `Mouvements (${n} selon la période ou la version)` : "Mouvement"),
+      mv.liens.map((l, i) => refFicheMouvement(l, n > 1 ? `Mouvement ${i + 1} sur ${n}` : "Mouvement", i === 0, d.modeles[id].marque)));
+  }
+  if (mv.cas === "references") {
+    return h("section", null, secHead("Mouvement"),
+      h("p", { class: "note", text: "Les sources ne nomment pas un mouvement unique pour toute la famille : il dépend de la référence. Touchez une référence pour voir la fiche de son mouvement." }),
+      h("div", { class: "list" }, mv.enfants.map((k) => rowBtn({ onclick: () => push({ t: "refmod", id: k }), lead: refVignette(d.modeles[k]), title: d.modeles[k].nom, sub: refMouvementResume(k) }))));
+  }
+  if (mv.cas === "famille") {
+    const p = d.modeles[id].parent;
+    return h("section", null, secHead("Mouvement"),
+      h("div", { class: "banner warn" }, `Aucune source ne nomme le mouvement de cette référence. Ci-dessous, ce que les sources documentent pour la famille ${refModNom(p)} : à vérifier sur la montre.`),
+      mv.liens.map((l, i) => refFicheMouvement(l, "Mouvement documenté pour la famille", i === 0, d.modeles[id].marque)));
+  }
+  return h("section", null, secHead("Mouvement"),
+    h("div", { class: "card" },
+      h("p", { text: "Mouvement non documenté." }),
+      h("p", { class: "note", text: "Aucune des sources retenues (Wikipédia, Wikidata) ne nomme le calibre de cette montre. Rien n'est affiché de mémoire. Pour le connaître : lire le calibre gravé sur la platine fond ouvert, ou ouvrir un dossier dans l'espace Identifier." })));
 }
 
 function viewRefCalibre(id) {
@@ -2203,22 +2306,18 @@ function viewRefModele(id) {
   if (REF.etat !== "ok") return ["Modèle", [refAttente()]];
   const m = REF.data.modeles[id];
   if (!m) return ["Modèle", [h("p", { class: "empty", text: "Ce modèle n'est pas dans le référentiel." })]];
-  const cals = refLiensDe(id).filter((l) => l.type === "equipe");
   const enfants = Object.entries(REF.data.modeles).filter(([, x]) => x.parent === id).sort((a, b) => a[1].nom.localeCompare(b[1].nom, "fr", { numeric: true }));
   return [m.nom, [
     h("section", null,
-      h("p", { class: "eyebrow", text: (m.parent ? "Référence" : "Modèle") + " · " + refMarque(m.marque) }),
+      h("p", { class: "eyebrow", text: (m.parent ? "Montre · référence" : "Montre") + " · " + refMarque(m.marque) }),
       h("h1", { text: refModNom(id) }),
       m.parent ? h("div", { class: "list" }, rowBtn({ onclick: () => push({ t: "refmod", id: m.parent }), title: refModNom(m.parent), sub: "Famille" })) : null,
       refWikidata(m)),
     refPhotos(m.photos, refModNom(id)),
+    refSectionMouvement(id),
     Object.keys(m.faits).length ? h("section", null, secHead("Repères"), refFaitsListe(m, REF_MODELE_CHAMPS)) : null,
-    h("section", null, secHead("Calibres"),
-      cals.length ? cals.map((l) => refLienRow(l, l.vers, "Calibre")) : h("p", { class: "empty", text: enfants.length ? "Le calibre n'est pas documenté au niveau de la famille ; voir les références ci-dessous." : "Aucune source retenue ne documente le calibre de ce modèle." })),
-    enfants.length ? h("section", null, secHead(`Références (${enfants.length})`), h("div", { class: "list" }, enfants.map(([eid]) => {
-      const ec = refLiensDe(eid).filter((l) => l.type === "equipe").map((l) => REF.data.calibres[l.vers] ? REF.data.calibres[l.vers].nom : l.vers);
-      return rowBtn({ onclick: () => push({ t: "refmod", id: eid }), title: REF.data.modeles[eid].nom, sub: ec.length ? "Calibre " + [...new Set(ec)].join(", ") : "Calibre non documenté" });
-    }))) : null,
+    enfants.length ? h("section", null, secHead(`Références (${enfants.length})`), h("div", { class: "list" }, enfants.map(([eid]) =>
+      rowBtn({ onclick: () => push({ t: "refmod", id: eid }), lead: refVignette(REF.data.modeles[eid]), title: REF.data.modeles[eid].nom, sub: refMouvementResume(eid) })))) : null,
     refMarqueSection(m.marque, "Marque"),
     h("section", null, secHead("Sources"), h("div", { class: "list" }, m.sources.map((s) => refSourceBloc({ s, c: "probable" }))))
   ]];
