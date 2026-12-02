@@ -10,8 +10,9 @@ const REF_CHAMPS = [
   ["reserve_h", "Réserve de marche", "h"], ["precision_s_j", "Précision annoncée", "s/j"],
   ["fonctions", "Fonctions", ""], ["regulateur", "Raquetterie", ""], ["ligne_produit", "Gamme du fabricant", ""],
   ["statut", "Statut", ""], ["particularites_en", "Particularités (texte de la source, en anglais)", ""],
-  ["utilise_dans_en", "Utilisé dans (texte de la source, en anglais)", ""]
+  ["utilise_dans_en", "Utilisé dans (texte de la source, en anglais)", ""], ["fiche_fabricant", "Fiche du fabricant", ""]
 ];
+const REF_MARQUE_CHAMPS = [["pays", "Pays", ""], ["fondation", "Fondation", ""], ["fin", "Fin d'activité", ""], ["siege", "Siège", ""], ["groupe", "Groupe", ""], ["site", "Site officiel", ""]];
 const REF_MODELE_CHAMPS = [["debut", "Lancement", ""], ["periode", "Période", ""]];
 const REF_LIENS = {
   derive_de: ["Dérivé de", "Calibres dérivés"],
@@ -57,7 +58,7 @@ function refSourceBloc(o) {
     h("div", { class: "ref-src-body" },
       o.x ? h("p", { class: "ref-x", text: o.x.startsWith("Tableau") ? o.x : "« " + o.x + " »" }) : null,
       o.note ? h("p", { class: "note", text: o.note }) : null,
-      h("p", { class: "note" }, `Révision du ${fmtDate(s.revision_le)} · ${s.licence || ""} · `,
+      h("p", { class: "note" }, `${s.revision ? "Révision du" : "Consulté le"} ${fmtDate(s.revision_le)} · ${s.licence || ""} · `,
         s.url ? h("a", { href: s.url, target: "_blank", rel: "noopener" }, "ouvrir la source") : null)));
 }
 function refFaitsListe(obj, champs) {
@@ -71,11 +72,20 @@ function refFaitsListe(obj, champs) {
     if (!arr || !arr.length) continue;
     lignes.push(h("div", { class: "ref-fait" },
       h("span", { class: "k", text: l }),
-      arr.map((f) => h("div", null, h("span", { class: "v", text: refVal(f, u) }), unique ? null : refSourceBloc(f)))));
+      arr.map((f) => h("div", null, /^https?:\/\//.test(String(f.v)) ? h("a", { class: "v", href: f.v, target: "_blank", rel: "noopener", text: String(f.v).replace(/^https?:\/\/(www\.)?/, "") }) : h("span", { class: "v", text: refVal(f, u) }), unique ? null : refSourceBloc(f)))));
   }
   if (!lignes.length) return h("p", { class: "empty", text: "Aucune caractéristique chiffrée dans les sources retenues." });
   return h("div", { class: "card ref-faits" }, lignes,
     unique ? h("div", { class: "ref-commune" }, h("span", { class: "k", text: "Source de toutes ces valeurs" }), refSourceBloc(tous[0])) : null);
+}
+function refWikidata(obj) {
+  if (!obj.wikidata) return null;
+  return h("p", { class: "note" }, "Wikidata : ", h("a", { href: "https://www.wikidata.org/wiki/" + obj.wikidata, target: "_blank", rel: "noopener", text: obj.wikidata }), obj.note_wikidata ? " · " + obj.note_wikidata : "");
+}
+function refMarqueSection(mid, titre) {
+  const m = REF.data.marques[mid];
+  if (!m || !m.faits || !Object.keys(m.faits).length) return null;
+  return h("section", null, secHead(titre + " · " + m.nom), refFaitsListe(m, REF_MARQUE_CHAMPS), refWikidata(m));
 }
 function refLiensDe(id) { return REF.data.liens.filter((l) => l.de === id); }
 function refLiensVers(id) { return REF.data.liens.filter((l) => l.vers === id); }
@@ -127,7 +137,7 @@ function viewReferentiel() {
       h("div", { class: "chips" }, onglet("calibres", "Calibres", Object.keys(d.calibres).length), onglet("modeles", "Modèles", Object.keys(d.modeles).length)),
       search, sel, box),
     h("section", null,
-      h("div", { class: "list" }, rowBtn({ onclick: () => push({ t: "refsrc" }), title: "Sources et licence", sub: `${Object.keys(d.sources).length} articles · ${d.licence ? "CC BY-SA 4.0" : ""} · base du ${fmtDate(d.genere_le)}` })))
+      h("div", { class: "list" }, rowBtn({ onclick: () => push({ t: "refsrc" }), title: "Sources et licence", sub: `${Object.keys(d.sources).length} articles · Wikipédia et Wikidata · base du ${fmtDate(d.genere_le)}` })))
   ]];
 }
 
@@ -148,11 +158,13 @@ function viewRefCalibre(id) {
     h("section", null,
       h("p", { class: "eyebrow", text: "Calibre · " + refMarque(c.fabricant) }),
       h("h1", { text: refCalNom(id) }),
-      c.alias && c.alias.length ? h("p", { class: "muted", text: "Aussi appelé " + c.alias.join(", ") }) : null),
+      c.alias && c.alias.length ? h("p", { class: "muted", text: "Aussi appelé " + c.alias.join(", ") }) : null,
+      refWikidata(c)),
     h("section", null, secHead("Caractéristiques"), refFaitsListe(c, REF_CHAMPS)),
     h("section", null, secHead("Liens avec d'autres calibres"), blocs.length ? blocs : h("p", { class: "empty", text: "Aucun lien documenté par les sources retenues." })),
     h("section", null, secHead(`Monté dans${montes.length ? " (" + montes.length + ")" : ""}`),
       montes.length ? montes.map((l) => refLienRow(l, l.de, "Modèle")) : h("p", { class: "empty", text: "Aucun modèle documenté par les sources retenues." })),
+    refMarqueSection(c.fabricant, "Fabricant"),
     h("p", { class: "note", text: "« Probable » : affirmé par une source encyclopédique, non vérifié sur pièce. Pour une montre de l'atelier, seule une vérification nommée la fait passer à « Confirmé »." })
   ]];
 }
@@ -167,14 +179,16 @@ function viewRefModele(id) {
     h("section", null,
       h("p", { class: "eyebrow", text: (m.parent ? "Référence" : "Modèle") + " · " + refMarque(m.marque) }),
       h("h1", { text: refModNom(id) }),
-      m.parent ? h("div", { class: "list" }, rowBtn({ onclick: () => push({ t: "refmod", id: m.parent }), title: refModNom(m.parent), sub: "Famille" })) : null),
+      m.parent ? h("div", { class: "list" }, rowBtn({ onclick: () => push({ t: "refmod", id: m.parent }), title: refModNom(m.parent), sub: "Famille" })) : null,
+      refWikidata(m)),
     Object.keys(m.faits).length ? h("section", null, secHead("Repères"), refFaitsListe(m, REF_MODELE_CHAMPS)) : null,
     h("section", null, secHead("Calibres"),
-      cals.length ? cals.map((l) => refLienRow(l, l.vers, "Calibre")) : h("p", { class: "empty", text: "Le calibre de ce modèle n'est pas documenté au niveau de la famille ; voir les références." })),
+      cals.length ? cals.map((l) => refLienRow(l, l.vers, "Calibre")) : h("p", { class: "empty", text: enfants.length ? "Le calibre n'est pas documenté au niveau de la famille ; voir les références ci-dessous." : "Aucune source retenue ne documente le calibre de ce modèle." })),
     enfants.length ? h("section", null, secHead(`Références (${enfants.length})`), h("div", { class: "list" }, enfants.map(([eid]) => {
       const ec = refLiensDe(eid).filter((l) => l.type === "equipe").map((l) => REF.data.calibres[l.vers] ? REF.data.calibres[l.vers].nom : l.vers);
       return rowBtn({ onclick: () => push({ t: "refmod", id: eid }), title: REF.data.modeles[eid].nom, sub: ec.length ? "Calibre " + [...new Set(ec)].join(", ") : "Calibre non documenté" });
     }))) : null,
+    refMarqueSection(m.marque, "Marque"),
     h("section", null, secHead("Sources"), h("div", { class: "list" }, m.sources.map((s) => refSourceBloc({ s, c: "probable" }))))
   ]];
 }
@@ -185,9 +199,9 @@ function viewRefSources() {
   return ["Sources", [
     h("section", null, h("h1", { text: "Sources et licence" }), h("p", { text: d.licence })),
     h("section", null, h("div", { class: "card" }, h("dl", { class: "dl" }, Object.entries(d.confiance || {}).map(([k, v]) => [h("dt", { text: (REF_CONF[k] || [k])[0] }), h("dd", { text: v })])))),
-    h("section", null, secHead(`Articles utilisés (${Object.keys(d.sources).length})`),
+    h("section", null, secHead(`Sources utilisées (${Object.keys(d.sources).length})`),
       h("div", { class: "list" }, Object.values(d.sources).map((s) => h("a", { class: "row", href: s.url, target: "_blank", rel: "noopener" },
-        h("span", { class: "grow" }, h("span", { class: "ttl", text: s.titre }), h("span", { class: "sub", text: `Révision ${s.revision} du ${fmtDate(s.revision_le)} · ${s.licence}` })))))),
+        h("span", { class: "grow" }, h("span", { class: "ttl", text: s.titre }), h("span", { class: "sub", text: `${s.revision ? "Révision " + s.revision + " du " : "Consulté le "}${fmtDate(s.revision_le)} · ${s.licence}` })))))),
     h("p", { class: "note", text: "Pour corriger ou compléter une donnée, il faut une source réutilisable : le référentiel ne contient rien de saisi de mémoire." })
   ]];
 }

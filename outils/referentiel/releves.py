@@ -32,6 +32,7 @@ MARQUES = {
     "hamilton": "Hamilton",
     "iwc": "IWC",
     "blancpain": "Blancpain",
+    "miyota": "Miyota",
 }
 
 # Calibres cités seulement dans le texte (les tableaux en ajoutent d'autres).
@@ -197,7 +198,7 @@ MODELES = [
     ("mod-omega-speedmaster-145022", "omega", "Speedmaster réf. 145.022", "mod-omega-speedmaster", "Omega Speedmaster", "with the introduction of the reference 145.022 Speedmaster", {"debut": 1968}),
     ("mod-omega-speedmaster-professional", "omega", "Speedmaster Professional", "mod-omega-speedmaster", "Omega Speedmaster", "update the standard-production Speedmaster Professional with a new movement", {}),
     ("mod-omega-speedmaster-racing", "omega", "Speedmaster Racing (44,25 mm)", "mod-omega-speedmaster", "Omega Speedmaster", "The current line of Speedmaster Racing models have been increased to a larger 44.25 mm case", {}),
-    ("mod-omega-seamaster-professional-300", "omega", "Seamaster Professional 300", None, "ETA SA", "Omega's Seamaster line of watches (including the Seamaster Professional 300)", {}),
+    ("mod-omega-seamaster-professional-300", "omega", "Seamaster Professional 300", "mod-omega-seamaster", "ETA SA", "Omega's Seamaster line of watches (including the Seamaster Professional 300)", {}),
     ("mod-heuer-monaco", "heuer", "Monaco", None, "TAG Heuer Monaco", "the original Jack Heuer designed Monaco was introduced simultaneously in Geneva and New York City in 1969", {"debut": 1969}),
     ("mod-heuer-monaco-1533", "heuer", "Monaco 1533", "mod-heuer-monaco", "TAG Heuer Monaco", "The Monaco 1533 was the last model to use the Calibre 15 movement", {}),
     ("mod-heuer-monaco-73633", "heuer", "Monaco 73633", "mod-heuer-monaco", "TAG Heuer Monaco", "The Monaco model 73633 was introduced in 1972", {"debut": 1972}),
