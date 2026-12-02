@@ -18,6 +18,7 @@ from texte import texte_brut, norm  # noqa: E402
 from wikitable import tables  # noqa: E402
 import releves as R  # noqa: E402
 import wikidata as W  # noqa: E402
+import documents as D  # noqa: E402
 
 # Clé de page -> titre exact de l'article sur en.wikipedia.org
 PAGES = {
@@ -391,6 +392,9 @@ def main():
     if b.erreurs:
         print("\n".join(b.erreurs)); sys.exit(1)
     data = b.json()
+    err = D.appliquer(data)
+    if err:
+        print("\n".join(err)); sys.exit(1)
     sortie.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     print(f"{sortie} : {len(data['calibres'])} calibres, {len(data['modeles'])} modèles, {len(data['liens'])} liens, "
           f"{len(data['sources'])} sources, {sortie.stat().st_size // 1024} Ko")

@@ -58,6 +58,7 @@ rep('.fact:first-child { border-top: 0; }', '''.fact:first-child { border-top: 0
 .ref-src summary::-webkit-details-marker { display: none; }
 .ref-src-body { padding: 6px 0 2px 2px; }
 .ref-x { margin: 0 0 4px; font-style: italic; color: var(--ink); overflow-wrap: anywhere; }
+a.row { color: inherit; text-decoration: none; }
 .ref-lien { margin-bottom: 8px; }
 .ref-lien .ref-src { padding: 0 14px; }
 .ref-groupe { margin-bottom: 10px; }

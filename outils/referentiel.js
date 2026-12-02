@@ -161,6 +161,7 @@ function viewRefCalibre(id) {
       c.alias && c.alias.length ? h("p", { class: "muted", text: "Aussi appelé " + c.alias.join(", ") }) : null,
       refWikidata(c)),
     h("section", null, secHead("Caractéristiques"), refFaitsListe(c, REF_CHAMPS)),
+    refDocumentsSection(c),
     h("section", null, secHead("Liens avec d'autres calibres"), blocs.length ? blocs : h("p", { class: "empty", text: "Aucun lien documenté par les sources retenues." })),
     h("section", null, secHead(`Monté dans${montes.length ? " (" + montes.length + ")" : ""}`),
       montes.length ? montes.map((l) => refLienRow(l, l.de, "Modèle")) : h("p", { class: "empty", text: "Aucun modèle documenté par les sources retenues." })),
@@ -191,6 +192,23 @@ function viewRefModele(id) {
     refMarqueSection(m.marque, "Marque"),
     h("section", null, secHead("Sources"), h("div", { class: "list" }, m.sources.map((s) => refSourceBloc({ s, c: "probable" }))))
   ]];
+}
+
+/* Documents techniques : liens vers les PDF publiés par le fabricant ou par un fournisseur
+   de fournitures. Aucun PDF n'est copié dans l'application (documents sous copyright). */
+const REF_DOC_NIVEAU = { fabricant: ["Site du fabricant", "accent"], fournisseur: ["Copie chez un fournisseur", "warn"] };
+function refDocumentsSection(c) {
+  const docs = c.documents || [];
+  const corps = docs.length
+    ? h("div", { class: "list" }, docs.map((d) => h("a", { class: "row", href: d.url, target: "_blank", rel: "noopener" },
+        h("span", { class: "grow" },
+          h("span", { class: "ttl", text: d.titre }),
+          h("span", { class: "sub", text: [d.editeur, d.type, d.edition, d.langues, "chez " + d.hebergeur, "lien vérifié le " + fmtDate(d.verifie_le)].filter(Boolean).join(" · ") }),
+          d.note ? h("span", { class: "sub", text: d.note }) : null),
+        pill(...(REF_DOC_NIVEAU[d.niveau] || [d.niveau, ""])))))
+    : h("p", { class: "empty", text: "Aucun document technique public connu pour ce calibre (fabricant ou fournisseur)." });
+  return h("section", null, secHead(`Documents techniques${docs.length ? " (" + docs.length + ")" : ""}`), corps,
+    docs.length ? h("p", { class: "note", text: "Documents du fabricant, protégés par le droit d'auteur : ils s'ouvrent sur le site qui les publie (réseau nécessaire). Enregistrez le PDF sur le téléphone pour l'avoir à l'établi." }) : null);
 }
 
 function viewRefSources() {
