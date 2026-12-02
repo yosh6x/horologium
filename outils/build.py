@@ -34,6 +34,37 @@ i = src.index('function viewPlus() {'); j = src.index('function viewTaux() {')
 src = src[:i] + plus.split('function blobToDataURL')[0] + src[j:]
 i = src.index('async function exportData() {'); j = src.index('/* ---------- Démarrage')
 src = src[:i] + 'function blobToDataURL' + plus.split('function blobToDataURL', 1)[1] + '\n' + src[j:]
+# ---------- Référentiel calibres / modèles (outils/referentiel.js, données dans referentiel.json) ----------
+referentiel = (base / 'referentiel.js').read_text()
+rep('      else if (cur.t === "idf") [title, content] = viewIdentification(cur.id);',
+    '      else if (cur.t === "idf") [title, content] = viewIdentification(cur.id);\n'
+    '      else if (cur.t === "ref") [title, content] = viewReferentiel();\n'
+    '      else if (cur.t === "refcal") [title, content] = viewRefCalibre(cur.id);\n'
+    '      else if (cur.t === "refmod") [title, content] = viewRefModele(cur.id);\n'
+    '      else if (cur.t === "refsrc") [title, content] = viewRefSources();')
+rep('function viewSpace(k) {', referentiel + '\nfunction viewSpace(k) {')
+rep('''    h("p", { class: "note", text: "Le catalogue des modèles recherchés et leurs cotes arrivent en phase 5. Aucune cote n'est affichée sans source." })''',
+    '''    h("section", null, secHead("Référentiel"), h("div", { class: "list" }, rowBtn({ onclick: () => push({ t: "ref" }), lead: h("span", { class: "thumb-ph" }, icon("book")), title: "Calibres et modèles de référence", sub: "Caractéristiques, liens entre calibres, calibre de chaque modèle, avec sources" }))),
+    h("p", { class: "note", text: "Les cotes du marché arrivent en phase 5. Aucune cote n'est affichée sans source." })''')
+rep('''      h("p", { class: "note", text: "Le mouvement est rattaché à cette montre. Un calibre saisi de mémoire reste « supposé » tant qu'aucun document ne le confirme." })),''',
+    '''      h("p", { class: "note", text: "Le mouvement est rattaché à cette montre. Un calibre saisi de mémoire reste « supposé » tant qu'aucun document ne le confirme." }),
+      refBlocMontre(m)),''')
+rep('.fact:first-child { border-top: 0; }', '''.fact:first-child { border-top: 0; }
+.ref-faits { display: flex; flex-direction: column; gap: 12px; }
+.ref-fait .k { display: block; font-size: .78rem; color: var(--muted); }
+.ref-fait .v { font-weight: 600; overflow-wrap: anywhere; }
+.ref-src { margin: 4px 0 2px; font-size: .8rem; color: var(--muted); }
+.ref-src summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; overflow-wrap: anywhere; }
+.ref-src summary::-webkit-details-marker { display: none; }
+.ref-src-body { padding: 6px 0 2px 2px; }
+.ref-x { margin: 0 0 4px; font-style: italic; color: var(--ink); overflow-wrap: anywhere; }
+.ref-lien { margin-bottom: 8px; }
+.ref-lien .ref-src { padding: 0 14px; }
+.ref-groupe { margin-bottom: 10px; }
+.ref-groupe h3 { font-size: .82rem; color: var(--muted); font-weight: 600; margin: 0 0 6px; text-transform: none; }
+select.search { margin-top: 8px; }
+.ref-commune { border-top: 1px solid var(--line); padding-top: 10px; }
+.ref-commune .k { display: block; font-size: .78rem; color: var(--muted); }''')
 # boot extras
 rep('boot();\n</script>', '''window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); S.installEvt = e; scheduleRender(); });
 try { S.lastExport = localStorage.getItem("horologium-dernier-export"); } catch {}
