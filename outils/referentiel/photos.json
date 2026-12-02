@@ -1,0 +1,676 @@
+{
+ "modeles": {
+  "mod-ap-royal-oak": [
+   {
+    "fichier": "File:Audemars Piguet Royal Oak Tradition d'Excellence 4, ref. 25969, risalente al 2004.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Audemars_Piguet_Royal_Oak_Tradition_d%27Excellence_4%2C_ref._25969%2C_risalente_al_2004.jpg/500px-Audemars_Piguet_Royal_Oak_Tradition_d%27Excellence_4%2C_ref._25969%2C_risalente_al_2004.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Audemars_Piguet_Royal_Oak_Tradition_d%27Excellence_4,_ref._25969,_risalente_al_2004.jpg",
+    "auteur": "EMore98",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Audemars Piguet Royal Oak Tradition d'Excellence 4, ref. 25969, risalente al 2004",
+    "origine": "Image principale de l'article Wikipédia « Audemars Piguet Royal Oak »"
+   }
+  ],
+  "mod-heuer-monaco": [
+   {
+    "fichier": "File:TAG Heuer Monaco 40th Anniversary re-edition.JPG",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/TAG_Heuer_Monaco_40th_Anniversary_re-edition.JPG/500px-TAG_Heuer_Monaco_40th_Anniversary_re-edition.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:TAG_Heuer_Monaco_40th_Anniversary_re-edition.JPG",
+    "auteur": "Ferengi",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "TAG Heuer Monaco 40th Anniversary re-edition with Calibre 11, at Athina Fair 2009.",
+    "origine": "Image principale de l'article Wikipédia « TAG Heuer Monaco »"
+   },
+   {
+    "fichier": "File:Steve McQueen Monaco White face CW2118.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Steve_McQueen_Monaco_White_face_CW2118.jpg/500px-Steve_McQueen_Monaco_White_face_CW2118.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Steve_McQueen_Monaco_White_face_CW2118.jpg",
+    "auteur": "DavidBSV12",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Limited edition Steve McQueen CW2118 Monaco to celebrate what would have been his 75th Birthday",
+    "origine": "Image (P18) de l'élément Wikidata"
+   }
+  ],
+  "mod-jaeger-lecoultre-memovox": [
+   {
+    "fichier": "File:Jaeger-LeCoultre Memovox model E855 with calibre K825 (2).JPG",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Jaeger-LeCoultre_Memovox_model_E855_with_calibre_K825_%282%29.JPG/500px-Jaeger-LeCoultre_Memovox_model_E855_with_calibre_K825_%282%29.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Jaeger-LeCoultre_Memovox_model_E855_with_calibre_K825_(2).JPG",
+    "auteur": "Ghilt",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "automatic alarm wrist watch from the 1960's by swiss manufacturer JLC",
+    "origine": "Image principale de l'article Wikipédia « Memovox »"
+   }
+  ],
+  "mod-omega-chrono-quartz": [
+   {
+    "fichier": "File:Chrono-Quartz 1.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Chrono-Quartz_1.jpg/500px-Chrono-Quartz_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chrono-Quartz_1.jpg",
+    "auteur": "Omega-collector",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Omega calibre 1611 Chrono-Quartz",
+    "origine": "Image principale de l'article Wikipédia « Omega Chrono-Quartz »"
+   }
+  ],
+  "mod-omega-electroquartz": [
+   {
+    "fichier": "File:Omega Electroquartz beta 21 calibre 1300.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Omega_Electroquartz_beta_21_calibre_1300.jpg/500px-Omega_Electroquartz_beta_21_calibre_1300.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Omega_Electroquartz_beta_21_calibre_1300.jpg",
+    "auteur": "Omega-collector",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Electroquartz beta 21 calibre 1300",
+    "origine": "Image principale de l'article Wikipédia « Omega Electroquartz »"
+   }
+  ],
+  "mod-omega-flightmaster": [
+   {
+    "fichier": "File:Omega Flightmaster ref. ST 145.036 dei primi anni Settanta.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Omega_Flightmaster_ref._ST_145.036_dei_primi_anni_Settanta.jpg/500px-Omega_Flightmaster_ref._ST_145.036_dei_primi_anni_Settanta.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Omega_Flightmaster_ref._ST_145.036_dei_primi_anni_Settanta.jpg",
+    "auteur": "EMore98",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Omega Flightmaster ref. ST 145.036 dei primi anni Settanta",
+    "origine": "Image principale de l'article Wikipédia « Omega Flightmaster »"
+   }
+  ],
+  "mod-omega-marine-chronometer": [
+   {
+    "fichier": "File:OMC calibre 1516.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/OMC_calibre_1516.jpg/500px-OMC_calibre_1516.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:OMC_calibre_1516.jpg",
+    "auteur": "Omega-collector",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Omega Constellation Megaquartz F2.4 Marine Chronometer 1516",
+    "origine": "Image principale de l'article Wikipédia « Omega Marine Chronometer »"
+   }
+  ],
+  "mod-omega-speedmaster": [
+   {
+    "fichier": "File:Vintage Omega Speedmaster \"Pre-moon\".jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Vintage_Omega_Speedmaster_%22Pre-moon%22.jpg/500px-Vintage_Omega_Speedmaster_%22Pre-moon%22.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Vintage_Omega_Speedmaster_%22Pre-moon%22.jpg",
+    "auteur": "Shane Lin",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "Vintage Omega Speedmaster ref. 145.012-67 chronograph wristwatch, as worn on the moon by Apollo astronauts; with 1171/633 bracelet",
+    "origine": "Image principale de l'article Wikipédia « Omega Speedmaster »"
+   }
+  ],
+  "mod-rolex-cellini": [
+   {
+    "fichier": "File:Rolex Cellini Moonphase ref. 50535.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Rolex_Cellini_Moonphase_ref._50535.jpg/500px-Rolex_Cellini_Moonphase_ref._50535.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rolex_Cellini_Moonphase_ref._50535.jpg",
+    "auteur": "EMore98",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Rolex Cellini Moonphase ref. 50535, ultima referenza Cellini ad uscire di produzione",
+    "origine": "Image principale de l'article Wikipédia « Rolex Cellini »"
+   }
+  ],
+  "mod-rolex-datejust": [
+   {
+    "fichier": "File:Rolex Datejust 126234.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Rolex_Datejust_126234.jpg/500px-Rolex_Datejust_126234.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rolex_Datejust_126234.jpg",
+    "auteur": "ajay_suresh",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "description": "English: Rolex Oyster Perpetual Datejust ref. 126234, 36 mm case, Black dail and Jubilee bracelet.",
+    "origine": "Image principale de l'article Wikipédia « Rolex Datejust »"
+   }
+  ],
+  "mod-rolex-daytona": [
+   {
+    "fichier": "File:Daytona116509.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Daytona116509.jpg/500px-Daytona116509.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Daytona116509.jpg",
+    "auteur": "Sealobo at English Wikipedia",
+    "licence": "Public domain",
+    "licence_url": null,
+    "description": "Rolex Daytona, 18k white gold",
+    "origine": "Image principale de l'article Wikipédia « Rolex Cosmograph Daytona »"
+   },
+   {
+    "fichier": "File:Rolex Daytona Cosmograph.jpg",
+    "vignette": "https://upload.wikimedia.org/wikipedia/commons/0/08/Rolex_Daytona_Cosmograph.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rolex_Daytona_Cosmograph.jpg",
+    "auteur": "WALLI1912 at German Wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Selbst fotografiert",
+    "origine": "Image (P18) de l'élément Wikidata"
+   }
+  ],
+  "mod-rolex-explorer-ii": [
+   {
+    "fichier": "File:Rolex Explorer II del 1972, ref. 1655, ribattezzato \"Freccione\".jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Rolex_Explorer_II_del_1972%2C_ref._1655%2C_ribattezzato_%22Freccione%22.jpg/500px-Rolex_Explorer_II_del_1972%2C_ref._1655%2C_ribattezzato_%22Freccione%22.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rolex_Explorer_II_del_1972,_ref._1655,_ribattezzato_%22Freccione%22.jpg",
+    "auteur": "Clyde94",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Rolex Explorer II del 1972, ref. 1655, ribattezzato \"Freccione\"",
+    "origine": "Image principale de l'article Wikipédia « Rolex Explorer II »"
+   }
+  ],
+  "mod-rolex-gmt-master-ii": [
+   {
+    "fichier": "File:Rolex GMT Master II 116710BLNR Batman.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Rolex_GMT_Master_II_116710BLNR_Batman.jpg/500px-Rolex_GMT_Master_II_116710BLNR_Batman.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rolex_GMT_Master_II_116710BLNR_Batman.jpg",
+    "auteur": "gabihil",
+    "licence": "Public domain",
+    "licence_url": null,
+    "description": "GMT-Master II nicknamed “Batman”",
+    "origine": "Image principale de l'article Wikipédia « Rolex GMT-Master II »"
+   }
+  ],
+  "mod-rolex-land-dweller": [
+   {
+    "fichier": "File:Cadran d'une Rolex Land Dweller blanche.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Cadran_d%27une_Rolex_Land_Dweller_blanche.jpg/500px-Cadran_d%27une_Rolex_Land_Dweller_blanche.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cadran_d%27une_Rolex_Land_Dweller_blanche.jpg",
+    "auteur": "Verygoodlord",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Cadran d'une Rolex Land Dweller",
+    "origine": "Image principale de l'article Wikipédia « Rolex Land-Dweller »"
+   }
+  ],
+  "mod-rolex-milgauss": [
+   {
+    "fichier": "File:Rolex Milgauss 116400GV.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Rolex_Milgauss_116400GV.jpg/500px-Rolex_Milgauss_116400GV.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rolex_Milgauss_116400GV.jpg",
+    "auteur": "Carolyn Maria Adams",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Rolex Milgauss 116400GV",
+    "origine": "Image principale de l'article Wikipédia « Rolex Milgauss »"
+   },
+   {
+    "fichier": "File:Primo Rolex Milgauss, ref. 6541, risalente al 1956.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Primo_Rolex_Milgauss%2C_ref._6541%2C_risalente_al_1956.jpg/500px-Primo_Rolex_Milgauss%2C_ref._6541%2C_risalente_al_1956.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Primo_Rolex_Milgauss,_ref._6541,_risalente_al_1956.jpg",
+    "auteur": "Clyde94",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Primo Rolex Milgauss, ref. 6541, risalente al 1956",
+    "origine": "Image (P18) de l'élément Wikidata"
+   }
+  ],
+  "mod-rolex-oyster-perpetual": [
+   {
+    "fichier": "File:Rolex Oyster Perpetual ref. 277200 con quadrante color lavanda.jpg",
+    "vignette": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Rolex_Oyster_Perpetual_ref._277200_con_quadrante_color_lavanda.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rolex_Oyster_Perpetual_ref._277200_con_quadrante_color_lavanda.jpg",
+    "auteur": "EMore98",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Rolex Oyster Perpetual ref. 277200 con quadrante color lavanda",
+    "origine": "Image principale de l'article Wikipédia « Rolex Oyster Perpetual »"
+   }
+  ],
+  "mod-rolex-sea-dweller": [
+   {
+    "fichier": "File:Rolex Sea Dweller 16600.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Rolex_Sea_Dweller_16600.jpg/500px-Rolex_Sea_Dweller_16600.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rolex_Sea_Dweller_16600.jpg",
+    "auteur": "John Torcasio",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "The Rolex Sea-Dweller 166600 is a automatic dive watch with a stainless steel case and bracelet. The 166600 was superseded in 2008 by the Deepsea 116660.",
+    "origine": "Image principale de l'article Wikipédia « Rolex Sea-Dweller »"
+   },
+   {
+    "fichier": "File:Rolex Deepsea Sea-Dweller 116660 Blue Dial 'James Cameron'.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Rolex_Deepsea_Sea-Dweller_116660_Blue_Dial_%27James_Cameron%27.jpg/500px-Rolex_Deepsea_Sea-Dweller_116660_Blue_Dial_%27James_Cameron%27.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rolex_Deepsea_Sea-Dweller_116660_Blue_Dial_%27James_Cameron%27.jpg",
+    "auteur": "amh1988",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "description": "Rolex Deepsea Sea-Dweller 116660 Blue Dial. Notice the relatively large distance bwtween the date window and minute markers track on the dail. This Blue Dial model was released to honor James Cameron's 10,898.4 metres (35,756 ft) dive with ",
+    "origine": "Image (P18) de l'élément Wikidata"
+   }
+  ],
+  "mod-rolex-sky-dweller": [
+   {
+    "fichier": "File:Rolex Sky-Dweller in oro bianco.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Rolex_Sky-Dweller_in_oro_bianco.jpg/500px-Rolex_Sky-Dweller_in_oro_bianco.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rolex_Sky-Dweller_in_oro_bianco.jpg",
+    "auteur": "EMore98",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Rolex Sky-Dweller in oro bianco",
+    "origine": "Image principale de l'article Wikipédia « Rolex Sky-Dweller »"
+   }
+  ],
+  "mod-rolex-submariner": [
+   {
+    "fichier": "File:Rolex-Submariner.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Rolex-Submariner.jpg/500px-Rolex-Submariner.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rolex-Submariner.jpg",
+    "auteur": "FrankWilliams",
+    "licence": "Public domain",
+    "licence_url": null,
+    "description": "Rolex Submariner-Date model 16610, with a water resistance of 300 meters (1000 feet). The model 16610 was produced from the year 1989 to 2010. The Rolex Submariner 16610 was introduced in 1989 as the successor to the 168000. Since 1999 it i",
+    "origine": "Image principale de l'article Wikipédia « Rolex Submariner »"
+   }
+  ],
+  "mod-rolex-yacht-master-ii": [
+   {
+    "fichier": "File:Rolex Yachtmaster II 116680.JPG",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Rolex_Yachtmaster_II_116680.JPG/500px-Rolex_Yachtmaster_II_116680.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Rolex_Yachtmaster_II_116680.JPG",
+    "auteur": "Carolyn Maria Adams",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Rolex Yachtmaster II 116680",
+    "origine": "Image principale de l'article Wikipédia « Rolex Yacht-Master II »"
+   }
+  ],
+  "mod-swatch-moonswatch": [
+   {
+    "fichier": "File:Omega x Swatch \"MoonSwatch\" Mission to Jupiter.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Omega_x_Swatch_%22MoonSwatch%22_Mission_to_Jupiter.jpg/500px-Omega_x_Swatch_%22MoonSwatch%22_Mission_to_Jupiter.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Omega_x_Swatch_%22MoonSwatch%22_Mission_to_Jupiter.jpg",
+    "auteur": "EMore98",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Omega x Swatch \"MoonSwatch\" Mission to Jupiter",
+    "origine": "Image principale de l'article Wikipédia « MoonSwatch »"
+   }
+  ],
+  "mod-seiko-data-2000": [
+   {
+    "fichier": "File:Seiko Data-2000, The First Computer Watch, Circa 1983-1984, LCD Watch with Docking Station (8515983575).jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Seiko_Data-2000%2C_The_First_Computer_Watch%2C_Circa_1983-1984%2C_LCD_Watch_with_Docking_Station_%288515983575%29.jpg/500px-Seiko_Data-2000%2C_The_First_Computer_Watch%2C_Circa_1983-1984%2C_LCD_Watch_with_Docking_Station_%288515983575%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Seiko_Data-2000,_The_First_Computer_Watch,_Circa_1983-1984,_LCD_Watch_with_Docking_Station_(8515983575).jpg",
+    "auteur": "Joe Haupt from USA",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "The Seiko Data-2000 functioned like a miniature wrist-mounted data storage device. To input data, the user set it on a special keypad that transferred your tip-tap-typings to the Data 2000's memory through magnetic pulses. The user could th",
+    "origine": "Image (P18) de l'élément Wikidata"
+   }
+  ],
+  "mod-grand-seiko-hi-beat": [
+   {
+    "fichier": "File:Grand Seiko Automatic Hi-Beat.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Grand_Seiko_Automatic_Hi-Beat.jpg/500px-Grand_Seiko_Automatic_Hi-Beat.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Grand_Seiko_Automatic_Hi-Beat.jpg",
+    "auteur": "Dnalor 01",
+    "licence": "CC BY-SA 3.0 at",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
+    "description": "Grand Seiko Automatic Hi-Beat",
+    "origine": "Image (P18) de l'élément Wikidata"
+   }
+  ],
+  "mod-rolex-day-date": [
+   {
+    "fichier": "File:Rolex Day Date.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Rolex_Day_Date.jpg/500px-Rolex_Day_Date.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rolex_Day_Date.jpg",
+    "auteur": "Benutzer:WALLI1912",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Rolex Day Date",
+    "origine": "Image (P18) de l'élément Wikidata"
+   }
+  ],
+  "mod-seiko-5": [
+   {
+    "fichier": "File:Seiko 5 Sports SNZH53K1.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Seiko_5_Sports_SNZH53K1.jpg/500px-Seiko_5_Sports_SNZH53K1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Seiko_5_Sports_SNZH53K1.jpg",
+    "auteur": "Daniel Zimmermann",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Seiko 5 Sports SNZH53K1",
+    "origine": "Image (P18) de l'élément Wikidata"
+   }
+  ],
+  "mod-rolex-oysterquartz": [
+   {
+    "fichier": "File:Rolex Geneva 13.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Rolex_Geneva_13.jpg/500px-Rolex_Geneva_13.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rolex_Geneva_13.jpg",
+    "auteur": "MHM55",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Bâtiments de Rolex aux Acacias, à Genève.",
+    "origine": "Image (P18) de l'élément Wikidata"
+   }
+  ],
+  "mod-vostok-amphibia": [
+   {
+    "fichier": "File:Zissou Vostok Amphibia.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Zissou_Vostok_Amphibia.jpg/500px-Zissou_Vostok_Amphibia.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Zissou_Vostok_Amphibia.jpg",
+    "auteur": "Matthew Bellemare",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "Zissou Vostok Amphibia watch.",
+    "origine": "Image (P18) de l'élément Wikidata"
+   }
+  ],
+  "mod-omega-seamaster": [
+   {
+    "fichier": "File:Omega Seamaster chronograph watch (300 meters water resistant) (cropped).jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Omega_Seamaster_chronograph_watch_%28300_meters_water_resistant%29_%28cropped%29.jpg/500px-Omega_Seamaster_chronograph_watch_%28300_meters_water_resistant%29_%28cropped%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Omega_Seamaster_chronograph_watch_(300_meters_water_resistant)_(cropped).jpg",
+    "auteur": "Rama",
+    "licence": "CC BY-SA 2.0 fr",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+    "description": "Omega Seamaster 300 M Chrono Diver (reference: 2225.80.00).",
+    "origine": "Image (P18) de l'élément Wikidata"
+   }
+  ],
+  "mod-seiko-skx007": [
+   {
+    "fichier": "File:Seiko SKX007.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Seiko_SKX007.jpg/500px-Seiko_SKX007.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Seiko_SKX007.jpg",
+    "auteur": "Ashley Pomeroy",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "A Seiko SKX007 automatic wristwatch. Shot with a Leica 60mm f/2.8 Macro-Elmarit-R with a Leitax R-EOS mount. The watch is running; close inspection shows the second hand's individual steps.",
+    "origine": "Image (P18) de l'élément Wikidata"
+   }
+  ],
+  "mod-rolex-air-king": [
+   {
+    "fichier": "File:Macro photography of a Rolex watch.jpg",
+    "vignette": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Macro_photography_of_a_Rolex_watch.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Macro_photography_of_a_Rolex_watch.jpg",
+    "auteur": "thnchiba",
+    "licence": "CC BY 2.1 jp",
+    "licence_url": "https://creativecommons.org/licenses/by/2.1/jp/deed.en",
+    "description": "Macro photography of a Relex watch",
+    "origine": "Image (P18) de l'élément Wikidata"
+   }
+  ]
+ },
+ "calibres": {
+  "cal-vostok-2414a": [
+   {
+    "fichier": "File:Vostok Komandirskie.png",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Vostok_Komandirskie.png/500px-Vostok_Komandirskie.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Vostok_Komandirskie.png",
+    "auteur": "SevenFiveThree",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Vostok Komandirskie watch with manual 2414A movement.",
+    "origine": "Image de l'article Wikipédia « Vostok (watches) », légendée « Vostok Komandirskie with manual 2414A movement. »"
+   }
+  ],
+  "cal-omega-321": [
+   {
+    "fichier": "File:Omega Cal. 321 Chronograph movement.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Omega_Cal._321_Chronograph_movement.jpg/500px-Omega_Cal._321_Chronograph_movement.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Omega_Cal._321_Chronograph_movement.jpg",
+    "auteur": "Shane Lin",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "Omega 17 jewel hand-wind column wheel screwed balance chronograph movement with 30-minute and 12-hour registers. Watch is a Omega Speedmaster 145.012 from 1967 with a Thomas Preik exhibition caseback.\n\nCompare with modern Speedmaster cal. 1",
+    "origine": "Image de l'article Wikipédia « Omega Speedmaster », légendée « Omega cal. 321 movement »"
+   },
+   {
+    "fichier": "File:Omega Cal. 321 Chronograph movement (detail).jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Omega_Cal._321_Chronograph_movement_%28detail%29.jpg/500px-Omega_Cal._321_Chronograph_movement_%28detail%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Omega_Cal._321_Chronograph_movement_(detail).jpg",
+    "auteur": "Shane Lin",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "Omega 17 jewel hand-wind column wheel screwed balance chronograph movement with 30-minute and 12-hour registers. Watch is a Omega Speedmaster 145.012 from 1967 with a Thomas Preik exhibition caseback.\n\nCompare with modern Speedmaster cal. 1",
+    "origine": "Fichier de Commons dont le titre nomme ce calibre"
+   },
+   {
+    "fichier": "File:Omega Cal. 321 Chronograph movement (detail N.2).jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Omega_Cal._321_Chronograph_movement_%28detail_N.2%29.jpg/500px-Omega_Cal._321_Chronograph_movement_%28detail_N.2%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Omega_Cal._321_Chronograph_movement_(detail_N.2).jpg",
+    "auteur": "Shane Lin",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "Omega 17 jewel hand-wind column wheel screwed balance chronograph movement with 30-minute and 12-hour registers. Watch is a Omega Speedmaster 145.012 from 1967 with a Thomas Preik exhibition caseback.\n\nCompare with modern Speedmaster cal. 1",
+    "origine": "Fichier de Commons dont le titre nomme ce calibre"
+   }
+  ],
+  "cal-omega-1861": [
+   {
+    "fichier": "File:Omega Cal. 1861 Chronograph Movement.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Omega_Cal._1861_Chronograph_Movement.jpg/500px-Omega_Cal._1861_Chronograph_Movement.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Omega_Cal._1861_Chronograph_Movement.jpg",
+    "auteur": "Shane Lin",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "Omega Cal. 1861 chronograph movement, with 30 minute and 12 hour registers. As found in a 3570.50 Omega Speedmaster watch.\n\nCompare with the vintage cal. 321 \"Moon watch\" movement",
+    "origine": "Image de l'article Wikipédia « Omega Speedmaster », légendée « Omega cal. 1861 movement »"
+   },
+   {
+    "fichier": "File:Detailed view on chronograph pushers and crown (with open watch movement) of an Omega Cal. 1861 chronograph movement from an Omega Speedmaster (cropped).jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Detailed_view_on_chronograph_pushers_and_crown_%28with_open_watch_movement%29_of_an_Omega_Cal._1861_chronograph_movement_from_an_Omega_Speedmaster_%28cropped%29.jpg/500px-Detailed_view_on_chronograph_pushers_and_crown_%28with_open_watch_movement%29_of_an_Omega_Cal._1861_chronograph_movement_from_an_Omega_Speedmaster_%28cropped%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Detailed_view_on_chronograph_pushers_and_crown_(with_open_watch_movement)_of_an_Omega_Cal._1861_chronograph_movement_from_an_Omega_Speedmaster_(cropped).jpg",
+    "auteur": "Shane Lin",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "Omega Cal. 1861 chronograph movement, with 30 minute and 12 hour registers. As found in a 3570.50 Omega Speedmaster watch.\n\nCompare with the vintage cal. 321 \"Moon watch\" movement",
+    "origine": "Fichier de Commons dont le titre nomme ce calibre"
+   }
+  ],
+  "cal-omega-1611": [
+   {
+    "fichier": "File:Chrono-Quartz 4.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Chrono-Quartz_4.jpg/500px-Chrono-Quartz_4.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chrono-Quartz_4.jpg",
+    "auteur": "Omega-collector",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Omega calibre 1611 Chrono-Quartz movement",
+    "origine": "Image de l'article Wikipédia « Omega Chrono-Quartz », légendée « Omega calibre 1611 Chrono-Quartz movement »"
+   },
+   {
+    "fichier": "File:Chrono-Quartz 3.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Chrono-Quartz_3.jpg/500px-Chrono-Quartz_3.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chrono-Quartz_3.jpg",
+    "auteur": "Omega-collector",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Omega calibre 1611 Chrono-Quartz case back with olympic logo",
+    "origine": "Image de l'article Wikipédia « Omega Chrono-Quartz », légendée « Omega calibre 1611 Chrono-Quartz case back with olympic logo »"
+   },
+   {
+    "fichier": "File:Chrono-Quartz 1.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Chrono-Quartz_1.jpg/500px-Chrono-Quartz_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chrono-Quartz_1.jpg",
+    "auteur": "Omega-collector",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Omega calibre 1611 Chrono-Quartz",
+    "origine": "Image de l'article Wikipédia « Omega Chrono-Quartz », légendée « Chrono-Quartz Calibre 1611 »"
+   }
+  ],
+  "cal-omega-1511": [
+   {
+    "fichier": "File:OMC calibre 1511.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/OMC_calibre_1511.jpg/500px-OMC_calibre_1511.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:OMC_calibre_1511.jpg",
+    "auteur": "Omega-collector",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Omega Constellation Megaquartz F2.4 Marine Chronometer 1511",
+    "origine": "Image de l'article Wikipédia « Omega Marine Chronometer », légendée « OMC calibre 1511 »"
+   },
+   {
+    "fichier": "File:Omega 1511 movement.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Omega_1511_movement.jpg/500px-Omega_1511_movement.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Omega_1511_movement.jpg",
+    "auteur": "Omega-collector",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Omega Constellation Megaquartz F2.4mhz movement calibre 1510",
+    "origine": "Fichier de Commons dont le titre nomme ce calibre"
+   },
+   {
+    "fichier": "File:Omega 1511 and 1516 movement.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Omega_1511_and_1516_movement.jpg/500px-Omega_1511_and_1516_movement.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Omega_1511_and_1516_movement.jpg",
+    "auteur": "Omega-collector",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Omega Constellation Megaquartz F2.4mhz movement comparison calibre 1510 and 1516",
+    "origine": "Fichier de Commons dont le titre nomme ce calibre"
+   }
+  ],
+  "cal-omega-1516": [
+   {
+    "fichier": "File:OMC calibre 1516.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/OMC_calibre_1516.jpg/500px-OMC_calibre_1516.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:OMC_calibre_1516.jpg",
+    "auteur": "Omega-collector",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Omega Constellation Megaquartz F2.4 Marine Chronometer 1516",
+    "origine": "Image de l'article Wikipédia « Omega Marine Chronometer », légendée « OMC calibre 1516 »"
+   },
+   {
+    "fichier": "File:Omega 1511 and 1516 movement.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Omega_1511_and_1516_movement.jpg/500px-Omega_1511_and_1516_movement.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Omega_1511_and_1516_movement.jpg",
+    "auteur": "Omega-collector",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Omega Constellation Megaquartz F2.4mhz movement comparison calibre 1510 and 1516",
+    "origine": "Image de l'article Wikipédia « Omega Marine Chronometer », légendée « Omega 1511 and 1516 movement »"
+   }
+  ],
+  "cal-omega-1300": [
+   {
+    "fichier": "File:Omega Electroquartz beta 21 calibre 1300.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Omega_Electroquartz_beta_21_calibre_1300.jpg/500px-Omega_Electroquartz_beta_21_calibre_1300.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Omega_Electroquartz_beta_21_calibre_1300.jpg",
+    "auteur": "Omega-collector",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Electroquartz beta 21 calibre 1300",
+    "origine": "Image de l'article Wikipédia « Omega Electroquartz », légendée « Electroquartz beta 21 calibre 1300 »"
+   }
+  ],
+  "cal-jaeger-lecoultre-k825": [
+   {
+    "fichier": "File:Jaeger-LeCoultre Memovox model E855 with calibre K825 (2).JPG",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Jaeger-LeCoultre_Memovox_model_E855_with_calibre_K825_%282%29.JPG/500px-Jaeger-LeCoultre_Memovox_model_E855_with_calibre_K825_%282%29.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Jaeger-LeCoultre_Memovox_model_E855_with_calibre_K825_(2).JPG",
+    "auteur": "Ghilt",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "automatic alarm wrist watch from the 1960's by swiss manufacturer JLC",
+    "origine": "Image de l'article Wikipédia « Memovox », légendée « Memovox model E855 with calibre K825 »"
+   },
+   {
+    "fichier": "File:Jaeger-LeCoultre Memovox model E855 with calibre K825.JPG",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Jaeger-LeCoultre_Memovox_model_E855_with_calibre_K825.JPG/500px-Jaeger-LeCoultre_Memovox_model_E855_with_calibre_K825.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Jaeger-LeCoultre_Memovox_model_E855_with_calibre_K825.JPG",
+    "auteur": "Ghilt",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Swiss automatic alarm wrist watch (era 1959-69), model E855 with calibre K825",
+    "origine": "Fichier de Commons dont le titre nomme ce calibre"
+   }
+  ],
+  "cal-audemars-piguet-2120": [
+   {
+    "fichier": "File:Calibro automatico Audemars Piguet 2120, realizzato su ébauche Jaeger-LeCoultre 920.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Calibro_automatico_Audemars_Piguet_2120%2C_realizzato_su_%C3%A9bauche_Jaeger-LeCoultre_920.jpg/500px-Calibro_automatico_Audemars_Piguet_2120%2C_realizzato_su_%C3%A9bauche_Jaeger-LeCoultre_920.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Calibro_automatico_Audemars_Piguet_2120,_realizzato_su_%C3%A9bauche_Jaeger-LeCoultre_920.jpg",
+    "auteur": "EMore98",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Calibro automatico Audemars Piguet 2120, realizzato su ébauche Jaeger-LeCoultre 920",
+    "origine": "Fichier de Commons dont le titre nomme ce calibre"
+   }
+  ],
+  "cal-audemars-piguet-2121": [
+   {
+    "fichier": "File:Calibro Audemars Piguet 2121 con rotore personalizzato e numerato per i 20 anni dalla nascita del Royal Oak. Montato sulla ref. 14802 del 1992..jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Calibro_Audemars_Piguet_2121_con_rotore_personalizzato_e_numerato_per_i_20_anni_dalla_nascita_del_Royal_Oak._Montato_sulla_ref._14802_del_1992..jpg/500px-Calibro_Audemars_Piguet_2121_con_rotore_personalizzato_e_numerato_per_i_20_anni_dalla_nascita_del_Royal_Oak._Montato_sulla_ref._14802_del_1992..jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Calibro_Audemars_Piguet_2121_con_rotore_personalizzato_e_numerato_per_i_20_anni_dalla_nascita_del_Royal_Oak._Montato_sulla_ref._14802_del_1992..jpg",
+    "auteur": "EMore98",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Calibro Audemars Piguet 2121 con rotore personalizzato e numerato per i 20 anni dalla nascita del Royal Oak. Montato sulla ref. 14802 del 1992.",
+    "origine": "Fichier de Commons dont le titre nomme ce calibre"
+   }
+  ],
+  "cal-blancpain-6763": [
+   {
+    "fichier": "File:Lato anteriore del movimento automatico Blancpain 6763 in cui trovano alloggiamento le indicazioni su dischi di giorno, mese e lunario.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Lato_anteriore_del_movimento_automatico_Blancpain_6763_in_cui_trovano_alloggiamento_le_indicazioni_su_dischi_di_giorno%2C_mese_e_lunario.jpg/500px-Lato_anteriore_del_movimento_automatico_Blancpain_6763_in_cui_trovano_alloggiamento_le_indicazioni_su_dischi_di_giorno%2C_mese_e_lunario.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lato_anteriore_del_movimento_automatico_Blancpain_6763_in_cui_trovano_alloggiamento_le_indicazioni_su_dischi_di_giorno,_mese_e_lunario.jpg",
+    "auteur": "EMore98",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Lato anteriore del movimento automatico Blancpain 6763 in cui trovano alloggiamento le indicazioni su dischi di giorno, mese e lunario",
+    "origine": "Fichier de Commons dont le titre nomme ce calibre"
+   }
+  ],
+  "cal-eta-7001": [
+   {
+    "fichier": "File:Movimento ETA Peseux 7001, ribattezzato Longines L396.2, primi anni Novanta.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Movimento_ETA_Peseux_7001%2C_ribattezzato_Longines_L396.2%2C_primi_anni_Novanta.jpg/500px-Movimento_ETA_Peseux_7001%2C_ribattezzato_Longines_L396.2%2C_primi_anni_Novanta.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Movimento_ETA_Peseux_7001,_ribattezzato_Longines_L396.2,_primi_anni_Novanta.jpg",
+    "auteur": "EMore98",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Movimento ETA Peseux 7001, ribattezzato Longines L396.2, primi anni Novanta",
+    "origine": "Fichier de Commons dont le titre nomme ce calibre"
+   }
+  ],
+  "cal-jaeger-lecoultre-k916": [
+   {
+    "fichier": "File:Jaeger-LeCoultre caliber K916 with EU version rotor.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Jaeger-LeCoultre_caliber_K916_with_EU_version_rotor.jpg/500px-Jaeger-LeCoultre_caliber_K916_with_EU_version_rotor.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Jaeger-LeCoultre_caliber_K916_with_EU_version_rotor.jpg",
+    "auteur": "Ghilt",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "watch movement of a JLC model E875 with caliber K916 in the european version",
+    "origine": "Fichier de Commons dont le titre nomme ce calibre"
+   }
+  ],
+  "cal-lemania-2310": [
+   {
+    "fichier": "File:Patek Philippe ref. 5070 in oro bianco con calibro Lemania 2310..jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Patek_Philippe_ref._5070_in_oro_bianco_con_calibro_Lemania_2310..jpg/500px-Patek_Philippe_ref._5070_in_oro_bianco_con_calibro_Lemania_2310..jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Patek_Philippe_ref._5070_in_oro_bianco_con_calibro_Lemania_2310..jpg",
+    "auteur": "EMore98",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Patek Philippe ref. 5070 in oro bianco con calibro Lemania 2310.",
+    "origine": "Fichier de Commons dont le titre nomme ce calibre"
+   }
+  ],
+  "cal-omega-861": [
+   {
+    "fichier": "File:96-Omega-Speedmaster-cadran-Guilt-Calibre-861-circa-1978-mostra-store-aix.jpg",
+    "vignette": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/96-Omega-Speedmaster-cadran-Guilt-Calibre-861-circa-1978-mostra-store-aix.jpg/500px-96-Omega-Speedmaster-cadran-Guilt-Calibre-861-circa-1978-mostra-store-aix.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:96-Omega-Speedmaster-cadran-Guilt-Calibre-861-circa-1978-mostra-store-aix.jpg",
+    "auteur": "Thierry Mostra-store",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "omega speedmaster 1970 series calibre 861",
+    "origine": "Fichier de Commons dont le titre nomme ce calibre"
+   }
+  ]
+ }
+}

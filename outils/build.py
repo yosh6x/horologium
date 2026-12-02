@@ -65,7 +65,13 @@ a.row { color: inherit; text-decoration: none; }
 .ref-groupe h3 { font-size: .82rem; color: var(--muted); font-weight: 600; margin: 0 0 6px; text-transform: none; }
 select.search { margin-top: 8px; }
 .ref-commune { border-top: 1px solid var(--line); padding-top: 10px; }
-.ref-commune .k { display: block; font-size: .78rem; color: var(--muted); }''')
+.ref-commune .k { display: block; font-size: .78rem; color: var(--muted); }
+.ref-photos { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; }
+.ref-photo { margin: 0; flex: 0 0 100%; scroll-snap-align: start; min-width: 0; }
+.ref-photo img { width: 100%; max-height: 320px; object-fit: contain; background: var(--surface-2); border-radius: var(--r); display: block; }
+.ref-photo figcaption { font-size: .74rem; color: var(--muted); margin-top: 6px; overflow-wrap: anywhere; }
+.ref-photo-origine { display: block; }
+.ref-photo-hs { padding: 30px 14px; text-align: center; font-size: .8rem; color: var(--muted); background: var(--surface-2); border-radius: var(--r); }''')
 # boot extras
 rep('boot();\n</script>', '''window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); S.installEvt = e; scheduleRender(); });
 try { S.lastExport = localStorage.getItem("horologium-dernier-export"); } catch {}
