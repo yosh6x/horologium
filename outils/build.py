@@ -41,10 +41,11 @@ rep('      else if (cur.t === "idf") [title, content] = viewIdentification(cur.i
     '      else if (cur.t === "ref") [title, content] = viewReferentiel();\n'
     '      else if (cur.t === "refcal") [title, content] = viewRefCalibre(cur.id);\n'
     '      else if (cur.t === "refmod") [title, content] = viewRefModele(cur.id);\n'
-    '      else if (cur.t === "refsrc") [title, content] = viewRefSources();')
+    '      else if (cur.t === "refsrc") [title, content] = viewRefSources();\n'
+    '      else if (cur.t === "refcals") [title, content] = viewRefCalibres();')
 rep('function viewSpace(k) {', referentiel + '\nfunction viewSpace(k) {')
 rep('''    h("p", { class: "note", text: "Le catalogue des modèles recherchés et leurs cotes arrivent en phase 5. Aucune cote n'est affichée sans source." })''',
-    '''    h("section", null, secHead("Référentiel"), h("div", { class: "list" }, rowBtn({ onclick: () => push({ t: "ref" }), lead: h("span", { class: "thumb-ph" }, icon("book")), title: "Calibres et modèles de référence", sub: "Caractéristiques, liens entre calibres, calibre de chaque modèle, avec sources" }))),
+    '''    h("section", null, secHead("Référentiel"), h("div", { class: "list" }, rowBtn({ onclick: () => push({ t: "ref" }), lead: h("span", { class: "thumb-ph" }, icon("book")), title: "Montres de référence", sub: "Chaque montre avec la fiche de son mouvement, photos et sources" }))),
     h("p", { class: "note", text: "Les cotes du marché arrivent en phase 5. Aucune cote n'est affichée sans source." })''')
 rep('''      h("p", { class: "note", text: "Le mouvement est rattaché à cette montre. Un calibre saisi de mémoire reste « supposé » tant qu'aucun document ne le confirme." })),''',
     '''      h("p", { class: "note", text: "Le mouvement est rattaché à cette montre. Un calibre saisi de mémoire reste « supposé » tant qu'aucun document ne le confirme." }),
@@ -71,6 +72,18 @@ select.search { margin-top: 8px; }
 .ref-photo img { width: 100%; max-height: 320px; object-fit: contain; background: var(--surface-2); border-radius: var(--r); display: block; }
 .ref-photo figcaption { font-size: .74rem; color: var(--muted); margin-top: 6px; overflow-wrap: anywhere; }
 .ref-photo-origine { display: block; }
+.ref-mvt { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); margin-bottom: 10px; }
+.ref-mvt > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 12px 14px; min-height: 44px; }
+.ref-mvt > summary::-webkit-details-marker { display: none; }
+.ref-mvt > summary::after { content: "›"; font-size: 1.3rem; color: var(--muted); transition: transform .15s; }
+.ref-mvt[open] > summary::after { transform: rotate(90deg); }
+.ref-mvt > summary .grow { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.ref-mvt-t { font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.ref-mvt-nom { font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; }
+.ref-mvt > summary .sub { font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
+.ref-mvt-corps { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 12px; }
+.ref-mvt-corps section { margin: 0; }
+.ref-mvt-h { font-size: .82rem; color: var(--muted); font-weight: 600; margin: 4px 0 0; }
 .ref-photo-hs { padding: 30px 14px; text-align: center; font-size: .8rem; color: var(--muted); background: var(--surface-2); border-radius: var(--r); }''')
 # boot extras
 rep('boot();\n</script>', '''window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); S.installEvt = e; scheduleRender(); });
