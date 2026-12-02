@@ -10,10 +10,10 @@ Dossiers d'identification depuis l'accueil, l'onglet Plus ou une fiche de montre
 Analyse IA sans clé ni serveur : l'application partage les photos et une consigne vers l'appli Claude (partage du téléphone), puis on recolle la réponse JSON. La réponse brute est conservée ; une proposition de Claude arrive au plus « probable ».
 
 ## Référentiel calibres et modèles (v2.2)
-Base de référence en lecture seule, dans l'onglet Montres : 172 calibres, 65 modèles ou références de montre et 108 liens (calibre dérivé de, variante de, remplace, copie de ; modèle équipé de tel calibre, avec la période). Chaque valeur garde sa source (article et révision), un extrait et un niveau de confiance (« probable » ou « supposé » ; « confirmé » reste réservé à une vérification nommée). Une fiche personnelle dont le calibre correspond renvoie vers la fiche de référence.
+Base de référence en lecture seule, dans l'onglet Montres : 174 calibres, 77 modèles ou références de montre et 108 liens (calibre dérivé de, variante de, remplace, copie de ; modèle équipé de tel calibre, avec la période). Chaque valeur garde sa source (article et révision), un extrait et un niveau de confiance (« probable » ou « supposé » ; « confirmé » reste réservé à une vérification nommée). Une fiche personnelle dont le calibre correspond renvoie vers la fiche de référence.
 
-- Données : `referentiel.json` (162 Ko, environ 15 Ko compressé), mis en cache pour l'usage hors ligne.
-- Sources : articles de Wikipédia en anglais, sous licence CC BY-SA 4.0. Le fichier `referentiel.json` est donc diffusé sous CC BY-SA 4.0, avec la liste des articles et révisions utilisés (écran « Sources et licence »).
+- Données : `referentiel.json` (181 Ko, environ 18 Ko compressé), mis en cache pour l'usage hors ligne.
+- Sources : articles de Wikipédia en anglais (CC BY-SA 4.0) et Wikidata (CC0) pour les identifiants, les fiches des marques (pays, fondation, siège, groupe, site), des familles de modèles supplémentaires et deux calibres Miyota. Le fichier `referentiel.json` est donc diffusé sous CC BY-SA 4.0, avec la liste des articles et révisions utilisés (écran « Sources et licence »).
 - Sources écartées faute de droit de réutilisation : Ranfft, Watch-Wiki, WatchBase.
 - Reconstruire : `python3 outils/referentiel/telecharger.py CACHE` puis `python3 outils/referentiel/construire.py CACHE`. Les tableaux (ETA, Seiko, Vostok, Daytona, Submariner) sont lus par le programme ; les relevés faits à la main (`outils/referentiel/releves.py`) portent un extrait mot pour mot, et la construction échoue si l'extrait ne figure pas dans la révision téléchargée.
 

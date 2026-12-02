@@ -17,6 +17,7 @@ sys.path.insert(0, str(ICI))
 from texte import texte_brut, norm  # noqa: E402
 from wikitable import tables  # noqa: E402
 import releves as R  # noqa: E402
+import wikidata as W  # noqa: E402
 
 # Clé de page -> titre exact de l'article sur en.wikipedia.org
 PAGES = {
@@ -254,6 +255,94 @@ class Base:
         for mid, cid, page, ex, conf, periode in R.EQUIPEMENTS:
             self.lien("equipe", mid, cid, page, self.verifie(page, ex, mid), conf, periode=periode)
 
+    # ---------- Wikidata (CC0) ----------
+    def wd_source(self, qid, label):
+        sid = "wd-" + qid
+        self.sources_json[sid] = {"titre": f"Wikidata : {label} ({qid})", "url": f"https://www.wikidata.org/wiki/{qid}",
+                                  "revision_le": self.wd_date, "licence": "CC0 (domaine public)", "type": "base"}
+        return sid
+
+    def wd_fait(self, obj, champ, v, sid, prop):
+        if v in (None, ""):
+            return
+        obj["faits"].setdefault(champ, [])
+        if not any(f["v"] == v and f["s"] == sid for f in obj["faits"][champ]):
+            obj["faits"][champ].append({"v": v, "s": sid, "c": "probable", "x": f"Wikidata, propriété {prop}"})
+
+    def wikidata(self):
+        lire = lambda n: json.loads((self.cache / n).read_text())
+        self.wd_date = lire("wd_meta.json")["consulte_le"]
+        pp = lire("wd_pageprops.json")["query"]
+        redir = {r["from"]: r["to"] for r in pp.get("redirects", [])}
+        qid_art = {p["title"]: p["pageprops"]["wikibase_item"] for p in pp["pages"] if "pageprops" in p}
+        qid = lambda titre: qid_art[redir.get(titre, titre)]
+        rows = lambda n: [{k: v["value"] for k, v in b.items()} for b in lire(n)["results"]["bindings"]]
+        q = lambda uri: uri.rsplit("/", 1)[-1]
+        an = lambda d: int(re.match(r"[+]?(-?\d+)", d).group(1)) if d and re.match(r"[+]?-?\d", d) else None
+        marque_de = {}
+        for mid, titre in W.ARTICLES_MARQUES.items():
+            self.marque(mid)
+            self.marques[mid]["wikidata"] = qid(titre)
+            marque_de[qid(titre)] = mid
+        for r in rows("wd_marques.json"):
+            mid = marque_de[q(r["b"])]; m = self.marques[mid]
+            m.setdefault("faits", {})
+            sid = self.wd_source(q(r["b"]), r.get("bLabel", m["nom"]))
+            self.wd_fait(m, "pays", r.get("paysLabel"), sid, "P17")
+            self.wd_fait(m, "fondation", an(r.get("debut")), sid, "P571")
+            self.wd_fait(m, "fin", an(r.get("fin")), sid, "P576")
+            self.wd_fait(m, "siege", r.get("siegeLabel"), sid, "P159")
+            self.wd_fait(m, "groupe", r.get("parentLabel"), sid, "P749")
+            self.wd_fait(m, "site", r.get("site"), sid, "P856")
+        famille_de = {}
+        for mid, titre in W.ARTICLES_MODELES.items():
+            self.modeles[mid]["wikidata"] = qid(titre)
+            famille_de[qid(titre)] = mid
+        nouveaux = {}
+        for r in rows("wd_modeles.json"):
+            i, lab = q(r["i"]), r.get("iLabel", "")
+            if i in W.ECARTES or re.fullmatch(r"Q\d+", lab):
+                continue
+            nouveaux.setdefault(i, {"label": lab, "b": q(r["b"]), "debut": r.get("debut"), "cls": set()})["cls"].add(q(r["cls"]))
+        for i, n in sorted(nouveaux.items()):
+            sid = self.wd_source(i, n["label"])
+            if i in famille_de:
+                m = self.modeles[famille_de[i]]
+            else:
+                mq = marque_de[n["b"]]
+                nom = re.sub("^" + re.escape(R.MARQUES[mq].split(" /")[0]) + r"\s+", "", n["label"].replace("\u2011", "-"), flags=re.I)
+                parent = next((famille_de[c] for c in n["cls"] if c in famille_de), None)
+                mid = f"mod-{mq}-{slug(nom)}"
+                if parent:
+                    nom = f"{self.modeles[parent]['nom']} réf. {nom.split()[-1].upper()}"
+                    mid = f"{parent}-{slug(nom.split()[-1])}"
+                m = self.modeles.get(mid) or self.modeles.setdefault(mid, {"marque": mq, "nom": nom[:1].upper() + nom[1:], "parent": parent, "faits": {}, "sources": []})
+                famille_de[i] = mid
+            m["wikidata"] = i
+            if sid not in m["sources"]:
+                m["sources"].append(sid)
+            self.wd_fait(m, "debut", an(n["debut"]), sid, "P571")
+        for r in rows("wd_calibres.json"):
+            i, lab = q(r["i"]), r.get("iLabel", "")
+            sid = self.wd_source(i, lab)
+            if i in W.CALIBRES_EXISTANTS:
+                cid, attendu, note = W.CALIBRES_EXISTANTS[i]
+                if attendu not in lab:
+                    self.erreurs.append(f"Libellé Wikidata inattendu pour {i} : {lab}")
+                    continue
+                c = self.calibres[cid]
+            else:
+                mq = marque_de[q(r["b"])]
+                nom = re.sub("^" + re.escape(R.MARQUES[mq]) + r"\s+", "", lab, flags=re.I)
+                cid = f"cal-{mq}-{slug(nom)}"
+                c = self.calibres.setdefault(cid, {"fabricant": mq, "nom": nom, "alias": [], "faits": {}, "sources": []})
+                note = None
+            c["wikidata"] = i
+            if note: c["note_wikidata"] = note
+            if sid not in c["sources"]:
+                c["sources"].append(sid)
+            self.wd_fait(c, "fiche_fabricant", r.get("url"), sid, "P973")
+
     def controle(self):
         for l in self.liens:
             if l["type"] == "equipe":
@@ -270,10 +359,12 @@ class Base:
         for c in self.calibres.values(): utilisees.update(c["sources"])
         for m in self.modeles.values(): utilisees.update(m["sources"])
         for l in self.liens: utilisees.add(l["s"])
+        for m in self.marques.values():
+            for arr in m.get("faits", {}).values(): utilisees.update(f["s"] for f in arr)
         return {
             "format": 1,
             "genere_le": datetime.date.today().isoformat(),
-            "licence": "Données extraites de Wikipédia, sous licence CC BY-SA 4.0 : la base est diffusée sous la même licence, avec la liste des articles et révisions utilisés.",
+            "licence": "Données extraites de Wikipédia (CC BY-SA 4.0) et de Wikidata (CC0) : la base est diffusée sous CC BY-SA 4.0, avec la liste des articles, révisions et éléments utilisés.",
             "confiance": {"probable": "Affirmé par une source encyclopédique, non vérifié sur pièce.", "suppose": "Source signalée comme fragile, ou lien déduit de la structure de la page."},
             "sources": {k: v for k, v in sorted(self.sources_json.items()) if k in utilisees},
             "marques": dict(sorted(self.marques.items())),
@@ -296,7 +387,7 @@ def main():
     cache = sys.argv[1]
     sortie = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else ICI.parent.parent / "referentiel.json"
     b = Base(cache)
-    b.eta(); b.seiko(); b.vostok(); b.releves(); b.daytona(); b.submariner(); b.controle()
+    b.eta(); b.seiko(); b.vostok(); b.releves(); b.daytona(); b.submariner(); b.wikidata(); b.controle()
     if b.erreurs:
         print("\n".join(b.erreurs)); sys.exit(1)
     data = b.json()
