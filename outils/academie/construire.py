@@ -13,7 +13,7 @@ ICI = pathlib.Path(__file__).parent
 RACINE = ICI.parent.parent
 sys.path.insert(0, str(ICI.parent / "referentiel"))
 from texte import texte_brut, norm  # noqa: E402
-from lecons import PAGES, LECONS, SUPPOSE  # noqa: E402
+from lecons import PAGES, LECONS, SUPPOSE, EXPLICATIONS, SUPPOSE_PAGES  # noqa: E402
 
 UA = "Horologium-academie/1.0 (application libre d'atelier horloger)"
 LICENCE_WP = "CC BY-SA 4.0"
@@ -68,7 +68,7 @@ def main():
             _, page, x = c
             if norm(x) not in brut[page]:
                 erreurs.append(f"{ou} : extrait introuvable dans « {PAGES[page]} » : {x!r}")
-            return {"k": "wp", "s": "wp:" + page, "x": norm(x), "conf": "suppose" if (page, x) in SUPPOSE else "probable"}
+            return {"k": "wp", "s": "wp:" + page, "x": norm(x), "conf": "suppose" if (page, x) in SUPPOSE or page in SUPPOSE_PAGES else "probable"}
         if k == "ref":
             _, cid, champ = c
             cal = ref["calibres"].get(cid)
@@ -90,7 +90,7 @@ def main():
             sources.setdefault(sid, {"type": "fabricant", "titre": f"{m['editeur']}, {m['document']}", "edition": m["edition"], "url": m["url"], "releve_le": m["releve_le"]})
             return {"k": "notice", "cal": cid, "s": sid, "groupe": grp["titre"], "pages": grp["pages"],
                     "etapes": [e["nom"] for e in grp["etapes"]], "conf": "probable"}
-        if k in ("appli", "calcul"):
+        if k in ("appli", "calcul", "deduit"):
             return {"k": k, "x": c[1]}
         erreurs.append(f"{ou} : type de citation inconnu {k}")
 
@@ -102,7 +102,17 @@ def main():
         for i, b in enumerate(L["blocs"]):
             if not b["c"]:
                 erreurs.append(f"{L['id']} bloc {i + 1} : aucune source")
-            out["blocs"].append({"t": b["t"], "c": [cite(c, f"{L['id']} bloc {i + 1}") for c in b["c"]]})
+            bloc = {"t": b["t"], "c": [cite(c, f"{L['id']} bloc {i + 1}") for c in b["c"]]}
+            ex = EXPLICATIONS.get(L["id"], [])
+            if len(ex) != len(L["blocs"]):
+                erreurs.append(f"{L['id']} : {len(ex)} explications pour {len(L['blocs'])} blocs")
+            e = ex[i] if i < len(ex) else None
+            if e:
+                bloc["pq"] = {"t": e[0], "c": [cite(c, f"{L['id']} bloc {i + 1} pourquoi") for c in e[1]]}
+                bloc["cm"] = {"t": e[2], "c": [cite(c, f"{L['id']} bloc {i + 1} comment") for c in e[3]]}
+                if not e[1] or not e[3]:
+                    erreurs.append(f"{L['id']} bloc {i + 1} : pourquoi ou comment sans source")
+            out["blocs"].append(bloc)
         noms_notice = set()
         if L.get("calibre") or True:
             for g in ref["calibres"]["cal-eta-2824-2"]["montage"]["groupes"]:
@@ -127,6 +137,14 @@ def main():
             if not cites:
                 erreurs.append(f"{q['id']} : corrigé sans source")
             o["c"] = [cite(c, q["id"]) for c in cites]
+            docs = []
+            for c in o["c"]:
+                if c["k"] == "notice" and not any(d["k"] == "notice" and d["pages"] == c["pages"] for d in docs):
+                    docs.append({"k": "notice", "s": c["s"], "pages": c["pages"], "groupe": c["groupe"]})
+                if c["k"] == "ref" and not any(d["k"] == "ref" for d in docs):
+                    docs.append({"k": "ref", "cal": c["cal"]})
+            if docs:
+                o["docs"] = docs
             if q["type"] == "choix" and not (0 <= q["bonne"] < len(q["options"])):
                 erreurs.append(f"{q['id']} : bonne réponse hors liste")
             if q["type"] == "ordre" and len(o["items"]) < 3:

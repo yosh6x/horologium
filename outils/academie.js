@@ -41,6 +41,7 @@ function acadSrc(c) {
   const s = c.s ? ACAD_DATA.sources[c.s] || {} : {};
   const conf = c.conf && ACAD_CONF[c.conf];
   if (c.k === "appli") return h("div", { class: "ac-src" }, h("span", { class: "ac-src-t", text: "Règle de l'application" }), h("span", { class: "ac-src-x", text: c.x }));
+  if (c.k === "deduit") return h("div", { class: "ac-src" }, h("span", { class: "ac-src-t" }, "Raisonnement", pill("Déduit", "warn")), h("span", { class: "ac-src-x", text: c.x }), h("span", { class: "ac-src-m" }, h("span", { text: "Tiré des sources citées, pas affirmé tel quel par une source." })));
   if (c.k === "calcul") return h("div", { class: "ac-src" }, h("span", { class: "ac-src-t", text: "Calcul" }), h("span", { class: "ac-src-x mono", text: c.x }));
   let titre, detail;
   if (c.k === "wp") { titre = s.titre; detail = h("q", { class: "ac-src-x", lang: "en", text: c.x }); }
@@ -125,7 +126,9 @@ function viewAcadLecon(id) {
       h("div", { class: "card" }, h("p", { class: "ac-h", text: "Objectifs" }), h("ul", { class: "ac-obj" }, l.objectifs.map((o) => h("li", { text: o }))))),
     h("section", { class: "ac-blocs" }, l.blocs.map((b, i) => h("div", { class: "ac-bloc" },
       h("span", { class: "ac-bloc-n", text: String(i + 1) }),
-      h("div", { class: "ac-bloc-c" }, h("p", { text: b.t }), acadSources(b.c))))),
+      h("div", { class: "ac-bloc-c" }, h("p", { text: b.t }), acadSources(b.c),
+        b.pq ? h("div", { class: "ac-pc" }, h("p", null, h("span", { class: "ac-pc-k", text: "Pourquoi ? " }), b.pq.t), acadSources(b.pq.c)) : null,
+        b.cm ? h("div", { class: "ac-pc" }, h("p", null, h("span", { class: "ac-pc-k", text: "Comment ? " }), b.cm.t), acadSources(b.cm.c)) : null)))),
     l.calibre || l.id === "timegrapher" ? h("section", null, h("div", { class: "list" },
       l.calibre ? rowBtn({ onclick: () => push({ t: "refcal", id: l.calibre }), lead: h("span", { class: "thumb-ph" }, icon("book")), title: "Ouvrir la fiche " + acadCalNom(l.calibre), sub: "Caractéristiques, vue 3D et démontage pas à pas" }) : null,
       l.id === "timegrapher" ? rowBtn({ onclick: () => push({ t: "tg" }), lead: h("span", { class: "thumb-ph" }, icon("wave")), title: "Ouvrir l'espace Timegrapher", sub: "Saisir de vrais relevés" }) : null)) : null,
@@ -217,10 +220,20 @@ function viewAcadQuiz() {
       Q.fait ? null : h("div", { class: "ac-reste" }, Q.reste.map((k) => h("button", { class: "chip-btn", type: "button", onclick: () => { Q.reste = Q.reste.filter((x) => x !== k); Q.ordre.push(k); render(false); } }, q.items[k]))));
   }
   const bonneTxt = q.type === "choix" ? q.options[q.bonne] : q.type === "nombre" ? `${String(q.valeur).replace(".", ",")} ${q.unite || ""}${q.tolerance ? ` (± ${String(q.tolerance).replace(".", ",")})` : ""}` : q.items.map((x, j) => `${j + 1}. ${x}`).join("  ");
+  const docs = (q.docs || []).map((d) => {
+    if (d.k === "ref") return h("button", { class: "row", type: "button", onclick: () => push({ t: "refcal", id: d.cal }) },
+      h("span", { class: "thumb-ph" }, icon("book")), h("span", { class: "grow" }, h("span", { class: "ttl", text: "Fiche " + acadCalNom(d.cal) }), h("span", { class: "sub", text: "Caractéristiques et sources, dans l'application" })), chevIcon());
+    const s = ACAD_DATA.sources[d.s] || {};
+    return h("a", { class: "row", href: s.url + "#page=" + d.pages[0], target: "_blank", rel: "noopener" },
+      h("span", { class: "thumb-ph" }, icon("book")),
+      h("span", { class: "grow" }, h("span", { class: "ttl", text: `${s.titre}, p. ${d.pages.join("–")}` }), h("span", { class: "sub", text: `${d.groupe} · ${s.edition || ""} · PDF du fabricant, réseau nécessaire` })), chevIcon());
+  });
   return [titre, [
     h("section", null,
       h("p", { class: "eyebrow", text: `Question ${R.i + 1} sur ${R.qids.length}${R.lid ? "" : " · " + l.titre}` }), prog,
       h("h1", { class: "ac-q", text: q.q })),
+    docs.length ? h("details", { class: "ac-docs", open: Q.docOuvert || null, ontoggle: (e) => { Q.docOuvert = e.target.open; } },
+      h("summary", null, icon("book"), `Document à consulter (${docs.length})`), h("div", { class: "list" }, docs)) : null,
     h("section", null, saisie),
     !Q.fait && Q.indices ? h("div", { class: "ac-indices" }, q.indices.slice(0, Q.indices).map((t, j) => h("p", { class: "banner" }, h("strong", { text: `Indice ${j + 1} · ` }), t))) : null,
     Q.fait ? h("section", { class: "ac-corr " + (Q.ok ? "ok" : "bad") },

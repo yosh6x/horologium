@@ -281,6 +281,14 @@ rep('.mic-prog {', """.ac-num { font-family: var(--f-mono); font-weight: 600; co
 .ac-lex thead th:not(:first-child) { text-align: left; }
 .ac-lex-s { font-size: .72rem; color: var(--muted); }
 .row.static { cursor: default; }
+.ac-pc { margin-top: 8px; padding: 8px 12px; border-radius: var(--r); background: var(--surface-2); }
+.ac-pc > p { margin: 0 0 2px; line-height: 1.5; font-size: .94rem; }
+.ac-pc-k { font-weight: 700; color: var(--accent); }
+.ac-docs { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.ac-docs > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; font-weight: 600; color: var(--accent); }
+.ac-docs > summary::-webkit-details-marker { display: none; }
+.ac-docs > summary svg { width: 18px; height: 18px; }
+.ac-docs .list { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 var(--r) var(--r); }
 .ac-prog { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; margin: 6px 0 12px; }
 .ac-prog span { display: block; height: 100%; background: var(--accent); transition: width .25s; }
 h1.ac-q { font-size: 1.25rem; line-height: 1.35; }
