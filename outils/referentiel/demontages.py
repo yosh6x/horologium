@@ -12,9 +12,14 @@ les étapes, elles, viennent du document du fabricant :
 - le document reste la propriété du fabricant : on ne recopie ni dessins, ni
   consignes de lubrification ; l'application renvoie aux pages.
 
-Vérification : avec le PDF téléchargé, `python3 demontages.py --verifier CT.pdf`
-contrôle que chaque nom de pièce figure dans la liste des pièces (page 3 ou 4) et
-que chaque numéro de position figure sur la page de l'ordre d'assemblage indiquée.
+Les séquences viennent de montages.json, produit par notices.py à partir des PDF (lecture
+automatique des listes « par ordre d'assemblage » des communications techniques ETA).
+Le relevé fait à la main pour l'ETA 2824-2 (ETA_2824_2 ci-dessous) sert de contrôle :
+la lecture automatique doit le retrouver position par position.
+
+Vérification : `python3 demontages.py --verifier DOSSIER_DES_PDF` relit chaque PDF avec un autre
+outil (pdftotext) et contrôle que chaque position figure sur la page de la liste d'assemblage
+indiquée et que chaque mot du nom de la pièce figure dans les pages de la liste des pièces.
 
 Usage seul :  python3 outils/referentiel/demontages.py   (met à jour referentiel.json)
 construire.py appelle aussi appliquer() à chaque construction.
@@ -68,7 +73,11 @@ ETA_2824_2 = {
             ("42", "Support de cadran", None), ("43", "Clavette", None)]},
     ],
 }
-SEQUENCES = {"cal-eta-2824-2": ETA_2824_2}
+MONTAGES = pathlib.Path(__file__).parent / "montages.json"
+
+
+def sequences():
+    return json.loads(MONTAGES.read_text()) if MONTAGES.exists() else {}
 
 
 def appliquer(data):
@@ -76,56 +85,61 @@ def appliquer(data):
     erreurs = []
     for c in data["calibres"].values():
         c.pop("montage", None)
-    for cid, s in SEQUENCES.items():
+    for cid, s in sequences().items():
         if cid not in data["calibres"]:
             erreurs.append(f"Séquence de montage : calibre inconnu {cid}")
             continue
         if not any(d.get("url") == s["url"] for d in data["calibres"][cid].get("documents", [])):
             erreurs.append(f"{cid} : le document de la séquence n'est pas dans ses documents techniques")
-        m = {k: v for k, v in s.items() if k != "groupes"}
-        m["groupes"] = [{"titre": g["titre"], "pages": g["pages"],
-                         "etapes": [dict(pos=p, nom=n, **({"couche": c} if c else {})) for p, n, c in g["etapes"]]} for g in s["groupes"]]
+        m = dict(s)
+        m["releve_le"] = RELEVE
         data["calibres"][cid]["montage"] = m
     return erreurs
 
 
 def _norm(t):
-    return " ".join(t.replace("’", "'").replace("–", "-").split()).lower()
+    t = t.replace("’", "'").replace("–", "-").replace("\u00ad", "")
+    return " ".join(t.split()).lower()
 
 
-def verifier(pdf):
-    """Contrôle les relevés contre le PDF (pdftotext requis) : le nom de chaque pièce doit se lire sur la ligne
-    de sa position dans la liste des pièces (le nom peut continuer sur la ligne suivante), et chaque position
-    doit figurer sur la page « liste des fournitures par ordre d'assemblage » indiquée."""
-    lire = lambda p: subprocess.run(["pdftotext", "-layout", "-f", str(p), "-l", str(p), pdf, "-"], capture_output=True, text=True, check=True).stdout
-    s = ETA_2824_2
-    lignes = [_norm(l) for p in s["pages_pieces"] for l in lire(p).splitlines()]
-    erreurs = []
-    for g in s["groupes"]:
-        liste = _norm(lire(g["pages"][1]))
-        for pos, nom, _ in g["etapes"]:
-            base = _norm(nom.split(" (")[0])
-            mots = [m for m in re.split(r"[ ,']+", base) if m]
-            ok = False
-            for i, l in enumerate(lignes):
-                if re.match(rf"^{re.escape(pos)}\b", l):
-                    suite = lignes[i + 1] if i + 1 < len(lignes) else ""
-                    bloc = l + " " + suite
-                    # mot coupé en fin de colonne : « quan- » sur la ligne, « tième » au début de la suivante
-                    coupe = lambda m: any(m.startswith(x[:-1]) and suite.startswith(m[len(x) - 1:]) for x in re.findall(r"\S+-(?=\s|$)", l))
-                    if all(m in bloc or coupe(m) for m in mots):
-                        ok = True; break
-            if not ok:
-                erreurs.append(f"pos. {pos} : « {nom} » introuvable dans la liste des pièces")
-            if not re.search(rf"(^|\s){re.escape(pos)}(\s|$)", liste):
-                erreurs.append(f"pos. {pos} absente de la page {g['pages'][1]}")
-    return erreurs
+def verifier(dossier):
+    """Relit les PDF avec pdftotext (autre outil que celui du relevé) et contrôle chaque étape."""
+    import hashlib
+    erreurs, n = [], 0
+    for cid, s in sequences().items():
+        pdf = str(pathlib.Path(dossier) / (hashlib.sha1(s["url"].encode()).hexdigest()[:10] + ".bin"))
+        lire = lambda p: subprocess.run(["pdftotext", "-layout", "-f", str(p), "-l", str(p), pdf, "-"], capture_output=True, text=True).stdout
+        nb = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", pdf], capture_output=True, text=True).stdout).group(1))
+        pages = [lire(p) for p in range(1, nb + 1)]
+        # pages de la liste des pièces : celles avant la première liste d'assemblage
+        premiere = min(g["pages"][0] for g in s["groupes"])
+        pieces = _norm(" ".join(pages[:premiere - 1])).replace("- ", "").replace("-", "")
+        for g in s["groupes"]:
+            liste = pages[g["pages"][-1] - 1]
+            for e in g["etapes"]:
+                n += 1
+                if not re.search(rf"(^|\s){re.escape(e['pos'])}(\s|$)", liste):
+                    erreurs.append(f"{cid} pos. {e['pos']} absente de la page {g['pages'][-1]}")
+                mots = [m for m in re.split(r"[ ,'()]+", _norm(e["nom"]).replace("-", "")) if m and not re.fullmatch(r"\d+x", m)]
+                mots_pieces = set(re.split(r"[\s,()]+", _norm(" ".join(pages[:premiere - 1])).replace("-", " ")))
+                coupe = lambda m: any(m[:k] in mots_pieces and m[k:] in mots_pieces for k in range(2, len(m) - 1))
+                manque = [m for m in mots if m not in pieces and not coupe(m)]
+                if manque:
+                    erreurs.append(f"{cid} pos. {e['pos']} « {e['nom']} » : {manque} absents de la liste des pièces")
+    # contrôle croisé : le relevé manuel du 2824-2 doit être retrouvé position par position
+    auto = sequences().get("cal-eta-2824-2")
+    if auto:
+        a = [(g["pages"], [(e["pos"], e.get("couche")) for e in g["etapes"]]) for g in auto["groupes"]]
+        m = [(g["pages"], [(p, c) for p, _, c in g["etapes"]]) for g in ETA_2824_2["groupes"]]
+        if a != m:
+            erreurs.append("ETA 2824-2 : la lecture automatique diffère du relevé manuel")
+    return erreurs, n
 
 
 def main():
     if len(sys.argv) > 2 and sys.argv[1] == "--verifier":
-        e = verifier(sys.argv[2])
-        print("\n".join(e) if e else "Relevés conformes au document.")
+        e, n = verifier(sys.argv[2])
+        print("\n".join(e) if e else f"{n} étapes conformes aux documents.")
         sys.exit(1 if e else 0)
     chemin = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).parents[2] / "referentiel.json"
     data = json.loads(chemin.read_text())
@@ -133,7 +147,7 @@ def main():
     if erreurs:
         print("\n".join(erreurs)); sys.exit(1)
     chemin.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
-    print("Séquences de montage :", ", ".join(SEQUENCES))
+    print("Séquences de montage :", len(sequences()), "calibres")
 
 
 if __name__ == "__main__":
