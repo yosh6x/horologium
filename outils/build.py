@@ -193,7 +193,47 @@ select.search { margin-top: 8px; }
 .v3d-et.fait { opacity: .6; }
 .v3d-et.cur { border-color: var(--accent); background: var(--accent-soft); opacity: 1; }
 .v3d-n { font-family: var(--f-mono); font-size: .78rem; color: var(--muted); min-width: 1.8em; }
-.v3d-etat { font-size: .7rem; color: var(--muted); }''')
+.v3d-etat { font-size: .7rem; color: var(--muted); }
+.tg-figs { display: flex; flex-direction: column; gap: 16px; }
+.tg-fig { margin: 0; }
+.tg-cap { font-size: .8rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.tg-graph { width: 100%; height: auto; display: block; overflow: visible; }
+.tg-graph .tg-grille { stroke: var(--line); stroke-width: 1; }
+.tg-graph .tg-zero { stroke: var(--muted); stroke-width: 1.2; }
+.tg-graph .tg-axe { fill: var(--muted); font-size: 10px; font-family: var(--f-mono); }
+.tg-graph .tg-lab { fill: var(--ink); font-size: 11px; }
+.tg-graph .tg-pt { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.tg-graph .tg-pt.doute { fill: var(--warn); }
+.tg-graph .tg-pt.exclu { fill: none; stroke: var(--muted); stroke-dasharray: 2 2; }
+.tg-graph .tg-moy { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.tg-graph .tg-ligne { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.tg-alertes { display: flex; flex-direction: column; gap: 8px; }
+.tg-cmp td.num { text-align: right; }
+.tg-cmp thead th:not(:first-child) { text-align: right; }
+.tg-hist { margin-top: 8px; font-size: .84rem; color: var(--muted); }
+.tg-hist summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; }
+.tg-hist ul { margin: 4px 0 0; padding-left: 18px; }''')
+# ---------- Timegrapher (outils/timegrapher.js, collection « mesures ») ----------
+timegrapher = (base / 'timegrapher.js').read_text()
+rep('const COLS = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos", "identifications"];', 'const COLS = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos", "identifications", "mesures"];')
+rep('      else if (cur.t === "refcmp") [title, content] = viewRefComparer(cur.a, cur.b);',
+    '      else if (cur.t === "refcmp") [title, content] = viewRefComparer(cur.a, cur.b);\n'
+    '      else if (cur.t === "tg") [title, content] = viewTimegrapher(cur.montre);\n'
+    '      else if (cur.t === "tgs") [title, content] = viewSession(cur.id);\n'
+    '      else if (cur.t === "tgc") [title, content] = viewComparer(cur.montre, cur.a, cur.b);')
+i = src.index('  timegrapher: { t: "Timegrapher"'); j = src.index('\n', i)
+src = src[:i] + src[j+1:]
+rep('function viewSpace(k) {', timegrapher + '\nfunction viewSpace(k) {')
+rep('''      h("p", { class: "note", text: "Le Timegrapher arrive en phase 2 : les relevés de marche, d'amplitude et d'erreur de repère s'afficheront ici." }))''',
+    '''      secHead("Dernières mesures", tgSessions().length ? h("button", { class: "btn small", type: "button", onclick: () => push({ t: "tg" }) }, "Timegrapher") : addBtn("Mesure", () => formSession({}))),
+      listOrEmpty(tgSessions().sort(tgTri).slice(0, 3).map((s) => tgRow(s)), "Aucune mesure. Saisis les relevés de ton timegrapher avant et après chaque intervention."))''')
+rep('''    h("section", null, secHead("Restaurations", addBtn("Ouvrir", () => formResto(m.id))),
+      listOrEmpty(restos.map(restoRow), "Aucune restauration pour cette montre.")),''',
+    '''    h("section", null, secHead("Restaurations", addBtn("Ouvrir", () => formResto(m.id))),
+      listOrEmpty(restos.map(restoRow), "Aucune restauration pour cette montre.")),
+    tgSection({ montre_id: m.id }),''')
+rep('''    photoStrip("restauration", r.id, "pendant"),''', '''    tgSection({ restauration_id: r.id, montre_id: r.montre_id }),
+    photoStrip("restauration", r.id, "pendant"),''')
 # boot extras
 rep('boot();\n</script>', '''window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); S.installEvt = e; scheduleRender(); });
 try { S.lastExport = localStorage.getItem("horologium-dernier-export"); } catch {}

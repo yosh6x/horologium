@@ -6,7 +6,8 @@ function viewPlus() {
   importInput.addEventListener("change", () => { const f = importInput.files && importInput.files[0]; importInput.value = ""; if (f) importData(f); });
   return ["Plus", [
     h("section", null, secHead("Espaces"),
-      h("div", { class: "list" }, rowBtn({ onclick: () => push({ t: "identifier" }), lead: h("span", { class: "thumb-ph" }, icon("scan")), title: "Identifier", sub: "Photos, indices relevés, analyse par ton appli Claude", end: idfEnCours() ? [pill(`${idfEnCours()} en cours`, "accent")] : null }))),
+      h("div", { class: "list" }, rowBtn({ onclick: () => push({ t: "identifier" }), lead: h("span", { class: "thumb-ph" }, icon("scan")), title: "Identifier", sub: "Photos, indices relevés, analyse par ton appli Claude", end: idfEnCours() ? [pill(`${idfEnCours()} en cours`, "accent")] : null }),
+        rowBtn({ onclick: () => push({ t: "tg" }), lead: h("span", { class: "thumb-ph" }, icon("wave")), title: "Timegrapher", sub: "Relevés par position, comparaison avant / après", end: tgSessions().length ? [pill(`${tgSessions().length} session${tgSessions().length > 1 ? "s" : ""}`)] : null }))),
     h("section", null, secHead("Espaces à venir"),
       h("div", { class: "tiles" }, Object.entries(SPACES).map(([k, s]) => h("button", { class: "tile", type: "button", onclick: () => push({ t: "space", id: k }) }, icon(s.ic), s.t, h("span", { class: "muted", text: s.phase }))))),
     standalone ? null : h("section", null, secHead("Installer sur le téléphone"),
@@ -27,7 +28,7 @@ function viewPlus() {
         importInput)),
     h("section", null, secHead("Sur cet appareil"),
       h("div", { class: "card" }, h("ul", { style: "margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:.88rem" },
-        h("li", { text: `Montres : ${S.data.montres.length} · identifications : ${S.data.identifications.length} · restaurations : ${S.data.restaurations.length} · photos : ${S.data.photos.length} · lignes d'argent : ${S.data.depenses.length + S.data.encaissements.length}` }),
+        h("li", { text: `Montres : ${S.data.montres.length} · identifications : ${S.data.identifications.length} · sessions timegrapher : ${S.data.mesures.length} · restaurations : ${S.data.restaurations.length} · photos : ${S.data.photos.length} · lignes d'argent : ${S.data.depenses.length + S.data.encaissements.length}` }),
         h("li", { text: S.usage ? `Espace utilisé : ${(S.usage.usage / 1048576).toFixed(1).replace(".", ",")} Mo` + (S.usage.quota ? ` sur ${Math.round(S.usage.quota / 1048576)} Mo disponibles` : "") : "Espace utilisé : inconnu" }),
         h("li", { text: S.persisted === true ? "Stockage protégé : le système ne l'effacera pas pour libérer de la place." : S.persisted === false ? "Stockage non protégé : le système peut l'effacer s'il manque de place. Installer l'application réduit ce risque ; garde des exports." : "Protection du stockage : inconnue." }),
         h("li", { text: "Rien n'est envoyé sur internet : ni fiches, ni photos, ni montants. Seul un partage que tu lances vers ton appli Claude (Identifier) fait sortir des photos." }),
@@ -69,7 +70,7 @@ async function importData(file) {
   openForm({
     title: "Restaurer la sauvegarde", submit: "Remplacer mes données", danger: true,
     fields: [
-      { type: "info", text: `Sauvegarde du ${fmtDate(payload.exporte_le)} : ${n("montres")} montres, ${n("restaurations")} restaurations, ${n("depenses") + n("encaissements")} lignes d'argent, ${n("identifications")} identifications, ${nbFichiers} photos.` },
+      { type: "info", text: `Sauvegarde du ${fmtDate(payload.exporte_le)} : ${n("montres")} montres, ${n("restaurations")} restaurations, ${n("depenses") + n("encaissements")} lignes d'argent, ${n("identifications")} identifications, ${n("mesures")} sessions timegrapher, ${nbFichiers} photos.` },
       photosSansFichier ? { type: "info", text: `${photosSansFichier} photo(s) n'ont pas de fichier dans cette sauvegarde : leur fiche sera gardée sans image.` } : { type: "info", text: "" },
       { type: "info", text: "Toutes les données actuelles de ce téléphone seront remplacées. Exporte-les d'abord si tu veux les garder." },
       { name: "ok", label: "J'ai compris que mes données actuelles seront remplacées", type: "check" }
@@ -82,7 +83,7 @@ async function importData(file) {
         fichiers.push([id, await (await fetch(url)).blob()]);
       }
       const clean = {};
-      for (const k of ["montres", "restaurations", "depenses", "encaissements", "taux", "photos", "identifications"]) clean[k] = Array.isArray(d[k]) ? d[k].filter((x) => x && typeof x === "object" && typeof x.id === "string") : [];
+      for (const k of ["montres", "restaurations", "depenses", "encaissements", "taux", "photos", "identifications", "mesures"]) clean[k] = Array.isArray(d[k]) ? d[k].filter((x) => x && typeof x === "object" && typeof x.id === "string") : [];
       await localStore.replaceAll(clean, fichiers);
       setTimeout(() => location.reload(), 400);
       return "Sauvegarde restaurée";
