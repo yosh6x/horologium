@@ -327,6 +327,7 @@ function refFicheCalibre(cid, opts) {
       h("button", { class: "chip-btn", type: "button", onclick: () => push({ t: "refcmp", a: cid, b: null }) }, "Comparer avec…")));
   return h("article", { class: "cal" }, tete,
     refTuiles(c, appel),
+    h("section", null, h("h3", { class: "cal-h", text: "Vue éclatée et démontage" }), refVue3D(cid, appel)),
     c.photos && c.photos.length ? h("details", { class: "cal-pli", open: "" }, h("summary", null, `Photos de référence (${c.photos.length})`), refPhotos(c.photos, "Photo d'un " + refCalNom(cid))) : null,
     refDetailsListe(c, appel),
     refLignee(cid, appel),

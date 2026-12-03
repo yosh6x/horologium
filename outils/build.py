@@ -35,7 +35,7 @@ src = src[:i] + plus.split('function blobToDataURL')[0] + src[j:]
 i = src.index('async function exportData() {'); j = src.index('/* ---------- Démarrage')
 src = src[:i] + 'function blobToDataURL' + plus.split('function blobToDataURL', 1)[1] + '\n' + src[j:]
 # ---------- Référentiel calibres / modèles (outils/referentiel.js, données dans referentiel.json) ----------
-referentiel = (base / 'referentiel.js').read_text()
+referentiel = (base / 'referentiel.js').read_text() + '\n' + (base / 'vue3d.js').read_text()
 rep('      else if (cur.t === "idf") [title, content] = viewIdentification(cur.id);',
     '      else if (cur.t === "idf") [title, content] = viewIdentification(cur.id);\n'
     '      else if (cur.t === "ref") [title, content] = viewReferentiel();\n'
@@ -154,7 +154,45 @@ select.search { margin-top: 8px; }
 .cmp th[scope="row"] { color: var(--muted); font-size: .78rem; width: 30%; }
 .cmp thead th:not(:first-child) { text-align: left; }
 .cmp tr.diff td { background: var(--warn-soft); }
-.cmp-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }''')
+.cmp-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.v3d { display: flex; flex-direction: column; gap: 10px; --v3d-fond: var(--surface-2); }
+.v3d-cadre { position: relative; border-radius: var(--r); background: radial-gradient(circle at 50% 40%, var(--surface) 0%, var(--surface-2) 75%); border: 1px solid var(--line); overflow: hidden; }
+.v3d-scene { width: 100%; aspect-ratio: 1 / 1; max-height: 420px; perspective: 1100px; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.v3d-scene:active { cursor: grabbing; }
+.v3d-obj { position: relative; width: 62%; aspect-ratio: 1 / 1; transform-style: preserve-3d; transition: transform .25s ease-out; }
+.v3d-couche { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .45s ease, opacity .45s ease; }
+.v3d-couche svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); overflow: visible; }
+.v3d-couche.sel svg { filter: drop-shadow(0 0 6px var(--accent)) drop-shadow(0 0 2px var(--accent)); }
+.v3d-badge { position: absolute; top: 8px; left: 8px; font-size: .68rem; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; background: var(--warn-soft); color: var(--warn); padding: 3px 8px; border-radius: 999px; }
+.v3d-leg { margin: 0; font-size: .88rem; font-weight: 600; min-height: 1.3em; }
+.v3d-pas { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.v3d-pas .chip-btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.v3d-cpt { font-family: var(--f-mono); font-size: .85rem; color: var(--muted); flex: 1; text-align: center; }
+.v3d-prec { min-width: 52px; justify-content: center; }
+.v3d-liste { position: relative; }
+.v3d-ecl { display: flex; align-items: center; gap: 10px; font-size: .8rem; color: var(--muted); }
+.v3d-ecl input { flex: 1; accent-color: var(--accent); min-height: 32px; }
+.v3d-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.v3d-btns .chip-btn, .v3d-pas .chip-btn { min-height: 40px; }
+.v3d-plateau { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.v3d-plateau .chip-btn.on { border-color: var(--accent); color: var(--accent); }
+.v3d-avert { font-size: .76rem; margin: 0; }
+.v3d-obj { width: 56%; }
+.v3d-mode { min-height: 40px; font-weight: 600; }
+.v3d-seq { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.v3d-seq .search { margin: 0; }
+.v3d-seq .cal-filtres { margin: 0; }
+.v3d-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 420px; overflow-y: auto; }
+.v3d-grp { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; margin: 8px 0 2px; }
+.v3d-pg { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.v3d-et { width: 100%; display: flex; align-items: center; gap: 10px; padding: 6px 10px; min-height: 44px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.v3d-et .grow { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.v3d-et .ttl { font-size: .88rem; overflow-wrap: anywhere; }
+.v3d-et .sub { font-size: .74rem; color: var(--muted); font-family: var(--f-mono); }
+.v3d-et.fait { opacity: .6; }
+.v3d-et.cur { border-color: var(--accent); background: var(--accent-soft); opacity: 1; }
+.v3d-n { font-family: var(--f-mono); font-size: .78rem; color: var(--muted); min-width: 1.8em; }
+.v3d-etat { font-size: .7rem; color: var(--muted); }''')
 # boot extras
 rep('boot();\n</script>', '''window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); S.installEvt = e; scheduleRender(); });
 try { S.lastExport = localStorage.getItem("horologium-dernier-export"); } catch {}
