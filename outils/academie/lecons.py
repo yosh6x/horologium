@@ -525,7 +525,7 @@ EXPLICATIONS = {
          [("wp", "balance", "The balance wheel and hairspring together form a harmonic oscillator, which due to resonance oscillates preferentially at a certain rate, its resonant frequency or \"beat\", and resists oscillating at other rates.")]),
         ("Sans échappement, le ressort ferait tourner le rouage d'un coup. L'échappement le laisse avancer d'un petit pas à chaque oscillation, ce qui fait avancer les aiguilles à vitesse constante.",
          [("wp", "mw", "A device called an escapement releases the watch's wheels to move forward a small amount with each swing of the balance wheel, moving the watch's hands forward at a constant rate.")],
-         "À chaque passage du balancier par sa position centrale, l'ancre est dégagée et libère une dent de la roue d'échappement (détails dans la leçon 3).",
+         "À chaque passage du balancier par sa position centrale, l'ancre est dégagée et libère une dent de la roue d'échappement (détails dans la leçon « Échappement à ancre et balancier-spiral »).",
          [("wp", "mw", "Each time the balance wheel swings through its center position, it unlocks the lever, which releases one tooth of the escape wheel, allowing the watch's wheels to advance by a fixed amount, moving the hands forward.")]),
         ("Le mot sert à savoir ce qu'on a sous les doigts : chaque complication ajoute un mécanisme, donc des pièces à démonter, nettoyer et remonter.",
          [("deduit", "Une complication est une fonction en plus de l'heure ; elle demande son propre mécanisme.")],
@@ -533,7 +533,7 @@ EXPLICATIONS = {
          [("ref", CAL, "fonctions")]),
         ("Parce que l'huile se dégrade avec le temps (évaporation, poussière, oxydation) : il faut relubrifier périodiquement.",
          [("wp", "esc", "Since lubricating oil degrades over time due to evaporation, dust, and oxidation, periodic re-lubrication is needed.")],
-         "On décide d'une révision notamment au timegrapher, qui montre si le mouvement en a besoin (leçon 5).",
+         "On décide d'une révision notamment au timegrapher, qui montre si le mouvement en a besoin (leçon « Lire un timegrapher »).",
          [("wp", "tgm", "is used by horologists and watchmakers to help determine if the timepiece's movement is in need of servicing")]),
     ],
     "rouage": [
@@ -664,3 +664,14 @@ EXPLICATIONS = {
     ],
 }
 SUPPOSE_PAGES = {"lever"}
+
+# ----------------------------------------------------------------------
+# Parcours 1, suite (2026-12-03) : huit leçons de plus, puis tri par niveau.
+from lecons_suite import PAGES_SUITE, LECONS_SUITE, EXPLICATIONS_SUITE, SUPPOSE_SUITE, SUPPOSE_PAGES_SUITE  # noqa: E402
+PAGES.update(PAGES_SUITE)
+LECONS.extend(LECONS_SUITE)
+EXPLICATIONS.update(EXPLICATIONS_SUITE)
+SUPPOSE |= SUPPOSE_SUITE
+SUPPOSE_PAGES |= SUPPOSE_PAGES_SUITE
+NIVEAUX = ["Débutant", "Intermédiaire", "Expert"]
+LECONS.sort(key=lambda L: NIVEAUX.index(L["niveau"]))  # tri stable : l'ordre interne de chaque niveau est gardé

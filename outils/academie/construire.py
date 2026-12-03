@@ -114,14 +114,14 @@ def main():
                     erreurs.append(f"{L['id']} bloc {i + 1} : pourquoi ou comment sans source")
             out["blocs"].append(bloc)
         noms_notice = set()
-        if L.get("calibre") or True:
-            for g in ref["calibres"]["cal-eta-2824-2"]["montage"]["groupes"]:
-                noms_notice.update(norm(e["nom"]).lower() for e in g["etapes"])
+        cal_notice = L.get("calibre") if "montage" in ref["calibres"].get(L.get("calibre") or "", {}) else "cal-eta-2824-2"
+        for g in ref["calibres"][cal_notice]["montage"]["groupes"]:
+            noms_notice.update(norm(e["nom"]).lower() for e in g["etapes"])
         out["lexique"] = []
         for fr, en, src in L["lexique"]:
             if src == "notice" and not any(norm(fr).lower().replace("'", "’") in n.replace("'", "’") for n in noms_notice):
-                erreurs.append(f"{L['id']} lexique : « {fr} » absent de la notice ETA 2824-2")
-            out["lexique"].append({"fr": fr, "en": en, "src": "notice:cal-eta-2824-2" if src == "notice" else None})
+                erreurs.append(f"{L['id']} lexique : « {fr} » absent de la notice {cal_notice}")
+            out["lexique"].append({"fr": fr, "en": en, "src": "notice:" + cal_notice if src == "notice" else None})
         out["questions"] = []
         for q in L["questions"]:
             if q["id"] in ids:
@@ -130,9 +130,11 @@ def main():
             o = {k: v for k, v in q.items() if k not in ("c", "notice")}
             cites = list(q.get("c", []))
             if q["type"] == "ordre" and "notice" in q:
-                cid, g = q["notice"]
+                cid, g = q["notice"][:2]
                 grp = ref["calibres"][cid]["montage"]["groupes"][g]
                 o["items"] = [e["nom"] for e in grp["etapes"] if not e["nom"].startswith("Vis ")]
+                if len(q["notice"]) > 2:  # début du groupe seulement : l'ordre relatif reste celui de la notice
+                    o["items"] = o["items"][:q["notice"][2]]
                 cites.insert(0, ("notice", cid, g))
             if not cites:
                 erreurs.append(f"{q['id']} : corrigé sans source")
