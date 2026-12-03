@@ -244,6 +244,76 @@ rep('''    h("section", null, secHead("Restaurations", addBtn("Ouvrir", () => fo
     tgSection({ montre_id: m.id }),''')
 rep('''    photoStrip("restauration", r.id, "pendant"),''', '''    tgSection({ restauration_id: r.id, montre_id: r.montre_id }),
     photoStrip("restauration", r.id, "pendant"),''')
+# ---------- Académie (outils/academie.js, contenu outils/academie/academie.json, collection « academie ») ----------
+import json as _json
+acad_data = _json.loads((base / 'academie' / 'academie.json').read_text())
+academie = 'const ACAD_DATA = ' + _json.dumps(acad_data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n' + (base / 'academie.js').read_text()
+rep('const COLS = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos", "identifications", "mesures"];', 'const COLS = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos", "identifications", "mesures", "academie"];')
+rep('      else if (cur.t === "tgc") [title, content] = viewComparer(cur.montre, cur.a, cur.b);',
+    '      else if (cur.t === "tgc") [title, content] = viewComparer(cur.montre, cur.a, cur.b);\n'
+    '      else if (cur.t === "acad") [title, content] = viewAcademie();\n'
+    '      else if (cur.t === "acadl") [title, content] = viewAcadLecon(cur.id);\n'
+    '      else if (cur.t === "acadq") [title, content] = viewAcadQuiz();')
+i = src.index('  academie: { t: "Académie"'); j = src.index('\n', i)
+src = src[:i] + src[j+1:]
+rep('function viewSpace(k) {', academie + '\nfunction viewSpace(k) {')
+rep('.mic-prog {', """.ac-num { font-family: var(--f-mono); font-weight: 600; color: var(--accent); }
+.ac-h { font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+.ac-obj { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: .92rem; }
+.ac-blocs { display: flex; flex-direction: column; gap: 14px; }
+.ac-bloc { display: flex; gap: 12px; align-items: flex-start; }
+.ac-bloc-n { flex: 0 0 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-family: var(--f-mono); font-size: .8rem; font-weight: 600; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+.ac-bloc-c { flex: 1; min-width: 0; }
+.ac-bloc-c > p { margin: 0 0 4px; line-height: 1.55; }
+.ac-srcs { font-size: .82rem; color: var(--muted); }
+.ac-srcs > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: var(--accent); font-weight: 500; }
+.ac-srcs > summary::-webkit-details-marker { display: none; }
+.ac-srcs > summary svg { width: 15px; height: 15px; }
+.ac-srcs-corps { display: flex; flex-direction: column; gap: 8px; padding: 6px 0 2px; }
+.ac-src { border-left: 2px solid var(--line); padding: 2px 0 2px 10px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ac-src-t { font-weight: 600; color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; overflow-wrap: anywhere; }
+.ac-src-x { color: var(--ink); font-style: italic; overflow-wrap: anywhere; }
+.ac-src-x.mono { font-style: normal; font-family: var(--f-mono); }
+.ac-src-m { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .76rem; }
+.ac-src-m a, .lien-btn { color: var(--accent); }
+.lien-btn { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.ac-lex td { vertical-align: top; }
+.ac-lex thead th:not(:first-child) { text-align: left; }
+.ac-lex-s { font-size: .72rem; color: var(--muted); }
+.row.static { cursor: default; }
+.ac-prog { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; margin: 6px 0 12px; }
+.ac-prog span { display: block; height: 100%; background: var(--accent); transition: width .25s; }
+h1.ac-q { font-size: 1.25rem; line-height: 1.35; }
+.ac-opts { display: flex; flex-direction: column; gap: 8px; }
+.ac-opt { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.ac-opt-r { flex: 0 0 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); }
+.ac-opt[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.ac-opt[aria-checked="true"] .ac-opt-r { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 3px var(--surface); }
+.ac-opt:disabled { cursor: default; opacity: 1; }
+.ac-opt.bon { border-color: var(--ok); background: var(--ok-soft); }
+.ac-opt.faux { border-color: var(--bad); background: var(--bad-soft); }
+.ac-num { display: flex; align-items: center; gap: 10px; }
+.ac-num-in { flex: 0 1 180px; min-width: 0; min-height: 48px; font-size: 1.2rem; font-family: var(--f-mono); padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); }
+.ac-ordre { display: flex; flex-direction: column; gap: 12px; }
+.ac-seq { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ac-seq-i { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 4px 6px 4px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.ac-seq-i.bon { border-color: var(--ok); background: var(--ok-soft); }
+.ac-seq-i.faux { border-color: var(--bad); background: var(--bad-soft); }
+.ac-seq-n { font-family: var(--f-mono); color: var(--muted); min-width: 1.4em; }
+.ac-seq-i .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ac-seq-vide { padding: 14px; border: 1px dashed var(--line); border-radius: var(--r); color: var(--muted); font-size: .88rem; text-align: center; }
+.ac-reste { display: flex; flex-wrap: wrap; gap: 8px; }
+.ac-reste .chip-btn { min-height: 44px; text-align: left; }
+.ac-indices { display: flex; flex-direction: column; gap: 6px; }
+.ac-indices .banner { margin: 0; }
+.ac-corr { border-radius: var(--r); padding: 12px 14px; border: 1px solid transparent; display: flex; flex-direction: column; gap: 6px; }
+.ac-corr p { margin: 0; }
+.ac-corr.ok { background: var(--ok-soft); }
+.ac-corr.bad { background: var(--bad-soft); }
+.ac-verdict { font-weight: 700; }
+.ac-corr.ok .ac-verdict { color: var(--ok); } .ac-corr.bad .ac-verdict { color: var(--bad); }
+.ac-actions { margin-top: 4px; }
+.mic-prog {""")
 # boot extras
 rep('boot();\n</script>', '''window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); S.installEvt = e; scheduleRender(); });
 try { S.lastExport = localStorage.getItem("horologium-dernier-export"); } catch {}
