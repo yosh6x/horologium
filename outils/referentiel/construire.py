@@ -19,6 +19,7 @@ from wikitable import tables  # noqa: E402
 import releves as R  # noqa: E402
 import wikidata as W  # noqa: E402
 import documents as D  # noqa: E402
+import demontages as DM  # noqa: E402
 import photos as PH  # noqa: E402
 
 # Clé de page -> titre exact de l'article sur en.wikipedia.org
@@ -417,7 +418,7 @@ def main():
     if b.erreurs:
         print("\n".join(b.erreurs)); sys.exit(1)
     data = b.json()
-    err = D.appliquer(data) + PH.appliquer(data)
+    err = D.appliquer(data) + PH.appliquer(data) + DM.appliquer(data)
     if err:
         print("\n".join(err)); sys.exit(1)
     sortie.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
