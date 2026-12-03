@@ -252,12 +252,18 @@ rep('const COLS = ["montres", "restaurations", "depenses", "encaissements", "tau
 rep('      else if (cur.t === "tgc") [title, content] = viewComparer(cur.montre, cur.a, cur.b);',
     '      else if (cur.t === "tgc") [title, content] = viewComparer(cur.montre, cur.a, cur.b);\n'
     '      else if (cur.t === "acad") [title, content] = viewAcademie();\n'
+    '      else if (cur.t === "acadp") [title, content] = viewAcadParcours(cur.id);\n'
     '      else if (cur.t === "acadl") [title, content] = viewAcadLecon(cur.id);\n'
     '      else if (cur.t === "acadq") [title, content] = viewAcadQuiz();')
 i = src.index('  academie: { t: "Académie"'); j = src.index('\n', i)
 src = src[:i] + src[j+1:]
 rep('function viewSpace(k) {', academie + '\nfunction viewSpace(k) {')
-rep('.mic-prog {', """.ac-num { font-family: var(--f-mono); font-weight: 600; color: var(--accent); }
+rep('.mic-prog {', """.ac-jauge { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; margin: 10px 0 6px; }
+.ac-jauge span { display: block; height: 100%; background: var(--accent); }
+.ac-parc { width: 100%; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 4px; color: inherit; font: inherit; }
+.ac-parc .ttl { font-weight: 600; font-size: 1.05rem; }
+.ac-parc-niv { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.ac-num { font-family: var(--f-mono); font-weight: 600; color: var(--accent); }
 .ac-h { font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
 .ac-obj { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: .92rem; }
 .ac-blocs { display: flex; flex-direction: column; gap: 14px; }

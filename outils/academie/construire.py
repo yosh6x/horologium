@@ -13,7 +13,7 @@ ICI = pathlib.Path(__file__).parent
 RACINE = ICI.parent.parent
 sys.path.insert(0, str(ICI.parent / "referentiel"))
 from texte import texte_brut, norm  # noqa: E402
-from lecons import PAGES, LECONS, SUPPOSE, EXPLICATIONS, SUPPOSE_PAGES  # noqa: E402
+from lecons import PAGES, LECONS, SUPPOSE, EXPLICATIONS, SUPPOSE_PAGES, PARCOURS  # noqa: E402
 
 UA = "Horologium-academie/1.0 (application libre d'atelier horloger)"
 LICENCE_WP = "CC BY-SA 4.0"
@@ -153,12 +153,16 @@ def main():
                 erreurs.append(f"{q['id']} : trop peu d'éléments à ordonner")
             out["questions"].append(o)
         lecons.append(out)
+    ids_p = {p["id"] for p in PARCOURS}
+    for L in lecons:
+        if L.get("parcours") not in ids_p:
+            erreurs.append(f"{L['id']} : parcours inconnu {L.get('parcours')!r}")
     if erreurs:
         print("\n".join(erreurs))
         raise SystemExit(f"{len(erreurs)} erreur(s) : academie.json n'est pas produit.")
     nq = sum(len(L["questions"]) for L in lecons)
     data = {"format": 1, "licence": "Extraits de Wikipédia sous CC BY-SA 4.0 ; textes des leçons : Horologium",
-            "sources": sources, "lecons": lecons}
+            "sources": sources, "parcours": PARCOURS, "lecons": lecons}
     (ICI / "academie.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     print(f"ok : {len(lecons)} leçons, {nq} questions, {len(sources)} sources")
 
