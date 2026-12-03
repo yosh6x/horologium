@@ -317,6 +317,75 @@ select.search { margin-top: 8px; }
 .ref-mvt-corps section { margin: 0; }
 .ref-mvt-h { font-size: .82rem; color: var(--muted); font-weight: 600; margin: 4px 0 0; }
 .ref-photo-hs { padding: 30px 14px; text-align: center; font-size: .8rem; color: var(--muted); background: var(--surface-2); border-radius: var(--r); }
+.cal { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding-bottom: 14px; }
+.cal > section, .cal > details, .cal > p { margin: 0 14px; }
+.cal-tete { padding: 16px 14px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.cal-ctx { margin: 0; font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+.cal-marque { margin: 8px 0 0; font-family: var(--f-display); font-size: .95rem; color: var(--brass); font-weight: 600; }
+.cal-nom { font-family: var(--f-mono); font-size: 2.1rem; font-weight: 500; line-height: 1.1; overflow-wrap: anywhere; }
+.cal-ligne { margin: 6px 0 0; color: var(--muted); font-size: .88rem; }
+.cal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.cal-choix { display: flex; gap: 6px; overflow-x: auto; margin-top: 12px; padding-bottom: 2px; }
+.cal-choix-b { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-height: 44px; padding: 6px 12px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; text-align: left; font: inherit; }
+.cal-choix-b[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.cal-choix-n { font-weight: 600; font-size: .88rem; }
+.cal-choix-p { font-size: .74rem; color: var(--muted); }
+.cal-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: -14px; }
+@media (min-width: 560px) { .cal-specs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cal-spec { background: var(--surface); padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cal-spec-k { font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+.cal-spec-v { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-size: 1.25rem; font-weight: 500; overflow-wrap: anywhere; }
+.cal-spec-v small { font-size: .78rem; color: var(--muted); }
+.cal-spec-v.txt { font-family: var(--f-body); font-size: 1.02rem; font-weight: 600; }
+.cal .sec-head { margin-bottom: 8px; }
+.cal .sec-head h2 { font-family: var(--f-body); font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+.cal .empty { padding: 4px 0; text-align: left; font-size: .84rem; }
+.cal-spec-s { font-size: .72rem; color: var(--muted); }
+.cal-spec.vide .cal-spec-v { color: var(--muted); }
+.cal-appel { font-family: var(--f-mono); font-size: .7rem; color: var(--accent); text-decoration: none; vertical-align: super; font-weight: 500; }
+.cal-conf { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); margin-left: 3px; vertical-align: super; }
+.cal-conf.accent { background: var(--accent); } .cal-conf.warn { background: var(--warn); }
+.cal-h { font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
+.cal-pli > summary { cursor: pointer; font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+.cal-pli > section { margin-top: 6px; }
+.cal-kvs { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.cal-kv { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.cal-kv .k { font-size: .78rem; color: var(--muted); }
+.cal-kv .v { overflow-wrap: anywhere; }
+.cal-lignee { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.cal-et { position: relative; display: flex; align-items: center; gap: 8px; }
+.cal-et::before { content: ""; position: absolute; left: -20px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line); }
+.cal-et.ici::before { background: var(--accent); border-color: var(--accent); }
+.cal-et-b { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: 6px 10px; min-height: 44px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.cal-et.ici .cal-et-b { border-color: var(--accent); background: var(--accent-soft); cursor: default; }
+.cal-et-l { font-size: .72rem; color: var(--muted); }
+.cal-et-n { font-weight: 600; overflow-wrap: anywhere; }
+.cal-refs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.cal-ref { border-radius: var(--r); transition: background .4s; }
+.cal-ref.flash { background: var(--accent-soft); }
+.cal-ref > summary { list-style: none; cursor: pointer; display: flex; align-items: flex-start; gap: 8px; font-size: .84rem; padding: 4px 2px; overflow-wrap: anywhere; }
+.cal-ref > summary::-webkit-details-marker { display: none; }
+.cal-ref-n { font-family: var(--f-mono); color: var(--accent); min-width: 1.6em; }
+.cal-ref .ref-src-body { padding-left: 2.2em; font-size: .82rem; }
+.cal-avert { font-size: .76rem; }
+.cal-filtres { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+.cal-filtres .chip-btn[aria-pressed="true"], .chip-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tbl-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.cal-tbl { border-collapse: collapse; width: 100%; font-size: .84rem; }
+.cal-tbl th, .cal-tbl td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.cal-tbl td.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.cal-tbl td.vide { color: var(--muted); }
+.cal-tbl thead th { position: sticky; top: 0; background: var(--surface-2); white-space: nowrap; }
+.cal-tbl thead th:not(:first-child) { text-align: right; }
+.cal-tbl .tri { font: inherit; font-weight: 600; font-size: .78rem; background: none; border: 0; color: var(--ink); cursor: pointer; padding: 6px 0; min-height: 32px; }
+.cal-tbl .tri small { color: var(--muted); font-weight: 400; }
+.cal-tbl .lien { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; text-align: left; display: flex; flex-direction: column; font-weight: 600; min-height: 32px; }
+.cal-tbl-m { font-size: .72rem; color: var(--muted); font-weight: 400; }
+.cal-tbl tbody th { font-weight: 400; }
+.cmp th[scope="row"] { color: var(--muted); font-size: .78rem; width: 30%; }
+.cmp thead th:not(:first-child) { text-align: left; }
+.cmp tr.diff td { background: var(--warn-soft); }
+.cmp-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .fact .k { font-size: .78rem; color: var(--muted); grid-column: 1; }
 .fact .v { font-weight: 600; grid-column: 1; overflow-wrap: anywhere; }
 .fact .v.unknown { color: var(--muted); font-weight: 400; font-style: italic; }
@@ -799,6 +868,7 @@ function render(toTop) {
       else if (cur.t === "refmod") [title, content] = viewRefModele(cur.id);
       else if (cur.t === "refsrc") [title, content] = viewRefSources();
       else if (cur.t === "refcals") [title, content] = viewRefCalibres();
+      else if (cur.t === "refcmp") [title, content] = viewRefComparer(cur.a, cur.b);
     } else {
       [title, content] = ({ accueil: viewAccueil, atelier: viewAtelier, catalogue: viewCatalogue, finances: viewFinances, plus: viewPlus })[S.tab]();
     }
@@ -2193,68 +2263,213 @@ function viewReferentiel() {
       h("p", { class: "eyebrow", text: "Base de référence, en lecture seule" }),
       h("h1", { text: `${nbMod} montres` }),
       h("p", { class: "muted", text: `Chaque fiche contient la fiche de son mouvement. Mouvement nommé par une source : ${nbDoc} sur ${nbMod}. Chaque valeur cite sa source.` })),
-    h("section", null, search, sel, box),
+    h("section", null, search, sel,
+      h("div", { class: "btns", style: "margin:0 0 10px" }, h("button", { class: "chip-btn", type: "button", onclick: () => {
+        const docs = Object.keys(d.modeles).filter((k) => refMouvementDe(k).cas === "direct");
+        push({ t: "refmod", id: docs[Math.floor(Math.random() * docs.length)] });
+      } }, "Une montre au hasard")),
+      box),
     h("section", null,
       h("div", { class: "list" },
-        rowBtn({ onclick: () => push({ t: "refcals" }), title: `Tous les mouvements (${Object.keys(d.calibres).length})`, sub: "Y compris ceux qu'aucune source ne relie encore à une montre" }),
+        rowBtn({ onclick: () => push({ t: "refcals" }), title: `Bibliothèque des calibres (${Object.keys(d.calibres).length})`, sub: "Tableau triable : fréquence, réserve, diamètre, rubis" }),
+        rowBtn({ onclick: () => push({ t: "refcmp", a: null, b: null }), title: "Comparer deux calibres", sub: "Côte à côte, valeur par valeur" }),
         rowBtn({ onclick: () => push({ t: "refsrc" }), title: "Sources et licence", sub: `${Object.keys(d.sources).length} articles · Wikipédia, Wikidata, Wikimedia Commons · base du ${fmtDate(d.genere_le)}` })))
   ]];
 }
 
-/* Liste de tous les calibres (accès secondaire : le catalogue part des montres). */
+/* Bibliothèque : tous les calibres dans un seul tableau triable (accès secondaire : le catalogue part des montres).
+   Toucher un en-tête trie la colonne, le retoucher inverse l'ordre ; les cases sans source restent vides et vont à la fin. */
+const REF_COLONNES = [
+  ["nom", "Calibre", null], ["frequence_aph", "Fréq.", "A/h"], ["reserve_h", "Réserve", "h"],
+  ["diametre_mm", "Ø", "mm"], ["rubis", "Rubis", ""], ["montres", "Montres", ""]
+];
 function viewRefCalibres() {
-  if (REF.etat !== "ok") return ["Mouvements", [refAttente()]];
+  if (REF.etat !== "ok") return ["Bibliothèque", [refAttente()]];
   const d = REF.data;
+  REF.tri = REF.tri || { col: "nom", sens: 1 };
+  REF.rem = REF.rem || "";
+  const nbM = (id) => refLiensVers(id).filter((l) => l.type === "equipe").length;
+  const cle = (id, col) => {
+    if (col === "nom") return refCalNom(id);
+    if (col === "montres") return nbM(id);
+    const f = refPremier(d.calibres[id], col);
+    return f && typeof f.v === "number" ? f.v : null;
+  };
   const box = h("div");
   const fill = () => {
     const q = (REF.qcal || "").trim().toLowerCase();
-    const items = Object.entries(d.calibres)
-      .filter(([, c]) => !q || [refMarque(c.fabricant), c.nom, ...(c.alias || [])].join(" ").toLowerCase().includes(q))
-      .sort((a, b) => refCalNom(a[0]).localeCompare(refCalNom(b[0]), "fr", { numeric: true }))
-      .map(([id, c]) => {
-        const n = refLiensVers(id).filter((l) => l.type === "equipe").length;
-        return rowBtn({ onclick: () => push({ t: "refcal", id }), lead: refVignette(c), title: refCalNom(id), sub: [refResume(c), n ? `dans ${n} montre${n > 1 ? "s" : ""}` : "aucune montre reliée"].join(" · ") });
+    const { col, sens } = REF.tri;
+    const ids = Object.keys(d.calibres)
+      .filter((id) => { const c = d.calibres[id]; return !q || [refMarque(c.fabricant), c.nom, ...(c.alias || [])].join(" ").toLowerCase().includes(q); })
+      .filter((id) => { if (!REF.rem) return true; const f = refPremier(d.calibres[id], "remontage"); return REF.rem === "?" ? !f : f && f.v === REF.rem; })
+      .sort((x, y) => {
+        const a = cle(x, col), b = cle(y, col);
+        if (a == null && b == null) return refCalNom(x).localeCompare(refCalNom(y), "fr", { numeric: true });
+        if (a == null) return 1; if (b == null) return -1;
+        return (typeof a === "string" ? a.localeCompare(b, "fr", { numeric: true }) : a - b) * sens || refCalNom(x).localeCompare(refCalNom(y), "fr", { numeric: true });
       });
-    box.replaceChildren(listOrEmpty(items, "Aucun mouvement ne correspond à cette recherche."));
+    const entete = h("tr", null, REF_COLONNES.map(([k, l, u]) => h("th", { scope: "col", "aria-sort": col === k ? (sens > 0 ? "ascending" : "descending") : null },
+      h("button", { type: "button", class: "tri", onclick: () => { REF.tri = { col: k, sens: col === k ? -sens : (k === "nom" ? 1 : -1) }; fill(); } },
+        l, u ? h("small", { text: " " + u }) : null, col === k ? (sens > 0 ? " ▲" : " ▼") : ""))));
+    const corps = ids.map((id) => {
+      const c = d.calibres[id];
+      return h("tr", null,
+        h("th", { scope: "row" }, h("button", { type: "button", class: "lien", onclick: () => push({ t: "refcal", id }) },
+          h("span", { class: "cal-tbl-m", text: refMarque(c.fabricant) }), h("span", { text: c.nom }))),
+        REF_COLONNES.slice(1).map(([k]) => { const v = cle(id, k); return h("td", { class: "num" + (v == null || v === 0 ? " vide" : "") }, v == null ? "—" : v === 0 && k === "montres" ? "—" : refNombre(v)); }));
+    });
+    box.replaceChildren(h("p", { class: "note", text: `${ids.length} calibre${ids.length > 1 ? "s" : ""}. « — » : aucune source retenue ne donne la valeur.` }),
+      ids.length ? h("div", { class: "tbl-scroll" }, h("table", { class: "cal-tbl" }, h("thead", null, entete), h("tbody", null, corps)))
+        : h("p", { class: "empty", text: "Aucun calibre ne correspond." }));
   };
   fill();
-  const search = h("input", { class: "search", type: "search", placeholder: "Chercher : 2824, 7750, Seiko 7S26…", value: REF.qcal || "", "aria-label": "Chercher un mouvement" });
+  const search = h("input", { class: "search", type: "search", placeholder: "Chercher : 2824, 7750, Seiko 7S26…", value: REF.qcal || "", "aria-label": "Chercher un calibre" });
   search.addEventListener("input", () => { REF.qcal = search.value; fill(); });
-  return ["Mouvements", [
-    h("section", null, h("p", { class: "eyebrow", text: "Base de référence" }), h("h1", { text: "Tous les mouvements" }),
-      h("p", { class: "muted", text: "Pour retrouver un calibre seul. Les montres restent l'entrée principale du catalogue." })),
-    h("section", null, search, box)
+  const filtres = [["", "Tous"], ["automatique", "Automatique"], ["manuel", "Manuel"], ["quartz", "Quartz"], ["?", "Non sourcé"]];
+  const puces = h("div", { class: "cal-filtres", role: "group", "aria-label": "Remontage" }, filtres.map(([v, l]) =>
+    h("button", { type: "button", class: "chip-btn", "aria-pressed": REF.rem === v ? "true" : "false", onclick: () => { REF.rem = v; render(false); } }, l)));
+  return ["Bibliothèque", [
+    h("section", null, h("p", { class: "eyebrow", text: "Base de référence" }), h("h1", { text: "Bibliothèque des calibres" }),
+      h("p", { class: "muted", text: "Tous les calibres dans un tableau : touchez un en-tête pour trier, un nom pour ouvrir la fiche. Les montres restent l'entrée principale du catalogue." }),
+      h("div", { class: "btns", style: "margin-top:8px" }, h("button", { class: "chip-btn", type: "button", onclick: () => push({ t: "refcmp", a: null, b: null }) }, "Comparer deux calibres…"))),
+    h("section", null, search, puces, box)
   ]];
 }
 
-/* Fiche du mouvement, intégrée à la fiche montre. */
-function refFicheMouvement(l, titre, ouvert, marqueMontre) {
-  const cid = l.vers, c = REF.data.calibres[cid];
-  const liensCal = [...refLiensDe(cid).filter((x) => x.type !== "equipe").map((x) => [x, x.vers, REF_LIENS[x.type] ? REF_LIENS[x.type][0] : x.type]),
-    ...refLiensVers(cid).filter((x) => x.type !== "equipe").map((x) => [x, x.de, REF_LIENS[x.type] ? REF_LIENS[x.type][1] : x.type])];
-  return h("details", { class: "ref-mvt", open: ouvert ? "" : null },
-    h("summary", null,
-      h("span", { class: "grow" },
-        h("span", { class: "ref-mvt-t", text: titre }),
-        h("span", { class: "ref-mvt-nom", text: refCalNom(cid) }),
-        h("span", { class: "sub", text: [l.periode, refResume(c)].filter(Boolean).join(" · ") }))),
-    h("div", { class: "ref-mvt-corps" },
-      h("div", { class: "ref-commune" }, h("span", { class: "k", text: marqueMontre && l.de !== REF.ficheMontre ? "Source : ce mouvement équipe la famille" : "Source : ce mouvement équipe cette montre" }), refSourceBloc(l)),
-      refPhotos(c.photos, "Photo d'un " + refCalNom(cid)),
-      h("h3", { class: "ref-mvt-h", text: "Caractéristiques" }), refFaitsListe(c, REF_CHAMPS),
-      refDocumentsSection(c),
-      liensCal.length ? h("div", null, h("h3", { class: "ref-mvt-h", text: "Liens avec d'autres calibres" }), liensCal.map(([x, cible, lib]) => refLienRow(x, cible, lib))) : null,
-      c.fabricant !== marqueMontre ? refMarqueSection(c.fabricant, "Fabricant") : null,
-      h("div", { class: "list" }, rowBtn({ onclick: () => push({ t: "refcal", id: cid }), title: "Fiche complète du calibre", sub: "Toutes les montres qui l'utilisent" }))));
+/* ---------- Fiche calibre (présentation inspirée des fiches de calibremovements.com) ----------
+   En-tête (fabricant, numéro, ligne de synthèse), sélecteur quand la montre a eu plusieurs
+   mouvements, bandeau de caractéristiques chiffrées en tuiles, photos de référence, fonctions,
+   lignée, documents, puis références numérotées. Chaque valeur porte l'appel de sa référence
+   et sa confiance ; une valeur absente des sources s'affiche « non sourcé », jamais complétée. */
+const REF_TUILES = [
+  ["remontage", "Remontage", ""], ["frequence_aph", "Fréquence", "A/h"], ["reserve_h", "Réserve de marche", "h"],
+  ["diametre_mm", "Diamètre", "mm"], ["hauteur_mm", "Hauteur", "mm"], ["rubis", "Rubis", ""]
+];
+const REF_DETAILS = [
+  ["fonctions", "Fonctions"], ["rubis_txt", "Rubis selon la version"], ["precision_s_j", "Précision annoncée", "s/j"],
+  ["regulateur", "Raquetterie"], ["ligne_produit", "Gamme du fabricant"], ["statut", "Statut"],
+  ["particularites_en", "Particularités (texte de la source, en anglais)"], ["utilise_dans_en", "Utilisé dans (texte de la source, en anglais)"],
+  ["fiche_fabricant", "Fiche du fabricant"]
+];
+let refFicheSeq = 0;
+const refNombre = (n, dec) => Number(n).toLocaleString("fr-FR", { maximumFractionDigits: dec == null ? 2 : dec });
+/* Conversions de calcul (pas des données) : elles sont signalées comme telles. */
+function refConversion(k, v) {
+  if (typeof v !== "number") return null;
+  if (k === "frequence_aph") return refNombre(v / 7200) + " Hz (calcul : A/h ÷ 7 200)";
+  if (k === "diametre_mm") return "≈ " + refNombre(v / 2.2558, 1) + " lignes (calcul : mm ÷ 2,2558)";
+  return null;
+}
+/* Appels de références : une référence = une source + un extrait + une confiance. */
+function refAppels() {
+  const liste = [], index = new Map(), pre = "rf" + (++refFicheSeq) + "-";
+  const appel = (f) => {
+    const cle = [f.s, f.x, f.c, f.note].join("|");
+    if (!index.has(cle)) { index.set(cle, liste.length + 1); liste.push(f); }
+    const n = index.get(cle);
+    return h("a", { class: "cal-appel", href: "#" + pre + n, title: "Voir la référence " + n, onclick: (e) => {
+      e.preventDefault();
+      const cible = document.getElementById(pre + n);
+      if (cible) { cible.open = true; cible.scrollIntoView({ behavior: "smooth", block: "center" }); cible.classList.add("flash"); setTimeout(() => cible.classList.remove("flash"), 1200); }
+    } }, "[" + n + "]");
+  };
+  const bloc = () => liste.length ? h("section", null, h("h3", { class: "cal-h", text: `Références (${liste.length})` }),
+    h("ol", { class: "cal-refs" }, liste.map((f, i) => {
+      const s = REF.data.sources[f.s] || {};
+      return h("li", null, h("details", { id: pre + (i + 1), class: "cal-ref" },
+        h("summary", null, h("span", { class: "cal-ref-n", text: i + 1 }), h("span", { class: "grow", text: s.titre || f.s }), pill((REF_CONF[f.c] || [f.c])[0], (REF_CONF[f.c] || [, ""])[1])),
+        h("div", { class: "ref-src-body" },
+          f.x ? h("p", { class: "ref-x", text: f.x.startsWith("Tableau") || f.x.startsWith("Wikidata") ? f.x : "« " + f.x + " »" }) : null,
+          f.note ? h("p", { class: "note", text: f.note }) : null,
+          h("p", { class: "note" }, `${s.revision ? "Révision du" : "Consulté le"} ${fmtDate(s.revision_le)} · ${s.licence || ""} · `,
+            s.url ? h("a", { href: s.url, target: "_blank", rel: "noopener" }, "ouvrir la source") : null))));
+    }))) : null;
+  return { appel, bloc };
+}
+function refPoint(c) { return h("span", { class: "cal-conf " + ((REF_CONF[c] || [, ""])[1] || ""), title: (REF_CONF[c] || [c])[0] }); }
+function refTuiles(c, appel) {
+  return h("div", { class: "cal-specs" }, REF_TUILES.map(([k, l, u]) => {
+    const arr = c.faits[k] || [];
+    if (!arr.length) return h("div", { class: "cal-spec vide" }, h("span", { class: "cal-spec-k", text: l }), h("span", { class: "cal-spec-v", text: "—" }), h("span", { class: "cal-spec-s", text: "non sourcé" }));
+    return h("div", { class: "cal-spec" }, h("span", { class: "cal-spec-k", text: l }),
+      arr.map((f) => [
+        h("span", { class: "cal-spec-v" + (typeof f.v === "number" ? "" : " txt") }, typeof f.v === "number" ? refNombre(f.v) : String(f.v), u && typeof f.v === "number" ? h("small", { text: " " + u }) : null, " ", appel(f), refPoint(f.c)),
+        refConversion(k, f.v) ? h("span", { class: "cal-spec-s", text: refConversion(k, f.v) }) : null]));
+  }));
+}
+function refDetailsListe(c, appel) {
+  const lignes = REF_DETAILS.filter(([k]) => (c.faits[k] || []).length).map(([k, l, u]) => h("div", { class: "cal-kv" },
+    h("span", { class: "k", text: l }),
+    c.faits[k].map((f) => h("span", { class: "v" },
+      /^https?:\/\//.test(String(f.v)) ? h("a", { href: f.v, target: "_blank", rel: "noopener", text: String(f.v).replace(/^https?:\/\/(www\.)?/, "") }) : refVal(f, u),
+      " ", appel(f), refPoint(f.c)))));
+  return lignes.length ? h("section", null, h("h3", { class: "cal-h", text: "Fonctions et particularités" }), h("div", { class: "cal-kvs" }, lignes)) : null;
+}
+/* Lignée : ce dont le calibre dérive, au-dessus ; ce qui en dérive, au-dessous. */
+function refLignee(cid, appel) {
+  const amont = refLiensDe(cid).filter((x) => x.type !== "equipe").map((x) => [x, x.vers, REF_LIENS[x.type] ? REF_LIENS[x.type][0] : x.type]);
+  const aval = refLiensVers(cid).filter((x) => x.type !== "equipe").map((x) => [x, x.de, REF_LIENS[x.type] ? REF_LIENS[x.type][1] : x.type]);
+  if (!amont.length && !aval.length) return null;
+  const etape = ([l, cible, lib]) => h("li", { class: "cal-et" },
+    h("button", { type: "button", class: "cal-et-b", onclick: () => push({ t: "refcal", id: cible }) },
+      h("span", { class: "cal-et-l", text: lib }), h("span", { class: "cal-et-n", text: refCalNom(cible) })),
+    h("span", { class: "cal-et-a" }, appel(l), refPoint(l.c)));
+  return h("section", null, h("h3", { class: "cal-h", text: "Lignée" }),
+    h("ol", { class: "cal-lignee" }, amont.map(etape),
+      h("li", { class: "cal-et ici" }, h("span", { class: "cal-et-b" }, h("span", { class: "cal-et-l", text: "Ce calibre" }), h("span", { class: "cal-et-n", text: refCalNom(cid) }))),
+      aval.map(etape)));
+}
+/* La fiche calibre complète. opts : contexte (ligne au-dessus du nom), lienMontre (lien « équipe » à citer),
+   selecteur (nœud à placer sous l'en-tête), integree (dans une fiche montre : lien vers la fiche seule). */
+function refFicheCalibre(cid, opts) {
+  opts = opts || {};
+  const c = REF.data.calibres[cid];
+  const { appel, bloc } = refAppels();
+  const nbMontres = refLiensVers(cid).filter((l) => l.type === "equipe").length;
+  const tete = h("div", { class: "cal-tete" },
+    h("p", { class: "cal-ctx" }, opts.contexte || "Calibre", opts.lienMontre ? [" ", appel(opts.lienMontre), refPoint(opts.lienMontre.c)] : null),
+    h("p", { class: "cal-marque", text: refMarque(c.fabricant) }),
+    h("h2", { class: "cal-nom", text: c.nom }),
+    h("p", { class: "cal-ligne", text: refResume(c) }),
+    c.alias && c.alias.length ? h("p", { class: "cal-ctx", text: "Aussi appelé " + c.alias.join(", ") }) : null,
+    opts.selecteur || null,
+    h("div", { class: "cal-actions" },
+      opts.integree ? h("button", { class: "chip-btn", type: "button", onclick: () => push({ t: "refcal", id: cid }) }, "Fiche seule", nbMontres > 1 ? ` · ${nbMontres} montres` : "") : null,
+      h("button", { class: "chip-btn", type: "button", onclick: () => push({ t: "refcmp", a: cid, b: null }) }, "Comparer avec…")));
+  return h("article", { class: "cal" }, tete,
+    refTuiles(c, appel),
+    c.photos && c.photos.length ? h("details", { class: "cal-pli", open: "" }, h("summary", null, `Photos de référence (${c.photos.length})`), refPhotos(c.photos, "Photo d'un " + refCalNom(cid))) : null,
+    refDetailsListe(c, appel),
+    refLignee(cid, appel),
+    refDocumentsSection(c),
+    bloc(),
+    c.wikidata ? refWikidata(c) : null,
+    h("p", { class: "note cal-avert", text: "Valeurs relevées dans les sources citées, pour la version du calibre qu'elles décrivent. « Probable » : affirmé par une source encyclopédique, non vérifié sur pièce. Une case « non sourcé » n'est jamais complétée de mémoire." }));
+}
+/* Sélecteur de mouvement quand les sources en nomment plusieurs pour la montre (selon la période ou la version). */
+function refSelecteur(id, liens) {
+  if (liens.length < 2) return null;
+  REF.choixMvt = REF.choixMvt || {};
+  const actif = Math.min(REF.choixMvt[id] || 0, liens.length - 1);
+  return h("div", { class: "cal-choix", role: "tablist", "aria-label": "Mouvements de cette montre" }, liens.map((l, i) =>
+    h("button", { type: "button", role: "tab", class: "cal-choix-b", "aria-selected": i === actif ? "true" : "false", onclick: () => { REF.choixMvt[id] = i; render(false); } },
+      h("span", { class: "cal-choix-n", text: refCalNom(l.vers) }), l.periode ? h("span", { class: "cal-choix-p", text: l.periode }) : null)));
+}
+function refMouvementFiche(id, liens, contexte) {
+  const d = REF.data, marque = d.modeles[id].marque;
+  REF.choixMvt = REF.choixMvt || {};
+  const l = liens[Math.min(REF.choixMvt[id] || 0, liens.length - 1)];
+  const c = d.calibres[l.vers];
+  return [
+    refFicheCalibre(l.vers, {
+      contexte: [contexte + (liens.length > 1 ? ` (${liens.length} selon les sources)` : ""), l.periode].filter(Boolean).join(" · "),
+      lienMontre: l, selecteur: refSelecteur(id, liens), integree: true }),
+    c.fabricant !== marque ? refMarqueSection(c.fabricant, "Fabricant du mouvement") : null];
 }
 function refSectionMouvement(id) {
   REF.ficheMontre = id;
   const mv = refMouvementDe(id), d = REF.data;
-  if (mv.cas === "direct") {
-    const n = mv.liens.length;
-    return h("section", null, secHead(n > 1 ? `Mouvements (${n} selon la période ou la version)` : "Mouvement"),
-      mv.liens.map((l, i) => refFicheMouvement(l, n > 1 ? `Mouvement ${i + 1} sur ${n}` : "Mouvement", i === 0, d.modeles[id].marque)));
-  }
+  if (mv.cas === "direct") return h("section", null, refMouvementFiche(id, mv.liens, "Mouvement de cette montre"));
   if (mv.cas === "references") {
     return h("section", null, secHead("Mouvement"),
       h("p", { class: "note", text: "Les sources ne nomment pas un mouvement unique pour toute la famille : il dépend de la référence. Touchez une référence pour voir la fiche de son mouvement." }),
@@ -2262,9 +2477,9 @@ function refSectionMouvement(id) {
   }
   if (mv.cas === "famille") {
     const p = d.modeles[id].parent;
-    return h("section", null, secHead("Mouvement"),
-      h("div", { class: "banner warn" }, `Aucune source ne nomme le mouvement de cette référence. Ci-dessous, ce que les sources documentent pour la famille ${refModNom(p)} : à vérifier sur la montre.`),
-      mv.liens.map((l, i) => refFicheMouvement(l, "Mouvement documenté pour la famille", i === 0, d.modeles[id].marque)));
+    return h("section", null,
+      h("div", { class: "banner warn", style: "margin-bottom:10px" }, `Aucune source ne nomme le mouvement de cette référence. Ci-dessous, ce que les sources documentent pour la famille ${refModNom(p)} : à vérifier sur la montre.`),
+      refMouvementFiche(id, mv.liens, "Mouvement documenté pour la famille"));
   }
   return h("section", null, secHead("Mouvement"),
     h("div", { class: "card" },
@@ -2276,29 +2491,48 @@ function viewRefCalibre(id) {
   if (REF.etat !== "ok") return ["Calibre", [refAttente()]];
   const c = REF.data.calibres[id];
   if (!c) return ["Calibre", [h("p", { class: "empty", text: "Ce calibre n'est pas dans le référentiel." })]];
-  const sortants = refLiensDe(id), entrants = refLiensVers(id);
-  const blocs = [];
-  for (const [type, [versLib, depuisLib]] of Object.entries(REF_LIENS)) {
-    const a = sortants.filter((l) => l.type === type).map((l) => refLienRow(l, l.vers, versLib));
-    const b = entrants.filter((l) => l.type === type).map((l) => refLienRow(l, l.de, depuisLib));
-    if (a.length) blocs.push(h("div", { class: "ref-groupe" }, h("h3", { text: versLib }), a));
-    if (b.length) blocs.push(h("div", { class: "ref-groupe" }, h("h3", { text: depuisLib }), b));
-  }
-  const montes = entrants.filter((l) => l.type === "equipe");
-  return [c.nom, [
-    h("section", null,
-      h("p", { class: "eyebrow", text: "Calibre · " + refMarque(c.fabricant) }),
-      h("h1", { text: refCalNom(id) }),
-      c.alias && c.alias.length ? h("p", { class: "muted", text: "Aussi appelé " + c.alias.join(", ") }) : null,
-      refWikidata(c)),
-    refPhotos(c.photos, "Photo d'un " + refCalNom(id)),
-    h("section", null, secHead("Caractéristiques"), refFaitsListe(c, REF_CHAMPS)),
-    refDocumentsSection(c),
-    h("section", null, secHead("Liens avec d'autres calibres"), blocs.length ? blocs : h("p", { class: "empty", text: "Aucun lien documenté par les sources retenues." })),
+  const montes = refLiensVers(id).filter((l) => l.type === "equipe");
+  return [refCalNom(id), [
+    h("section", null, refFicheCalibre(id, { contexte: "Calibre · fiche seule" })),
     h("section", null, secHead(`Monté dans${montes.length ? " (" + montes.length + ")" : ""}`),
-      montes.length ? montes.map((l) => refLienRow(l, l.de, "Modèle")) : h("p", { class: "empty", text: "Aucun modèle documenté par les sources retenues." })),
-    refMarqueSection(c.fabricant, "Fabricant"),
-    h("p", { class: "note", text: "« Probable » : affirmé par une source encyclopédique, non vérifié sur pièce. Pour une montre de l'atelier, seule une vérification nommée la fait passer à « Confirmé »." })
+      montes.length ? montes.map((l) => refLienRow(l, l.de, "Montre")) : h("p", { class: "empty", text: "Aucune montre documentée par les sources retenues." })),
+    refMarqueSection(c.fabricant, "Fabricant")
+  ]];
+}
+
+/* Comparer deux calibres, côte à côte, sur les mêmes lignes. */
+function viewRefComparer(a, b) {
+  if (REF.etat !== "ok") return ["Comparer", [refAttente()]];
+  const d = REF.data;
+  const ids = Object.keys(d.calibres).sort((x, y) => refCalNom(x).localeCompare(refCalNom(y), "fr", { numeric: true }));
+  const choix = (val, cote) => {
+    const sel = h("select", { class: "search", "aria-label": "Calibre " + cote }, h("option", { value: "", text: "Choisir un calibre…" }),
+      ids.map((k) => h("option", { value: k, text: refCalNom(k), selected: k === val })));
+    sel.addEventListener("change", () => { const cur = S.stack[S.stack.length - 1]; cur[cote] = sel.value || null; render(false); });
+    return sel;
+  };
+  const val = (cid, k, u) => {
+    const arr = cid ? d.calibres[cid].faits[k] || [] : [];
+    if (!cid) return h("td", { class: "vide", text: "" });
+    if (!arr.length) return h("td", { class: "vide", text: "non sourcé" });
+    return h("td", null, arr.map((f) => h("div", null, refVal(f, u), refPoint(f.c))));
+  };
+  const aDes = (cid, k) => cid && (d.calibres[cid].faits[k] || []).length;
+  // une ligne vide des deux côtés n'apprend rien : elle n'est pas affichée
+  const lignes = [...REF_TUILES, ...REF_DETAILS.filter(([k]) => !/_en$|fiche_fabricant/.test(k))].filter(([k]) => aDes(a, k) || aDes(b, k)).map(([k, l, u]) => {
+    const va = a ? JSON.stringify((d.calibres[a].faits[k] || []).map((f) => f.v)) : "", vb = b ? JSON.stringify((d.calibres[b].faits[k] || []).map((f) => f.v)) : "";
+    const diff = a && b && va !== vb && va !== "[]" && vb !== "[]";
+    return h("tr", { class: diff ? "diff" : null }, h("th", { scope: "row", text: l }), val(a, k, u), val(b, k, u));
+  });
+  const ouvrir = (cid) => cid ? h("button", { class: "chip-btn", type: "button", onclick: () => push({ t: "refcal", id: cid }) }, "Fiche " + refCalNom(cid)) : null;
+  return ["Comparer", [
+    h("section", null, h("p", { class: "eyebrow", text: "Base de référence" }), h("h1", { text: "Comparer deux calibres" }),
+      h("p", { class: "muted", text: "Les lignes surlignées diffèrent d'un calibre à l'autre. Chaque valeur garde sa source dans la fiche du calibre." })),
+    h("section", null, h("div", { class: "cmp-choix" }, choix(a, "a"), choix(b, "b"))),
+    h("section", null, h("div", { class: "tbl-scroll" }, h("table", { class: "cal-tbl cmp" },
+      h("thead", null, h("tr", null, h("th", { text: "" }), h("th", { text: a ? refCalNom(a) : "—" }), h("th", { text: b ? refCalNom(b) : "—" }))),
+      h("tbody", null, lignes))),
+      h("div", { class: "btns", style: "margin-top:10px" }, ouvrir(a), ouvrir(b)))
   ]];
 }
 

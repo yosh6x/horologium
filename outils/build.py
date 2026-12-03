@@ -42,7 +42,8 @@ rep('      else if (cur.t === "idf") [title, content] = viewIdentification(cur.i
     '      else if (cur.t === "refcal") [title, content] = viewRefCalibre(cur.id);\n'
     '      else if (cur.t === "refmod") [title, content] = viewRefModele(cur.id);\n'
     '      else if (cur.t === "refsrc") [title, content] = viewRefSources();\n'
-    '      else if (cur.t === "refcals") [title, content] = viewRefCalibres();')
+    '      else if (cur.t === "refcals") [title, content] = viewRefCalibres();\n'
+    '      else if (cur.t === "refcmp") [title, content] = viewRefComparer(cur.a, cur.b);')
 rep('function viewSpace(k) {', referentiel + '\nfunction viewSpace(k) {')
 rep('''    h("p", { class: "note", text: "Le catalogue des modèles recherchés et leurs cotes arrivent en phase 5. Aucune cote n'est affichée sans source." })''',
     '''    h("section", null, secHead("Référentiel"), h("div", { class: "list" }, rowBtn({ onclick: () => push({ t: "ref" }), lead: h("span", { class: "thumb-ph" }, icon("book")), title: "Montres de référence", sub: "Chaque montre avec la fiche de son mouvement, photos et sources" }))),
@@ -84,7 +85,76 @@ select.search { margin-top: 8px; }
 .ref-mvt-corps { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 12px; }
 .ref-mvt-corps section { margin: 0; }
 .ref-mvt-h { font-size: .82rem; color: var(--muted); font-weight: 600; margin: 4px 0 0; }
-.ref-photo-hs { padding: 30px 14px; text-align: center; font-size: .8rem; color: var(--muted); background: var(--surface-2); border-radius: var(--r); }''')
+.ref-photo-hs { padding: 30px 14px; text-align: center; font-size: .8rem; color: var(--muted); background: var(--surface-2); border-radius: var(--r); }
+.cal { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding-bottom: 14px; }
+.cal > section, .cal > details, .cal > p { margin: 0 14px; }
+.cal-tete { padding: 16px 14px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.cal-ctx { margin: 0; font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+.cal-marque { margin: 8px 0 0; font-family: var(--f-display); font-size: .95rem; color: var(--brass); font-weight: 600; }
+.cal-nom { font-family: var(--f-mono); font-size: 2.1rem; font-weight: 500; line-height: 1.1; overflow-wrap: anywhere; }
+.cal-ligne { margin: 6px 0 0; color: var(--muted); font-size: .88rem; }
+.cal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.cal-choix { display: flex; gap: 6px; overflow-x: auto; margin-top: 12px; padding-bottom: 2px; }
+.cal-choix-b { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-height: 44px; padding: 6px 12px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; text-align: left; font: inherit; }
+.cal-choix-b[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.cal-choix-n { font-weight: 600; font-size: .88rem; }
+.cal-choix-p { font-size: .74rem; color: var(--muted); }
+.cal-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: -14px; }
+@media (min-width: 560px) { .cal-specs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cal-spec { background: var(--surface); padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cal-spec-k { font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+.cal-spec-v { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-size: 1.25rem; font-weight: 500; overflow-wrap: anywhere; }
+.cal-spec-v small { font-size: .78rem; color: var(--muted); }
+.cal-spec-v.txt { font-family: var(--f-body); font-size: 1.02rem; font-weight: 600; }
+.cal .sec-head { margin-bottom: 8px; }
+.cal .sec-head h2 { font-family: var(--f-body); font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+.cal .empty { padding: 4px 0; text-align: left; font-size: .84rem; }
+.cal-spec-s { font-size: .72rem; color: var(--muted); }
+.cal-spec.vide .cal-spec-v { color: var(--muted); }
+.cal-appel { font-family: var(--f-mono); font-size: .7rem; color: var(--accent); text-decoration: none; vertical-align: super; font-weight: 500; }
+.cal-conf { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); margin-left: 3px; vertical-align: super; }
+.cal-conf.accent { background: var(--accent); } .cal-conf.warn { background: var(--warn); }
+.cal-h { font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
+.cal-pli > summary { cursor: pointer; font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+.cal-pli > section { margin-top: 6px; }
+.cal-kvs { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.cal-kv { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.cal-kv .k { font-size: .78rem; color: var(--muted); }
+.cal-kv .v { overflow-wrap: anywhere; }
+.cal-lignee { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.cal-et { position: relative; display: flex; align-items: center; gap: 8px; }
+.cal-et::before { content: ""; position: absolute; left: -20px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line); }
+.cal-et.ici::before { background: var(--accent); border-color: var(--accent); }
+.cal-et-b { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: 6px 10px; min-height: 44px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.cal-et.ici .cal-et-b { border-color: var(--accent); background: var(--accent-soft); cursor: default; }
+.cal-et-l { font-size: .72rem; color: var(--muted); }
+.cal-et-n { font-weight: 600; overflow-wrap: anywhere; }
+.cal-refs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.cal-ref { border-radius: var(--r); transition: background .4s; }
+.cal-ref.flash { background: var(--accent-soft); }
+.cal-ref > summary { list-style: none; cursor: pointer; display: flex; align-items: flex-start; gap: 8px; font-size: .84rem; padding: 4px 2px; overflow-wrap: anywhere; }
+.cal-ref > summary::-webkit-details-marker { display: none; }
+.cal-ref-n { font-family: var(--f-mono); color: var(--accent); min-width: 1.6em; }
+.cal-ref .ref-src-body { padding-left: 2.2em; font-size: .82rem; }
+.cal-avert { font-size: .76rem; }
+.cal-filtres { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+.cal-filtres .chip-btn[aria-pressed="true"], .chip-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tbl-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.cal-tbl { border-collapse: collapse; width: 100%; font-size: .84rem; }
+.cal-tbl th, .cal-tbl td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.cal-tbl td.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.cal-tbl td.vide { color: var(--muted); }
+.cal-tbl thead th { position: sticky; top: 0; background: var(--surface-2); white-space: nowrap; }
+.cal-tbl thead th:not(:first-child) { text-align: right; }
+.cal-tbl .tri { font: inherit; font-weight: 600; font-size: .78rem; background: none; border: 0; color: var(--ink); cursor: pointer; padding: 6px 0; min-height: 32px; }
+.cal-tbl .tri small { color: var(--muted); font-weight: 400; }
+.cal-tbl .lien { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; text-align: left; display: flex; flex-direction: column; font-weight: 600; min-height: 32px; }
+.cal-tbl-m { font-size: .72rem; color: var(--muted); font-weight: 400; }
+.cal-tbl tbody th { font-weight: 400; }
+.cmp th[scope="row"] { color: var(--muted); font-size: .78rem; width: 30%; }
+.cmp thead th:not(:first-child) { text-align: left; }
+.cmp tr.diff td { background: var(--warn-soft); }
+.cmp-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }''')
 # boot extras
 rep('boot();\n</script>', '''window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); S.installEvt = e; scheduleRender(); });
 try { S.lastExport = localStorage.getItem("horologium-dernier-export"); } catch {}
