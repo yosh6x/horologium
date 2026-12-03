@@ -64,6 +64,69 @@ function v3dSequence(c, pieces) {
   // montage du schéma : côté cadran d'abord (de la platine vers l'extérieur), puis côté mouvement
   return { source: "schema", etapes: [...cad.reverse(), ...mvt].map((p) => ({ nom: p.nom, sous: "", groupe: p.cote === "cadran" ? "Côté cadran" : "Côté mouvement", gi: p.cote === "cadran" ? 0 : 1, couche: p.id })) };
 }
+
+/* Schéma pièce par pièce pour les calibres dont la notice donne l'ordre de montage : une pièce dessinée
+   par étape. La forme vient du nom imprimé dans la notice (roue, pont, vis, ressort…), la place et la
+   taille sont schématiques (réparties sur la platine), le côté (cadran ou mouvement) suit le titre du
+   sous-ensemble. Rien de tout cela ne reproduit la géométrie du calibre. */
+const V3D_FORMES = [
+  ["platine", /^(platine|main plate)/i],
+  ["vis", /^(vis\b|countersunk|cylindrical head screw|.*\bscrew\b)/i],
+  ["rotor", /^(masse oscillante|oscillating weight)/i],
+  ["balancier", /^(balancier|timed balance|balance with)/i],
+  ["barillet", /^(barillet|movement barrel|barrel complete|mainspring barrel)/i],
+  ["ancre", /^(ancre|pallet fork)/i],
+  ["anneau", /^(indicateur|disque|date indicator|date disc|day|cercle|enlargement)/i],
+  ["tige", /^(tige|winding stem|setting stem)/i],
+  ["pont", /^(pont|bâti|planche|plaque|support|bague|bridge|.*\bbridge\b|framework|.*\bplate\b|dial support)/i],
+  ["ressort", /^(ressort|sautoir|cliquet|.*\bspring\b|.*\bjumper\b|click)/i],
+  ["levier", /^(levier|bascule|tirette|correcteur|commande|.*\blever\b|yoke|.*\bcorrector\b|verrou|stop)/i],
+  ["chaussee", /^(chaussée|cannon pinion)/i],
+  ["pignon", /^(pignon|.*\bpinion$|sliding pinion|winding pinion)/i],
+  ["grande", /^(rochet|roue de couronne|roue de centre|ratchet|crown wheel|center wheel)/i],
+  ["roue", /^(roue|renvoi|.*\bwheel\b)/i],
+];
+const V3D_CADRAN = /mise à l|handsetting|calendrier|quantième|date|heure universelle|wheel train|^montage du (module )?rouage$|hand-winding/i;
+function v3dForme(nom) { return (V3D_FORMES.find(([, rx]) => rx.test(nom)) || ["piece"])[0]; }
+function v3dPiecesNotice(m) {
+  const P = [], tailles = { roue: 12, grande: 17, pignon: 6, chaussee: 9, pont: 26, ressort: 14, levier: 15, barillet: 27, balancier: 22, ancre: 10, piece: 7 };
+  let kMvt = 0, kCad = 0, place = 0, dernier = { x: 100, y: 100, r: 10 };
+  m.groupes.forEach((g) => g.etapes.forEach((e) => {
+    const f = v3dForme(e.nom), i = P.length;
+    const cote = f === "platine" ? "base" : V3D_CADRAN.test(g.titre) ? "cadran" : "mouvement";
+    const z = cote === "base" ? 0 : cote === "cadran" ? -(++kCad) : ++kMvt;
+    let svg, cx = 100, cy = 100;
+    const r = tailles[f] || 8;
+    if (!["platine", "rotor", "anneau", "tige", "vis"].includes(f)) {
+      // répartition schématique : angle d'or, rayon borné pour rester sur la platine
+      const a = (place++) * 2.39996, d = Math.min(92 - r, 18 + ((place * 23) % 60));
+      cx = 100 + d * Math.cos(a); cy = 100 + d * Math.sin(a);
+    }
+    const id = "p" + i;
+    if (f === "platine") svg = `<circle cx="100" cy="100" r="95" fill="${V3D_COUL.platine}" stroke="rgba(0,0,0,.35)"/>` + Array.from({ length: 40 }, (_, j) => `<circle cx="${30 + (j % 8) * 20}" cy="${40 + Math.floor(j / 8) * 30}" r="7" fill="none" stroke="rgba(255,255,255,.35)"/>`).join("") + `<rect x="186" y="96" width="12" height="8" fill="var(--v3d-fond)"/>`;
+    else if (f === "rotor") svg = `<path d="M5 100 A95 95 0 0 1 195 100 L120 100 A20 20 0 0 0 80 100 Z" fill="${V3D_COUL.or}" stroke="rgba(0,0,0,.4)"/><circle cx="100" cy="100" r="14" fill="${V3D_COUL.acier}"/>`;
+    else if (f === "anneau") svg = `<path d="M100 7 a93 93 0 1 1 -0.1 0 Z M100 24 a76 76 0 1 0 0.1 0 Z" fill="#EDEBE4" fill-rule="evenodd" stroke="#999"/>`;
+    else if (f === "tige") { svg = `<rect x="150" y="97" width="58" height="6" rx="3" fill="${V3D_COUL.acier}"/>`; cx = 180; cy = 100; }
+    else if (f === "vis") {
+      const q = Number((e.nom.match(/\((\d+)x/) || [])[1]) || 1;
+      svg = Array.from({ length: Math.min(q, 6) }, (_, j) => { const a = j * 2 * Math.PI / Math.min(q, 6) + 0.6, x = dernier.x + (dernier.r + 5) * Math.cos(a), y = dernier.y + (dernier.r + 5) * Math.sin(a);
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="#5E7EA8" stroke="#20324A" stroke-width=".6"/><line x1="${(x - 2.4).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + 2.4).toFixed(1)}" y2="${y.toFixed(1)}" stroke="#20324A" stroke-width="1"/>`; }).join("");
+      cx = dernier.x; cy = dernier.y;
+    }
+    else if (["roue", "grande", "pignon", "chaussee"].includes(f)) svg = v3dRoue(cx, cy, r, null, f === "grande" && /rochet|ratchet|couronne|crown/i.test(e.nom) ? V3D_COUL.acier : V3D_COUL.laiton) + (f === "chaussee" ? `<circle cx="${cx}" cy="${cy}" r="${r * 0.45}" fill="${V3D_COUL.acier}"/>` : "");
+    else if (f === "barillet") svg = v3dRoue(cx, cy, r, 60) + `<circle cx="${cx}" cy="${cy}" r="${r - 4}" fill="${V3D_COUL.laiton}" stroke="rgba(0,0,0,.3)"/><circle cx="${cx}" cy="${cy}" r="5" fill="${V3D_COUL.acier}"/>`;
+    else if (f === "balancier") svg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${V3D_COUL.or}" stroke-width="4"/><line x1="${cx - r}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="${V3D_COUL.or}" stroke-width="2.5"/><path d="M${cx} ${cy} m-3 0 a3 3 0 1 1 6 0 a6 6 0 1 1 -12 0 a9 9 0 1 1 18 0 a12 12 0 1 1 -24 0" fill="none" stroke="#3B5D8F" stroke-width=".9"/>`;
+    else if (f === "ancre") svg = `<path d="M${cx - 8} ${cy - 6} L${cx + 8} ${cy - 6} L${cx + 2} ${cy + 10} L${cx - 2} ${cy + 10} Z" fill="${V3D_COUL.acier}"/>` + v3dRubis([[cx - 7, cy - 6], [cx + 7, cy - 6]]);
+    else if (f === "pont") { const a = Math.atan2(cy - 100, cx - 100) * 180 / Math.PI; svg = `<g transform="rotate(${a.toFixed(0)} ${cx.toFixed(1)} ${cy.toFixed(1)})"><path d="M${cx - r} ${cy - r * 0.45} Q${cx} ${cy - r * 0.8} ${cx + r} ${cy - r * 0.45} L${cx + r * 0.7} ${cy + r * 0.5} L${cx - r * 0.7} ${cy + r * 0.5} Z" fill="${V3D_COUL.pont}" stroke="rgba(0,0,0,.35)"/></g>` + v3dRubis([[cx, cy]]); }
+    else if (f === "ressort") svg = `<path d="M${cx - r} ${cy} q${r / 2} ${-r} ${r} 0 t${r} 0" fill="none" stroke="${V3D_COUL.acier}" stroke-width="2.6" stroke-linecap="round"/>`;
+    else if (f === "levier") svg = `<path d="M${cx - r} ${cy - 3} L${cx + r} ${cy - 5} L${cx + r} ${cy + 3} L${cx - r} ${cy + 4} Z" fill="${V3D_COUL.acier}"/><circle cx="${cx - r + 4}" cy="${cy}" r="2" fill="var(--v3d-fond)"/>`;
+    else svg = `<rect x="${cx - r}" y="${cy - r / 2}" width="${2 * r}" height="${r}" rx="2" fill="${V3D_COUL.acier}"/>`;
+    if (f !== "vis") dernier = { x: cx, y: cy, r: f === "platine" || f === "rotor" || f === "anneau" ? 20 : r };
+    P.push({ id, nom: e.nom, cote, z, svg, forme: f });
+  }));
+  return P;
+}
+
 /* État par calibre : éclaté, angles, mode (démontage ou montage), nombre d'étapes faites, côté visible. */
 const V3D = {};
 let v3dSeq = 0;
@@ -72,15 +135,16 @@ function refVue3D(cid, appel) {
   const rem = refPremier(c, "remontage"), fon = refPremier(c, "fonctions"), dia = refPremier(c, "diametre_mm"), hau = refPremier(c, "hauteur_mm");
   const type = rem && ["automatique", "manuel", "quartz"].includes(rem.v) ? rem.v : "manuel";
   const date = !!(fon && /date|quantième|calendrier/i.test(String(fon.v)));
-  const pieces = v3dPieces(type, date);
+  const parPiece = !!c.montage;
+  const pieces = parPiece ? v3dPiecesNotice(c.montage) : v3dPieces(type, date).map((p, i, a) => ({ ...p, z: i - a.findIndex((x) => x.cote === "base") }));
   const seq = v3dSequence(c, pieces);
+  if (parPiece) seq.etapes.forEach((e, i) => { e.couche = pieces[i].cote === "base" ? null : pieces[i].id; });
   const montage = seq.etapes, demontage = [...montage].reverse(), N = montage.length;
   const st = V3D[cid] = V3D[cid] || { ecl: 0.35, rx: 55, rz: -25, mode: "demontage", n: 0, cadran: false, sel: null, q: "", filtre: "" };
   const ordre = () => st.mode === "demontage" ? demontage : montage;
   // étapes « retirées » : en démontage, celles déjà faites ; en montage, celles pas encore faites
   const retirees = () => st.mode === "demontage" ? demontage.slice(0, st.n) : montage.slice(st.n);
   const coteDe = (id) => (pieces.find((p) => p.id === id) || {}).cote;
-  const iBase = pieces.findIndex((p) => p.cote === "base");
   const ratio = dia && hau && typeof dia.v === "number" && typeof hau.v === "number" ? hau.v / dia.v : null;
   const scene = h("div", { class: "v3d-scene", "aria-label": "Schéma 3D, faites glisser pour tourner" });
   const obj = h("div", { class: "v3d-obj" });
@@ -96,18 +160,21 @@ function refVue3D(cid, appel) {
   const compteur = h("span", { class: "v3d-cpt" });
   const liste = h("ol", { class: "v3d-liste" });
   const maj = () => {
-    const T = scene.clientWidth || 300, ep = (ratio || 1 / 6) * T * 0.62, pas = ep / pieces.length, gap = st.ecl * T * 0.13;
+    const zmax = Math.max(1, ...pieces.map((p) => p.z)) - Math.min(0, ...pieces.map((p) => p.z));
+    const T = scene.clientWidth || 300, ep = (ratio || 1 / 6) * T * 0.62, pas = ep / (zmax + 1), gap = st.ecl * T * (parPiece ? 0.9 / zmax : 0.13);
     obj.style.transform = `rotateX(${st.rx}deg) rotateZ(${st.rz}deg)` + (st.cadran ? " rotateY(180deg)" : "");
     const out = new Set(retirees().map((e) => e.couche).filter(Boolean));
-    const zs = pieces.map((p, i) => (i - iBase) * (pas + gap));
+    const suivant = ordre()[st.n]; // pièce à retirer ou à poser : mise en évidence
+    const zs = pieces.map((p) => p.z * (pas + gap));
     const vis = zs.filter((z, i) => !out.has(pieces[i].id));
     const mil = vis.length ? (Math.min(...vis) + Math.max(...vis)) / 2 : 0;
     pieces.forEach((p, i) => {
-      const k = i - iBase, o = out.has(p.id), el = couches[i];
+      const k = p.z, fantome = st.mode === "montage" && !!suivant && suivant.couche === p.id, o = out.has(p.id) && !fantome, el = couches[i];
       el.style.transform = `translateZ(${(o ? zs[i] + Math.sign(k || 1) * T * 1.2 : zs[i]) - mil}px)`;
-      el.style.opacity = o ? "0" : "1";
+      el.style.opacity = o ? "0" : fantome ? "0.45" : "1";
       el.style.pointerEvents = o ? "none" : "";
       el.classList.toggle("sel", st.sel === p.id);
+      el.classList.toggle("cur", !!suivant && suivant.couche === p.id);
     });
     compteur.textContent = `${st.n} / ${N}`;
     const sel = pieces.find((x) => x.id === st.sel), suiv = ordre()[st.n];
@@ -182,7 +249,7 @@ function refVue3D(cid, appel) {
       "pièces et vis dans l'ordre de ses listes « par ordre d'assemblage », avec leur numéro de position",
       doc.langue === "esi" ? " (noms en anglais, tels que les imprime cette édition de la notice). " : ". ",
       h("strong", { text: "Le démontage est l'ordre inverse du montage : c'est une déduction, la notice ne l'imprime pas." }),
-      " Dessins, lubrification et réglages : voir les pages indiquées de la notice. La vue 3D reste un schéma générique, qui ne reproduit ni la forme ni la place des pièces de ce calibre.") : null,
+      " Dessins, lubrification et réglages : voir les pages indiquées de la notice. La vue 3D dessine une pièce par étape : sa forme est choisie d'après le nom imprimé (roue, pont, vis, ressort…), sa place et sa taille sont schématiques. Elle ne reproduit ni la forme ni la position réelles des pièces de ce calibre.") : null,
     h("p", { class: "note v3d-avert" },
       "Schéma générique d'un mouvement ", h("strong", { text: type }), date ? " avec date" : "", " : forme, nombre et position des pièces ne sont pas ceux du ", refCalNom(cid), ". ",
       "Repris des sources : le type de remontage", rem ? [" ", appel(rem)] : " (absent : schéma manuel par défaut)", date ? [", la date ", appel(fon)] : "",
