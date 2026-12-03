@@ -163,6 +163,7 @@ select.search { margin-top: 8px; }
 .v3d-couche { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .45s ease, opacity .45s ease; }
 .v3d-couche svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); overflow: visible; }
 .v3d-couche.sel svg { filter: drop-shadow(0 0 6px var(--accent)) drop-shadow(0 0 2px var(--accent)); }
+.v3d-couche.cur svg { filter: drop-shadow(0 0 5px #E8A33A) drop-shadow(0 0 2px #E8A33A); }
 .v3d-badge { position: absolute; top: 8px; left: 8px; font-size: .68rem; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; background: var(--warn-soft); color: var(--warn); padding: 3px 8px; border-radius: 999px; }
 .v3d-leg { margin: 0; font-size: .88rem; font-weight: 600; min-height: 1.3em; }
 .v3d-pas { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
