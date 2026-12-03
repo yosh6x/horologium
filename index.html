@@ -444,6 +444,16 @@ select.search { margin-top: 8px; }
 .tg-hist { margin-top: 8px; font-size: .84rem; color: var(--muted); }
 .tg-hist summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; }
 .tg-hist ul { margin: 4px 0 0; padding-left: 18px; }
+.tg-graph .tg-pt.tac { fill: var(--brass); }
+.mic-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .78rem; margin-top: 4px; align-items: center; }
+.mic-leg span { display: inline-flex; align-items: center; gap: 5px; }
+.mic-pt { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.mic-pt.tac { background: var(--brass); }
+.mic-consigne { margin: 0; padding-left: 20px; font-size: .88rem; display: flex; flex-direction: column; gap: 4px; }
+.mic-zone { display: flex; flex-direction: column; gap: 12px; }
+.mic-jauge { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+.mic-niv { position: absolute; left: 0; top: 0; bottom: 50%; width: 0; background: var(--accent); transition: width .1s; }
+.mic-prog { position: absolute; left: 0; top: 50%; bottom: 0; width: 0; background: var(--muted); }
 .fact .k { font-size: .78rem; color: var(--muted); grid-column: 1; }
 .fact .v { font-weight: 600; grid-column: 1; overflow-wrap: anywhere; }
 .fact .v.unknown { color: var(--muted); font-weight: 400; font-style: italic; }
@@ -3047,7 +3057,9 @@ function tgPrecisionReferentiel(s) {
 function tgAlertes(s) {
   const a = [];
   const rel = tgReleves(s);
-  if (s.angle_levee_deg == null) a.push(["bad", "Angle de levée non renseigné : l'amplitude affichée par l'appareil ne peut pas être interprétée."]);
+  const microSeul = rel.length && rel.every((r) => r.saisie === "micro_experimental");
+  if (microSeul) { /* l'angle de levée ne sert qu'à l'amplitude, que le micro ne mesure pas */ }
+  else if (s.angle_levee_deg == null) a.push(["bad", "Angle de levée non renseigné : l'amplitude affichée par l'appareil ne peut pas être interprétée."]);
   else if (s.angle_levee_origine === "defaut_appareil" || s.angle_levee_origine === "inconnue" || !s.angle_levee_origine)
     a.push(["warn", `Angle de levée de ${tgNum(s.angle_levee_deg)}° d'origine non vérifiée : s'il ne correspond pas au calibre, l'amplitude affichée est faussée (pas la marche ni l'erreur de repère).`]);
   if (!s.frequence_reglee_aph) a.push(["warn", "Fréquence (alternances par heure) non renseignée."]);
@@ -3056,7 +3068,10 @@ function tgAlertes(s) {
     a.push(["warn", `Fréquence saisie ${s.frequence_reglee_aph.toLocaleString("fr-FR")} A/h, mais le référentiel indique ${fr.v.toLocaleString("fr-FR")} A/h pour le ${fr.cal} (${fr.source}, ${(REF_CONF[fr.conf] || [fr.conf])[0].toLowerCase()}). Vérifie le calibre ou le réglage de l'appareil.`]);
   const freqDiff = rel.filter((r) => r.frequence_mesuree_aph && s.frequence_reglee_aph && r.frequence_mesuree_aph !== s.frequence_reglee_aph);
   if (freqDiff.length) a.push(["warn", `${freqDiff.length} relevé(s) affichent une fréquence différente de celle de la session.`]);
-  if (!tgAppareil(s)) a.push(["", "Appareil de mesure non renseigné."]);
+  const modes = new Set(rel.map((r) => r.saisie || "manuelle"));
+  if (modes.size > 1) a.push(["warn", "Cette session mélange des relevés saisis depuis un timegrapher et des relevés pris au micro du téléphone : ils ne se comparent pas directement."]);
+  if (modes.has("micro_experimental")) a.push(["", "Relevés au micro : mesure expérimentale, sans amplitude ; la marche inclut l'écart inconnu de l'horloge du téléphone."]);
+  if (!tgAppareil(s) && !(modes.size === 1 && modes.has("micro_experimental"))) a.push(["", "Appareil de mesure non renseigné."]);
   if (!s.duree_mesure_s && rel.some((r) => !r.duree_s)) a.push(["", "Durée de mesure non renseignée."]);
   if (!s.remontage || s.remontage === "inconnu") a.push(["", "État du remontage inconnu : l'amplitude dépend de l'armage du ressort."]);
   if (s.temperature_c == null) a.push(["", "Température non renseignée."]);
@@ -3183,7 +3198,7 @@ function viewTimegrapher(montreFiltre) {
         h("p", { class: "note", text: "Calculs faits à partir des relevés bruts. Deux sessions ne se comparent que si les positions mesurées et les réglages sont les mêmes : utilise « Comparer deux sessions » pour le vérifier." }))) : null,
     h("section", null, secHead(m ? "Sessions de cette montre" : "Toutes les sessions"),
       listOrEmpty(all.map((s) => tgRow(s, !m)), "Aucune session de mesure. Une session regroupe les relevés d'une montre à un moment donné, dans des conditions données.")),
-    h("p", { class: "note", text: "Saisie manuelle uniquement. Aucune connexion à un appareil n'est simulée : un import direct ne sera ajouté qu'après vérification du protocole d'un appareil précis." })
+    h("p", { class: "note", text: "Deux façons de mesurer : recopier les chiffres d'un timegrapher, ou faire écouter la montre au micro du téléphone (expérimental, marche et erreur de repère seulement, depuis une session). Aucune connexion à un timegrapher n'est simulée : un import direct ne sera ajouté qu'après vérification du protocole d'un appareil précis." })
   ]];
 }
 
@@ -3217,7 +3232,7 @@ function viewSession(id) {
     ["Température", s.temperature_c != null ? tgNum(s.temperature_c) + " °C" : null],
     ["Autres conditions", s.conditions_note],
     ["Notes", s.notes],
-    ["Saisie", "Manuelle, recopiée depuis l'appareil"]
+    ["Mode de mesure", tgModeSession(s)]
   ];
   return [s.code, [
     h("section", null,
@@ -3226,6 +3241,7 @@ function viewSession(id) {
       h("div", { class: "chips" }, pill(TG_MOMENTS.label(s.moment), TG_MOMENT_CLASS[s.moment]), pill(fmtDate(s.date)), r ? pill(r.code) : null),
       h("div", { class: "btns" },
         h("button", { class: "btn small primary", type: "button", onclick: () => formReleve(s) }, icon("plus"), "Relevé"),
+        h("button", { class: "btn small", type: "button", onclick: () => formMicro(s) }, icon("wave"), "Micro (expérimental)"),
         h("button", { class: "btn small", type: "button", onclick: () => formSession({}, s) }, "Conditions"),
         m ? h("button", { class: "btn small", type: "button", onclick: () => push({ t: "montre", id: m.id }) }, "Montre") : null,
         r ? h("button", { class: "btn small", type: "button", onclick: () => push({ t: "resto", id: r.id }) }, "Restauration") : null,
@@ -3246,7 +3262,7 @@ function viewSession(id) {
         onclick: () => x.annulee_le ? toast("Relevé annulé : " + (x.motif_annulation || "")) : tgReleveSheet(s, x),
         title: TG_POSITIONS.label(x.position) + (x.position === "autre" && x.position_note ? " · " + x.position_note : ""),
         sub: [x.marche_s_j != null ? tgSigne(x.marche_s_j) + " s/j" : null, x.amplitude_deg != null ? tgNum(x.amplitude_deg, 0) + "°" : null, x.erreur_repere_ms != null ? tgNum(x.erreur_repere_ms) + " ms" : null,
-          x.frequence_mesuree_aph ? x.frequence_mesuree_aph.toLocaleString("fr-FR") + " A/h" : null, (x.duree_s || s.duree_mesure_s) ? (x.duree_s || s.duree_mesure_s) + " s" : null, x.heure, x.note, x.annulee_le ? "Annulé : " + x.motif_annulation : null].filter(Boolean).join(" · "),
+          x.frequence_mesuree_aph ? x.frequence_mesuree_aph.toLocaleString("fr-FR") + " A/h" : null, (x.duree_s || s.duree_mesure_s) ? (x.duree_s || s.duree_mesure_s) + " s" : null, x.heure, x.saisie === "micro_experimental" ? "micro" : null, x.note, x.annulee_le ? "Annulé : " + x.motif_annulation : null].filter(Boolean).join(" · "),
         end: [pill(TG_FIAB_COURT[x.fiabilite] || "—", TG_FIAB_CLASS[x.fiabilite])]
       })), "Aucun relevé. Ajoute une ligne par position mesurée ; plusieurs relevés par position sont possibles.")),
     h("section", null, secHead("Conditions et réglages", h("button", { class: "btn small", type: "button", onclick: () => formSession({}, s) }, "Modifier")),
@@ -3273,14 +3289,30 @@ function tgAutreRef(s) {
   const avant = autres.find((x) => x.moment === "avant");
   return (s.moment === "apres" && avant ? avant : autres[0] || {}).id || null;
 }
+function tgModeReleve(x) { return x.saisie === "micro_experimental" ? "Micro du téléphone (expérimental)" : "Manuelle, recopiée depuis l'appareil"; }
+function tgModeSession(s) {
+  const m = new Set(tgReleves(s).map((x) => x.saisie || "manuelle"));
+  return !m.size ? "—" : m.size > 1 ? "Mixte (saisie et micro)" : m.has("micro_experimental") ? "Micro du téléphone" : "Saisie manuelle";
+}
+/* Retrace le graphique d'un relevé au micro à partir des instants bruts conservés. */
+function tgTraceDepuisBrut(x) {
+  const t = x.micro.instants_s || [], k = x.micro.indices || [];
+  if (t.length < 3 || t.length !== k.length) return [];
+  const pts = t.map((v, i) => ({ k: k[i], t: v }));
+  const f = micAjuster(pts); if (!f) return [];
+  return pts.map((p, i) => ({ t: p.t, r: f.res[i] * 1000 + (p.k % 2 ? f.c * 1000 : 0), p: p.k % 2 }));
+}
 function tgReleveSheet(s, x) {
   openSheet("Relevé · " + TG_POSITIONS.label(x.position),
     h("div", { class: "card" }, h("dl", { class: "dl" },
       [["Marche", x.marche_s_j != null ? tgSigne(x.marche_s_j) + " s/j" : null], ["Amplitude", x.amplitude_deg != null ? tgNum(x.amplitude_deg) + "°" : null],
        ["Erreur de repère", x.erreur_repere_ms != null ? tgNum(x.erreur_repere_ms) + " ms" : null], ["Fréquence affichée", x.frequence_mesuree_aph ? x.frequence_mesuree_aph.toLocaleString("fr-FR") + " A/h" : null],
        ["Durée", (x.duree_s || s.duree_mesure_s) ? (x.duree_s || s.duree_mesure_s) + " s" + (x.duree_s ? "" : " (durée de la session)") : null], ["Heure", x.heure], ["Lecture", TG_FIABILITE.label(x.fiabilite)], ["Note", x.note],
-       ["Saisi le", new Date(x.saisi_le).toLocaleString("fr-FR")], ["Saisie", "Manuelle"]]
+       ["Saisi le", new Date(x.saisi_le).toLocaleString("fr-FR")], ["Saisie", tgModeReleve(x)],
+       ...(x.micro ? [["Incertitude", `± ${tgNum(x.micro.incertitude_s_j, 2)} s/j (statistique, hors erreur d'horloge du téléphone)`], ["Battements", `${x.micro.n_retenus} retenus sur ${x.micro.n_attendus} · dispersion ${tgNum(x.micro.ecart_type_ms, 3)} ms · signal/bruit ${tgNum(x.micro.snr, 1)}`],
+         ["Analyse", `${x.micro.version} · échantillonnage ${x.micro.fe} Hz · fréquence ${x.micro.frequence_detectee ? "reconnue" : "choisie"} · ${(x.micro.instants_s || []).length} instants bruts conservés`]] : [])]
         .map(([k, v]) => [h("dt", { text: k }), h("dd", { class: v ? "" : "muted", text: v || "—" })]))),
+    x.micro ? micGraphTrace({ trace: tgTraceDepuisBrut(x) }) : null,
     h("p", { class: "note", text: "Un relevé n'est jamais modifié. En cas d'erreur de saisie, annule-le (il reste visible, barré) puis saisis la bonne valeur." }),
     h("div", { class: "btns" }, h("button", { class: "btn danger", type: "button", onclick: () => { closeSheet(); setTimeout(() => askCancel("Annuler le relevé", "Le relevé sort des moyennes et des graphiques.", async (motif) => {
       const cur = clone((byId("mesures", s.id) || s).releves || []);
@@ -3412,6 +3444,7 @@ function tgConditionsComparees(a, b) {
     ["Date", fmtDate(a.date), fmtDate(b.date), false],
     ["Angle de levée", a.angle_levee_deg != null ? tgNum(a.angle_levee_deg) + "°" : "—", b.angle_levee_deg != null ? tgNum(b.angle_levee_deg) + "°" : "—", true],
     ["Fréquence", a.frequence_reglee_aph ? a.frequence_reglee_aph.toLocaleString("fr-FR") + " A/h" : "—", b.frequence_reglee_aph ? b.frequence_reglee_aph.toLocaleString("fr-FR") + " A/h" : "—", true],
+    ["Mode de mesure", tgModeSession(a), tgModeSession(b), true],
     ["Appareil", tgAppareil(a) || "—", tgAppareil(b) || "—", true],
     ["Durée de mesure", a.duree_mesure_s ? a.duree_mesure_s + " s" : "—", b.duree_mesure_s ? b.duree_mesure_s + " s" : "—", true],
     ["Remontage", TG_REMONTAGE.label(a.remontage || "inconnu"), TG_REMONTAGE.label(b.remontage || "inconnu"), true],
@@ -3484,6 +3517,281 @@ function viewComparer(montreId, aId, bId) {
           h("tr", null, h("th", { scope: "row", text: "Positions mesurées" }), h("td", { class: "num", text: String(sa.pos.length) }), h("td", { class: "num", text: String(sb.pos.length) }))))),
       h("p", { class: "note", text: "Les moyennes ne portent que sur les positions mesurées : si les positions diffèrent d'une session à l'autre, elles ne se comparent pas directement. Aide au diagnostic, pas un diagnostic." }))
   ]];
+}
+
+/* ---------- Timegrapher : mesure expérimentale au micro du téléphone ----------
+   Le téléphone écoute le tic-tac, repère l'instant de début de chaque battement, puis
+   ajuste une droite sur ces instants (avec un terme qui sépare « tic » et « tac ») :
+     instant(k) = a + b·k + c·(k mod 2)
+   - b = durée mesurée d'une alternance ; nominale T0 = 3600 / (alternances par heure)
+   - marche (s/j) = (T0 / b − 1) × 86 400  (positive si la montre avance)
+   - erreur de repère (ms) = |c| × 1000 : les deux demi-périodes valent b + c et b − c,
+     l'erreur de repère est la moitié de leur différence.
+   L'amplitude n'est pas mesurée : il faudrait séparer les bruits à l'intérieur d'un même
+   battement, ce que cette version ne fait pas.
+   Limite connue : la marche est mesurée avec l'horloge audio du téléphone, dont l'écart
+   propre est inconnu et s'ajoute au résultat. */
+const MIC_VERSION = "micro-1";
+const MIC_FREQS = [18000, 19800, 21600, 25200, 28800, 36000];
+/* Seuils de qualité internes à l'application (pas une norme) : ils décident seulement si
+   un résultat est proposé à l'enregistrement, et avec quelle mention de lecture. */
+const MIC_SEUILS = { bonne: { taux: 0.9, sigma: 0.5, snr: 6 }, moyenne: { taux: 0.7, sigma: 1.5, snr: 3 } };
+
+function micPasseHaut(x, fe, fc) {
+  const w = 2 * Math.PI * fc / fe, cw = Math.cos(w), al = Math.sin(w) / (2 * Math.SQRT1_2);
+  const b0 = (1 + cw) / 2, b1 = -(1 + cw), b2 = b0, a0 = 1 + al, a1 = -2 * cw, a2 = 1 - al;
+  const y = new Float32Array(x.length);
+  let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  for (let i = 0; i < x.length; i++) {
+    const v = (b0 * x[i] + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2) / a0;
+    x2 = x1; x1 = x[i]; y2 = y1; y1 = v; y[i] = v;
+  }
+  return y;
+}
+function micMediane(a) { const s = Float64Array.from(a).sort(); return s.length ? s[s.length >> 1] : 0; }
+function micAutocorr(env, lag) {
+  let m = 0; for (let i = 0; i < env.length; i++) m += env[i]; m /= env.length;
+  let num = 0, d0 = 0;
+  for (let i = 0; i + lag < env.length; i++) num += (env[i] - m) * (env[i + lag] - m);
+  for (let i = 0; i < env.length; i++) d0 += (env[i] - m) ** 2;
+  return d0 ? num / d0 : 0;
+}
+function micResoudre3(A, y) {
+  // Élimination de Gauss sur un système 3×3.
+  const M = A.map((r, i) => [...r, y[i]]);
+  for (let c = 0; c < 3; c++) {
+    let p = c; for (let r = c + 1; r < 3; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    [M[c], M[p]] = [M[p], M[c]];
+    if (Math.abs(M[c][c]) < 1e-15) return null;
+    for (let r = 0; r < 3; r++) if (r !== c) { const f = M[r][c] / M[c][c]; for (let k = c; k < 4; k++) M[r][k] -= f * M[c][k]; }
+  }
+  return [M[0][3] / M[0][0], M[1][3] / M[1][1], M[2][3] / M[2][2]];
+}
+function micAjuster(pts) {
+  // Moindres carrés : t = a + b·k + c·p
+  const S = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], Y = [0, 0, 0];
+  for (const { k, t } of pts) { const v = [1, k, k % 2]; for (let i = 0; i < 3; i++) { Y[i] += v[i] * t; for (let j = 0; j < 3; j++) S[i][j] += v[i] * v[j]; } }
+  const sol = micResoudre3(S, Y);
+  if (!sol) return null;
+  const [a, b, c] = sol;
+  const res = pts.map((p) => p.t - (a + b * p.k + c * (p.k % 2)));
+  const ddl = Math.max(1, pts.length - 3);
+  const sigma = Math.sqrt(res.reduce((s, r) => s + r * r, 0) / ddl);
+  // Écart-type de b : sigma / sqrt(Σ(k − k̄)²) (approximation, le terme de parité étant presque orthogonal).
+  const km = pts.reduce((s, p) => s + p.k, 0) / pts.length;
+  const sb = sigma / Math.sqrt(pts.reduce((s, p) => s + (p.k - km) ** 2, 0) || 1);
+  return { a, b, c, res, sigma, sb };
+}
+/* Analyse d'un enregistrement. samples : Float32Array mono ; fe : fréquence d'échantillonnage (Hz) ;
+   aph : alternances par heure attendues, ou null pour les reconnaître parmi les fréquences courantes. */
+function micAnalyser(samples, fe, aph) {
+  if (!samples || samples.length < fe * 3) return { erreur: "Enregistrement trop court (3 s minimum)." };
+  const y = micPasseHaut(samples, fe, 1500);
+  const bloc = Math.max(1, Math.round(fe * 0.0002)), fr = fe / bloc;
+  const env = new Float32Array(Math.floor(y.length / bloc));
+  for (let i = 0; i < env.length; i++) { let m = 0; for (let j = i * bloc, e = j + bloc; j < e; j++) { const v = Math.abs(y[j]); if (v > m) m = v; } env[i] = m; }
+  let freq = aph && MIC_FREQS.includes(aph) ? aph : aph || null, detectee = false;
+  if (!freq) {
+    const scores = MIC_FREQS.map((f) => {
+      const L = (3600 / f) * fr; let best = -1;
+      for (let l = Math.floor(L * 0.98); l <= Math.ceil(L * 1.02); l++) best = Math.max(best, micAutocorr(env, l));
+      return { f, s: best };
+    });
+    const max = Math.max(...scores.map((s) => s.s));
+    if (max < 0.1) return { erreur: "Aucun battement régulier reconnu. Rapproche le micro de la montre et coupe les bruits autour." };
+    freq = scores.filter((s) => s.s >= 0.7 * max).sort((a, b) => b.f - a.f)[0].f;
+    detectee = true;
+  }
+  const T0 = 3600 / freq, Tb = T0 * fr;
+  const bruit = micMediane(env) || 1e-9;
+  // Premier battement : le plus fort pic de la première alternance.
+  let i0 = 0; for (let i = 0; i < Math.min(env.length, Math.ceil(Tb)); i++) if (env[i] > env[i0]) i0 = i;
+  const pics = [];
+  let attendu = i0, k = 0, dernier = null;
+  while (attendu - 0.3 * Tb < env.length) {
+    const lo = Math.max(0, Math.round(attendu - 0.3 * Tb)), hi = Math.min(env.length - 1, Math.round(attendu + 0.3 * Tb));
+    if (hi <= lo) break;
+    let ip = lo; for (let i = lo; i <= hi; i++) if (env[i] > env[ip]) ip = i;
+    const pic = env[ip];
+    if (pic > 3 * bruit) {
+      // Début du battement : premier échantillon (avant le pic) qui dépasse 30 % du pic.
+      let j = ip; while (j > lo && env[j - 1] > 0.3 * pic) j--;
+      let s = j * bloc; const fin = Math.min(y.length, (ip + 1) * bloc);
+      while (s < fin && Math.abs(y[s]) < 0.3 * pic) s++;
+      pics.push({ k, t: s / fe, pic });
+      dernier = ip;
+      attendu = j + Tb;
+    } else attendu += Tb;
+    k++;
+  }
+  const attendus = k;
+  if (pics.length < 10) return { erreur: "Trop peu de battements repérés. Rapproche le micro de la montre et coupe les bruits autour.", aph: freq };
+  let fit = micAjuster(pics), pts = pics;
+  if (!fit) return { erreur: "Calcul impossible sur cet enregistrement.", aph: freq };
+  const mad = micMediane(fit.res.map(Math.abs)) || 1e-6;
+  const gardes = pics.filter((p, i) => Math.abs(fit.res[i]) <= Math.max(6 * mad, 0.0002));
+  if (gardes.length >= 10 && gardes.length < pics.length) { const f2 = micAjuster(gardes); if (f2) { fit = f2; pts = gardes; } }
+  const marche = (T0 / fit.b - 1) * 86400;
+  const incertitude = (T0 / fit.b ** 2) * fit.sb * 86400 * 2; // ≈ 2 écarts-types
+  const taux = pts.length / attendus;
+  const snr = micMediane(pts.map((p) => p.pic)) / bruit;
+  const sigmaMs = fit.sigma * 1000;
+  const q = taux >= MIC_SEUILS.bonne.taux && sigmaMs <= MIC_SEUILS.bonne.sigma && snr >= MIC_SEUILS.bonne.snr ? "bonne"
+    : taux >= MIC_SEUILS.moyenne.taux && sigmaMs <= MIC_SEUILS.moyenne.sigma && snr >= MIC_SEUILS.moyenne.snr ? "moyenne" : "insuffisante";
+  return {
+    aph: freq, frequence_detectee: detectee, fe, duree_s: samples.length / fe,
+    marche_s_j: marche, erreur_repere_ms: Math.abs(fit.c) * 1000, incertitude_s_j: incertitude,
+    n_attendus: attendus, n_retenus: pts.length, n_reperes: pics.length, taux, ecart_type_ms: sigmaMs, snr, qualite: q,
+    trace: pts.map((p, i) => ({ t: p.t, r: (p.t - (fit.a + fit.b * p.k + fit.c * (p.k % 2))) * 1000 + (p.k % 2 ? fit.c * 1000 : 0), p: p.k % 2 })),
+    instants_s: pts.map((p) => Math.round(p.t * 1e5) / 1e5), indices: pts.map((p) => p.k)
+  };
+}
+if (typeof module !== "undefined") module.exports = { micAnalyser };
+
+/* ---------- Capture ---------- */
+const MIC = { etat: "repos", flux: null, ctx: null };
+async function micEnregistrer(dureeS, surNiveau, surFin) {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("Ce navigateur ne donne pas accès au micro.");
+  const flux = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } });
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  const ctx = new Ctx();
+  if (ctx.state === "suspended") await ctx.resume();
+  const src = ctx.createMediaStreamSource(flux);
+  const proc = ctx.createScriptProcessor(4096, 1, 1);
+  const muet = ctx.createGain(); muet.gain.value = 0;
+  const morceaux = []; let n = 0; const total = Math.round(dureeS * ctx.sampleRate);
+  MIC.flux = flux; MIC.ctx = ctx; MIC.etat = "ecoute";
+  return new Promise((res) => {
+    const arreter = (annule) => {
+      try { proc.disconnect(); src.disconnect(); muet.disconnect(); } catch {}
+      flux.getTracks().forEach((t) => t.stop());
+      const fe = ctx.sampleRate; ctx.close().catch(() => {});
+      MIC.etat = "repos"; MIC.flux = null; MIC.ctx = null; MIC.arreter = null;
+      if (annule) return res(null);
+      const x = new Float32Array(Math.min(n, total)); let o = 0;
+      for (const m of morceaux) { const l = Math.min(m.length, x.length - o); x.set(m.subarray(0, l), o); o += l; if (o >= x.length) break; }
+      res({ x, fe });
+    };
+    MIC.arreter = arreter;
+    proc.onaudioprocess = (e) => {
+      if (MIC.etat !== "ecoute") return;
+      const d = e.inputBuffer.getChannelData(0);
+      morceaux.push(new Float32Array(d)); n += d.length;
+      let m = 0; for (let i = 0; i < d.length; i++) { const v = Math.abs(d[i]); if (v > m) m = v; }
+      surNiveau && surNiveau(m, Math.min(1, n / total));
+      if (n >= total) { MIC.etat = "fin"; setTimeout(() => arreter(false), 0); }
+    };
+    src.connect(proc); proc.connect(muet); muet.connect(ctx.destination);
+  });
+}
+function micArreterTout() { if (MIC.arreter) MIC.arreter(true); }
+
+/* ---------- Graphique de trace (comme le papier d'un timegrapher) ---------- */
+function micGraphTrace(r) {
+  if (!r.trace || r.trace.length < 2) return null;
+  const W = 340, H = 180, G = 40, D = 10, T = 14, B = 24;
+  const ts = r.trace.map((p) => p.t), rs = r.trace.map((p) => p.r);
+  const t0 = Math.min(...ts), t1 = Math.max(...ts);
+  let mn = Math.min(...rs, 0), mx = Math.max(...rs, 0); const pad = Math.max(0.2, (mx - mn) * 0.15); mn -= pad; mx += pad;
+  const x = (t) => G + ((t - t0) / (t1 - t0 || 1)) * (W - G - D), y = (v) => T + (1 - (v - mn) / (mx - mn)) * (H - T - B);
+  const ticks = tgGraduations(mn, mx);
+  return h("figure", { class: "tg-fig" },
+    h("figcaption", { class: "tg-cap", text: "Trace : écart de chaque battement à la droite ajustée (ms)" }),
+    sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "tg-graph", role: "img", "aria-label": "Trace des battements" },
+      ticks.map((v) => [sv("line", { x1: G, x2: W - D, y1: y(v), y2: y(v), class: v === 0 ? "tg-zero" : "tg-grille" }), sv("text", { x: G - 6, y: y(v) + 4, "text-anchor": "end", class: "tg-axe" }, tgNum(v, 2))]),
+      r.trace.map((p) => sv("circle", { cx: x(p.t), cy: y(p.r), r: 2.6, class: "tg-pt" + (p.p ? " tac" : "") }, sv("title", null, `${p.p ? "Tac" : "Tic"} à ${tgNum(p.t, 2)} s : ${tgSigne(p.r, 2)} ms`))),
+      sv("text", { x: G, y: H - 6, class: "tg-axe" }, "0 s"), sv("text", { x: W - D, y: H - 6, "text-anchor": "end", class: "tg-axe" }, tgNum(t1 - t0, 0) + " s")),
+    h("div", { class: "mic-leg" }, h("span", null, h("i", { class: "mic-pt" }), "Tic"), h("span", null, h("i", { class: "mic-pt tac" }), "Tac"),
+      h("span", { class: "muted", text: "Deux lignes parallèles écartées = erreur de repère ; une pente = marche." })));
+}
+
+/* ---------- Écran de mesure ---------- */
+function formMicro(s0) {
+  const s = byId("mesures", s0.id) || s0;
+  const position = h("select", { id: "mic-pos" }, TG_POSITIONS.list.filter(([k]) => k !== "autre").map(([k, l]) => h("option", { value: k }, l)));
+  position.value = tgPositionSuivante(s) === "autre" ? "ch" : tgPositionSuivante(s);
+  const duree = h("select", { id: "mic-duree" }, [10, 20, 30, 60].map((d) => h("option", { value: d }, d + " s")));
+  duree.value = String(s.duree_mesure_s && [10, 20, 30, 60].includes(s.duree_mesure_s) ? s.duree_mesure_s : 20);
+  const freq = h("select", { id: "mic-freq" }, h("option", { value: "" }, "Reconnaître"), MIC_FREQS.map((f) => h("option", { value: f }, `${f.toLocaleString("fr-FR")} A/h (${tgNum(f / 7200, 2)} Hz)`)));
+  freq.value = s.frequence_reglee_aph && MIC_FREQS.includes(s.frequence_reglee_aph) ? String(s.frequence_reglee_aph) : "";
+  const zone = h("div", { class: "mic-zone" });
+  const btn = h("button", { class: "btn primary", type: "button" }, icon("wave"), "Écouter");
+  const etat = h("p", { class: "note", role: "status" });
+  const jauge = h("div", { class: "mic-jauge" }, h("div", { class: "mic-niv" }), h("div", { class: "mic-prog" }));
+  jauge.hidden = true;
+  const lancer = async () => {
+    btn.disabled = true; zone.replaceChildren(); jauge.hidden = false;
+    etat.textContent = "Écoute en cours… Ne touche plus la montre ni le téléphone.";
+    let rec;
+    try {
+      rec = await micEnregistrer(parseInt(duree.value, 10), (niv, prog) => {
+        jauge.firstChild.style.width = Math.min(100, Math.round(Math.sqrt(niv) * 100)) + "%";
+        jauge.lastChild.style.width = Math.round(prog * 100) + "%";
+      });
+    } catch (e) {
+      etat.textContent = e && e.name === "NotAllowedError" ? "Le micro a été refusé. Autorise-le pour ce site dans les réglages du navigateur, puis réessaie." : "Micro indisponible : " + ((e && e.message) || e);
+      btn.disabled = false; jauge.hidden = true; return;
+    }
+    jauge.hidden = true; btn.disabled = false; btn.lastChild.textContent = "Recommencer";
+    if (!rec) { etat.textContent = "Écoute arrêtée."; return; }
+    etat.textContent = "Analyse…";
+    await new Promise((r) => setTimeout(r, 20));
+    const r = micAnalyser(rec.x, rec.fe, freq.value ? parseInt(freq.value, 10) : null);
+    etat.textContent = "";
+    zone.replaceChildren(...micResultat(s, r, position.value));
+  };
+  btn.addEventListener("click", lancer);
+  openSheet("Mesure au micro · expérimental",
+    h("div", { class: "form" },
+      h("div", { class: "banner warn", text: "Fonction expérimentale. Elle donne la marche et l'erreur de repère, pas l'amplitude. La marche dépend aussi de l'horloge du téléphone, dont l'écart est inconnu : à recouper avec un vrai timegrapher avant d'en tirer une conclusion." }),
+      h("ol", { class: "mic-consigne" },
+        h("li", { text: "Pièce silencieuse. Pose le téléphone à plat sur une surface stable." }),
+        h("li", { text: "Place la montre contre le micro du téléphone (souvent en bas, près du port de charge), dans la position choisie." }),
+        h("li", { text: "Ne touche plus rien pendant l'écoute." })),
+      h("div", { class: "two" },
+        h("div", { class: "field" }, h("label", { for: "mic-pos", text: "Position" }), position),
+        h("div", { class: "field" }, h("label", { for: "mic-duree", text: "Durée d'écoute" }), duree)),
+      h("div", { class: "field" }, h("label", { for: "mic-freq", text: "Fréquence de la montre" }), freq,
+        h("span", { class: "hint", text: s.frequence_reglee_aph ? "Reprise de la session." : "« Reconnaître » choisit parmi les fréquences courantes d'après l'enregistrement." })),
+      h("div", { class: "btns" }, btn, h("button", { class: "btn", type: "button", onclick: () => { micArreterTout(); } }, "Arrêter")),
+      jauge, etat, zone));
+  const fermer = document.querySelector(".sheet-head .icon-btn");
+  fermer && fermer.addEventListener("click", micArreterTout);
+}
+function micResultat(s, r, position) {
+  if (r.erreur) return [h("div", { class: "banner bad", text: r.erreur })];
+  const qcls = { bonne: "ok", moyenne: "warn", insuffisante: "bad" }[r.qualite];
+  const out = [
+    h("div", { class: "kpis" },
+      kpi("Marche", tgSigne(r.marche_s_j) + " s/j", false, `± ${tgNum(r.incertitude_s_j)} s/j (statistique)`),
+      kpi("Erreur de repère", tgNum(r.erreur_repere_ms) + " ms", false, "Calcul sur la trace"),
+      kpi("Fréquence", r.aph.toLocaleString("fr-FR") + " A/h", false, r.frequence_detectee ? "Reconnue sur l'enregistrement" : "Choisie avant l'écoute"),
+      kpi("Battements retenus", `${r.n_retenus} / ${r.n_attendus}`, false, `Dispersion ${tgNum(r.ecart_type_ms, 2)} ms · signal/bruit ${tgNum(r.snr, 0)}`)),
+    h("p", null, pill("Qualité " + r.qualite, qcls), " ", h("span", { class: "note", text: "Seuils internes à l'appli, pas une norme." })),
+    micGraphTrace(r)
+  ];
+  if (s.frequence_reglee_aph && s.frequence_reglee_aph !== r.aph) out.push(h("div", { class: "banner warn", text: `La session indique ${s.frequence_reglee_aph.toLocaleString("fr-FR")} A/h, l'écoute a retenu ${r.aph.toLocaleString("fr-FR")} A/h.` }));
+  if (r.qualite === "insuffisante") {
+    out.push(h("div", { class: "banner bad", text: "Lecture insuffisante : trop de battements manqués ou trop dispersés. Le résultat n'est pas proposé à l'enregistrement. Rapproche la montre du micro ou réduis le bruit, puis recommence." }));
+    return out;
+  }
+  out.push(h("div", { class: "btns" }, h("button", { class: "btn primary", type: "button", onclick: async (e) => {
+    e.currentTarget.disabled = true;
+    try {
+      const cur = clone((byId("mesures", s.id) || s).releves || []);
+      const d = new Date();
+      cur.push({ id: uid(), position, position_note: null,
+        marche_s_j: Math.round(r.marche_s_j * 100) / 100, amplitude_deg: null, erreur_repere_ms: Math.round(r.erreur_repere_ms * 100) / 100,
+        frequence_mesuree_aph: r.aph, duree_s: Math.round(r.duree_s), heure: `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`,
+        fiabilite: r.qualite === "bonne" ? "nette" : "douteuse", note: null, saisie: "micro_experimental", saisi_le: nowISO(),
+        micro: { version: MIC_VERSION, fe: r.fe, frequence_detectee: r.frequence_detectee, incertitude_s_j: Math.round(r.incertitude_s_j * 100) / 100,
+          n_attendus: r.n_attendus, n_retenus: r.n_retenus, ecart_type_ms: Math.round(r.ecart_type_ms * 1000) / 1000, snr: Math.round(r.snr * 10) / 10,
+          qualite: r.qualite, instants_s: r.instants_s, indices: r.indices } });
+      await patch("mesures", s.id, { releves: cur });
+      closeSheet(); toast(TG_POSITIONS.label(position) + " enregistrée (micro)");
+    } catch (x) { toast(x.message); e.currentTarget.disabled = false; }
+  } }, "Enregistrer comme relevé")));
+  return out;
 }
 
 function viewSpace(k) {
