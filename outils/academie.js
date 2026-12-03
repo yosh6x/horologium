@@ -71,6 +71,7 @@ function acadSources(cites, ouvert) {
 }
 
 /* ---------- Accueil de l'Académie ---------- */
+const ACAD_NIVEAUX = ["Débutant", "Intermédiaire", "Expert"];
 function viewAcademie() {
   const ts = acadTentatives(), aRevoir = acadARevoir();
   const reps = ts.flatMap((t) => t.reponses || []);
@@ -80,7 +81,7 @@ function viewAcademie() {
     h("section", null,
       h("p", { class: "eyebrow", text: "Parcours 1 · bases du mouvement mécanique" }),
       h("h1", { text: "Académie" }),
-      h("p", { text: "Cinq leçons courtes, chacune suivie d'une évaluation. Chaque affirmation renvoie à sa source : un article encyclopédique à une révision précise, la notice du fabricant ou le référentiel de l'application." })),
+      h("p", { text: `${acadLecons().length} leçons courtes, du niveau débutant au niveau expert, chacune suivie d'une évaluation. Chaque affirmation renvoie à sa source : un article encyclopédique à une révision précise, la notice du fabricant ou le référentiel de l'application.` })),
     h("section", null,
       h("div", { class: "kpis" },
         kpi("Questions répondues", String(reps.length)),
@@ -90,17 +91,21 @@ function viewAcademie() {
       h("div", { class: "btns", style: "margin-top:12px" },
         h("button", { class: "btn primary", type: "button", disabled: !aRevoir.length, onclick: () => acadDemarrer(null) }, icon("wave"), "Révision rapide"),
         aRevoir.length ? null : h("span", { class: "note", text: "Les questions ratées reviendront ici." }))),
-    h("section", null, secHead("Leçons"),
-      h("div", { class: "list" }, acadLecons().map((l, i) => {
-        const st = acadStatsLecon(l);
-        return rowBtn({
-          onclick: () => push({ t: "acadl", id: l.id }),
-          lead: h("span", { class: "thumb-ph ac-num", text: String(i + 1) }),
-          title: l.titre,
-          sub: `${l.niveau} · ${l.duree_min} min · ${l.questions.length} questions`,
-          end: st.n ? [pill(`${st.meilleur} %`, st.meilleur >= 80 ? "ok" : st.meilleur >= 50 ? "accent" : "warn")] : [pill("À faire")]
-        });
-      }))),
+    ...ACAD_NIVEAUX.filter((niv) => acadLecons().some((l) => l.niveau === niv)).map((niv) => {
+      const ls = acadLecons().filter((l) => l.niveau === niv);
+      const faites = ls.filter((l) => acadStatsLecon(l).n).length;
+      return h("section", null, secHead(`${niv} · ${faites}/${ls.length}`),
+        h("div", { class: "list" }, ls.map((l) => {
+          const st = acadStatsLecon(l), i = acadLecons().indexOf(l);
+          return rowBtn({
+            onclick: () => push({ t: "acadl", id: l.id }),
+            lead: h("span", { class: "thumb-ph ac-num", text: String(i + 1) }),
+            title: l.titre,
+            sub: `${l.duree_min} min · ${l.questions.length} questions`,
+            end: st.n ? [pill(`${st.meilleur} %`, st.meilleur >= 80 ? "ok" : st.meilleur >= 50 ? "accent" : "warn")] : [pill("À faire")]
+          });
+        })));
+    }),
     ts.length ? h("section", null, secHead("Historique"),
       h("div", { class: "list" }, ts.slice(0, 8).map((t) => {
         const l = t.lecon_id && acadLecon(t.lecon_id);
@@ -136,7 +141,7 @@ function viewAcadLecon(id) {
       h("div", { class: "tbl-scroll" }, h("table", { class: "cal-tbl ac-lex" },
         h("thead", null, h("tr", null, h("th", { text: "Français" }), h("th", { text: "Anglais (source)" }))),
         h("tbody", null, l.lexique.map((x) => h("tr", null,
-          h("td", null, x.fr, x.src ? h("span", { class: "ac-lex-s", text: " · terme de la notice ETA" }) : null),
+          h("td", null, x.fr, x.src ? h("span", { class: "ac-lex-s", text: " · terme de la notice" }) : null),
           h("td", { lang: "en", text: x.en })))))),
       h("p", { class: "note", style: "margin-top:6px", text: "Les termes français sans mention sont la traduction usuelle : ils ne sont pas tirés d'une source citée ici." })),
     h("section", null, secHead("Évaluation"),

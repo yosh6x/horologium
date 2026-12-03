@@ -30,14 +30,18 @@ Espace accessible depuis l'onglet Plus, l'accueil (dernières mesures), la fiche
 
 - Mesure au micro du téléphone (v2.11, expérimental, `outils/micro.js`), depuis une session : le téléphone écoute 10 à 60 s, repère le début de chaque battement et ajuste `instant(k) = a + b·k + c·(k mod 2)`. Marche = (T0 / b − 1) × 86 400 s/j avec T0 = 3600 / alternances par heure ; erreur de repère = |c|. Fréquence choisie ou reconnue parmi 18 000, 19 800, 21 600, 25 200, 28 800 et 36 000 A/h. Pas d'amplitude. Le relevé garde les instants bruts, l'incertitude statistique, le nombre de battements retenus, la dispersion et le rapport signal/bruit ; une lecture jugée insuffisante (seuils internes, pas une norme) n'est pas proposée à l'enregistrement. La marche inclut l'écart inconnu de l'horloge audio du téléphone. Vérifié sur des tic-tac de synthèse à marche connue (−30 à +60 s/j, 18 000 à 36 000 A/h), y compris à travers la chaîne micro du navigateur.
 
-## Académie (v2.12)
-Espace accessible depuis l'onglet Plus. Parcours 1, bases du mouvement mécanique : cinq leçons (les cinq organes d'un mouvement ; rouage, minuterie et remontoir ; échappement à ancre et balancier-spiral ; ETA 2824-2, fiche et ordre de montage de la notice ; lire un timegrapher), 36 questions au total.
+## Académie (v2.13)
+Espace accessible depuis l'onglet Plus. Parcours 1, bases du mouvement mécanique : treize leçons classées par niveau, 92 questions au total.
+- Débutant : les cinq organes d'un mouvement ; rouage, minuterie et remontoir ; remontage automatique ; rubis ; antichoc.
+- Intermédiaire : échappement à ancre et balancier-spiral ; ETA 2824-2, fiche et ordre de montage de la notice ; lire un timegrapher ; ressort moteur et barillet ; précision (positions, température, magnétisme, chronomètre COSC).
+- Expert : température (compensation et alliages) ; chronographe et notice du Valjoux 7753 ; erreurs de position, équilibrage et tourbillon.
+- Contenu dans `outils/academie/lecons.py` et `lecons_suite.py` ; `construire.py CACHE` vérifie chaque extrait mot pour mot avant de produire `academie.json`.
 - Chaque paragraphe de leçon et chaque corrigé affiche ses sources : extrait mot pour mot d'un article de Wikipédia en anglais à une révision précise (CC BY-SA 4.0), valeur du référentiel avec sa source, groupe et pages de la notice ETA, ou règle de calcul de l'application. Une section d'article signalée sans source donne « supposé ».
 - Chaque paragraphe a un « Pourquoi ? » et un « Comment ? », sourcés eux aussi ; un raisonnement tiré des sources est marqué « Déduit ».
 - Pendant l'évaluation, une question qui s'appuie sur un document propose de l'ouvrir : notice ETA en PDF à la bonne page (réseau nécessaire) ou fiche du calibre dans l'appli.
 - Questions à choix, à remettre dans l'ordre (ordre de montage relu dans la notice ETA du 2824-2, vis omises) et numériques (conversions de fréquence, lignes, marche moyenne). Indices progressifs, correction détaillée après chaque réponse, score, durée, nombre d'indices.
 - Progression dans la collection `academie` (base IndexedDB v4, comprise dans l'export) : une tentative par document, réponses brutes conservées. Taux de réussite, temps moyen et « à revoir » recalculés à l'affichage ; la révision rapide reprend jusqu'à 10 questions dont la dernière réponse est fausse.
-- Non enseigné faute de source vérifiée : seuils « bon / mauvais » d'amplitude ou d'erreur de repère. Le démontage est présenté comme l'inverse du montage de la notice, déduction signalée.
+- Seuils chiffrés enseignés seulement avec leur source et leur contexte (critères COSC de certification d'un mouvement neuf, test ISO 1413 décrit par Wikipédia). Non enseigné faute de source vérifiée : seuils « bon / mauvais » d'amplitude ou d'erreur de repère. Le démontage est présenté comme l'inverse du montage de la notice, déduction signalée.
 - Contenu : `outils/academie/lecons.py`. Construire : `python3 outils/academie/construire.py CACHE` (télécharge les révisions citées, refuse de produire `outils/academie/academie.json` si un extrait n'est pas retrouvé), puis `python3 outils/build.py`.
 
 ## Installer
