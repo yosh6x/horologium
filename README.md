@@ -30,8 +30,8 @@ Espace accessible depuis l'onglet Plus, l'accueil (dernières mesures), la fiche
 
 - Mesure au micro du téléphone (v2.11, expérimental, `outils/micro.js`), depuis une session : le téléphone écoute 10 à 60 s, repère le début de chaque battement et ajuste `instant(k) = a + b·k + c·(k mod 2)`. Marche = (T0 / b − 1) × 86 400 s/j avec T0 = 3600 / alternances par heure ; erreur de repère = |c|. Fréquence choisie ou reconnue parmi 18 000, 19 800, 21 600, 25 200, 28 800 et 36 000 A/h. Pas d'amplitude. Le relevé garde les instants bruts, l'incertitude statistique, le nombre de battements retenus, la dispersion et le rapport signal/bruit ; une lecture jugée insuffisante (seuils internes, pas une norme) n'est pas proposée à l'enregistrement. La marche inclut l'écart inconnu de l'horloge audio du téléphone. Vérifié sur des tic-tac de synthèse à marche connue (−30 à +60 s/j, 18 000 à 36 000 A/h), y compris à travers la chaîne micro du navigateur.
 
-## Académie (v2.13)
-Espace accessible depuis l'onglet Plus. Parcours 1, bases du mouvement mécanique : treize leçons classées par niveau, 92 questions au total.
+## Académie (v2.14)
+Espace accessible depuis l'onglet Plus. L'accueil montre les parcours, chacun avec une jauge de progression (questions dont la dernière réponse est juste, sur le total du parcours) et le nombre de leçons évaluées par niveau ; un parcours ouvre ses leçons et évaluations classées par niveau. Parcours 1, bases du mouvement mécanique : treize leçons, 92 questions au total.
 - Débutant : les cinq organes d'un mouvement ; rouage, minuterie et remontoir ; remontage automatique ; rubis ; antichoc.
 - Intermédiaire : échappement à ancre et balancier-spiral ; ETA 2824-2, fiche et ordre de montage de la notice ; lire un timegrapher ; ressort moteur et barillet ; précision (positions, température, magnétisme, chronomètre COSC).
 - Expert : température (compensation et alliages) ; chronographe et notice du Valjoux 7753 ; erreurs de position, équilibrage et tourbillon.

@@ -675,3 +675,11 @@ SUPPOSE |= SUPPOSE_SUITE
 SUPPOSE_PAGES |= SUPPOSE_PAGES_SUITE
 NIVEAUX = ["Débutant", "Intermédiaire", "Expert"]
 LECONS.sort(key=lambda L: NIVEAUX.index(L["niveau"]))  # tri stable : l'ordre interne de chaque niveau est gardé
+
+# Parcours : chaque leçon appartient à un parcours (un seul pour l'instant).
+PARCOURS = [
+    {"id": "p1", "numero": 1, "titre": "Bases du mouvement mécanique",
+     "resume": "Organes, rouage, échappement, énergie, précision, puis complications et réglage fin : du niveau débutant au niveau expert."},
+]
+for _L in LECONS:
+    _L.setdefault("parcours", "p1")

@@ -70,8 +70,24 @@ function acadSources(cites, ouvert) {
   return d;
 }
 
-/* ---------- Accueil de l'Académie ---------- */
 const ACAD_NIVEAUX = ["Débutant", "Intermédiaire", "Expert"];
+const acadParcoursListe = () => ACAD_DATA.parcours || [];
+const acadParcours = (id) => acadParcoursListe().find((p) => p.id === id);
+const acadLeconsDe = (pid) => acadLecons().filter((l) => l.parcours === pid);
+
+/* Progression d'un parcours : questions acquises (dernière réponse juste) sur le total,
+   et leçons dont l'évaluation a été faite au moins une fois. Recalculé à l'affichage. */
+function acadStatsParcours(pid) {
+  const ls = acadLeconsDe(pid), st = ls.map(acadStatsLecon);
+  const total = st.reduce((n, x) => n + x.total, 0), acquises = st.reduce((n, x) => n + x.acquises, 0);
+  return { lecons: ls.length, evaluees: st.filter((x) => x.n).length, total, acquises, pct: acadPct(acquises, total) };
+}
+function acadJauge(pct, label) {
+  return h("div", { class: "ac-jauge", role: "progressbar", "aria-label": label, "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct) },
+    h("span", { style: `width:${pct}%` }));
+}
+
+/* ---------- Accueil de l'Académie : les parcours ---------- */
 function viewAcademie() {
   const ts = acadTentatives(), aRevoir = acadARevoir();
   const reps = ts.flatMap((t) => t.reponses || []);
@@ -79,10 +95,25 @@ function viewAcademie() {
   const tempsMoy = reps.length ? reps.reduce((s, r) => s + (r.temps_ms || 0), 0) / reps.length / 1000 : null;
   return ["Académie", [
     h("section", null,
-      h("p", { class: "eyebrow", text: "Parcours 1 · bases du mouvement mécanique" }),
       h("h1", { text: "Académie" }),
-      h("p", { text: `${acadLecons().length} leçons courtes, du niveau débutant au niveau expert, chacune suivie d'une évaluation. Chaque affirmation renvoie à sa source : un article encyclopédique à une révision précise, la notice du fabricant ou le référentiel de l'application.` })),
-    h("section", null,
+      h("p", { text: "Des parcours de leçons courtes, chacune suivie d'une évaluation. Chaque affirmation renvoie à sa source : un article encyclopédique à une révision précise, la notice du fabricant ou le référentiel de l'application." })),
+    h("section", null, secHead("Parcours"),
+      h("div", { class: "list" }, acadParcoursListe().map((p) => {
+        const st = acadStatsParcours(p.id);
+        return h("button", { class: "card ac-parc", type: "button", onclick: () => push({ t: "acadp", id: p.id }) },
+          h("span", { class: "eyebrow", text: `Parcours ${p.numero} · ${st.lecons} leçons · ${st.total} questions` }),
+          h("span", { class: "ttl", text: p.titre }),
+          h("span", { class: "sub muted", text: p.resume }),
+          acadJauge(st.pct, `Progression du parcours ${p.numero}`),
+          h("span", { class: "sub", text: `${st.pct} % des questions acquises · ${st.evaluees}/${st.lecons} leçons évaluées` }),
+          h("span", { class: "ac-parc-niv" }, ACAD_NIVEAUX.map((niv) => {
+            const ls = acadLeconsDe(p.id).filter((l) => l.niveau === niv);
+            if (!ls.length) return null;
+            const f = ls.filter((l) => acadStatsLecon(l).n).length;
+            return pill(`${niv} ${f}/${ls.length}`, f === ls.length ? "ok" : "");
+          })));
+      }))),
+    h("section", null, secHead("Tous parcours"),
       h("div", { class: "kpis" },
         kpi("Questions répondues", String(reps.length)),
         kpi("Taux de réussite", reps.length ? acadPct(ok, reps.length) + " %" : "—"),
@@ -91,21 +122,6 @@ function viewAcademie() {
       h("div", { class: "btns", style: "margin-top:12px" },
         h("button", { class: "btn primary", type: "button", disabled: !aRevoir.length, onclick: () => acadDemarrer(null) }, icon("wave"), "Révision rapide"),
         aRevoir.length ? null : h("span", { class: "note", text: "Les questions ratées reviendront ici." }))),
-    ...ACAD_NIVEAUX.filter((niv) => acadLecons().some((l) => l.niveau === niv)).map((niv) => {
-      const ls = acadLecons().filter((l) => l.niveau === niv);
-      const faites = ls.filter((l) => acadStatsLecon(l).n).length;
-      return h("section", null, secHead(`${niv} · ${faites}/${ls.length}`),
-        h("div", { class: "list" }, ls.map((l) => {
-          const st = acadStatsLecon(l), i = acadLecons().indexOf(l);
-          return rowBtn({
-            onclick: () => push({ t: "acadl", id: l.id }),
-            lead: h("span", { class: "thumb-ph ac-num", text: String(i + 1) }),
-            title: l.titre,
-            sub: `${l.duree_min} min · ${l.questions.length} questions`,
-            end: st.n ? [pill(`${st.meilleur} %`, st.meilleur >= 80 ? "ok" : st.meilleur >= 50 ? "accent" : "warn")] : [pill("À faire")]
-          });
-        })));
-    }),
     ts.length ? h("section", null, secHead("Historique"),
       h("div", { class: "list" }, ts.slice(0, 8).map((t) => {
         const l = t.lecon_id && acadLecon(t.lecon_id);
@@ -118,15 +134,45 @@ function viewAcademie() {
   ]];
 }
 
+/* ---------- Parcours : ses leçons et évaluations, par niveau ---------- */
+function viewAcadParcours(id) {
+  const p = acadParcours(id);
+  if (!p) return ["Parcours", [h("p", { class: "empty", text: "Parcours introuvable." })]];
+  const st = acadStatsParcours(p.id), ls = acadLeconsDe(p.id);
+  return [`Parcours ${p.numero}`, [
+    h("section", null,
+      h("p", { class: "eyebrow", text: `Parcours ${p.numero} · ${st.lecons} leçons · ${st.total} questions` }),
+      h("h1", { text: p.titre }),
+      h("p", { text: p.resume }),
+      acadJauge(st.pct, `Progression du parcours ${p.numero}`),
+      h("p", { class: "note", text: `${st.pct} % des questions acquises (${st.acquises}/${st.total}, dernière réponse juste) · ${st.evaluees}/${st.lecons} leçons évaluées` })),
+    ...ACAD_NIVEAUX.filter((niv) => ls.some((l) => l.niveau === niv)).map((niv) => {
+      const lsn = ls.filter((l) => l.niveau === niv);
+      const faites = lsn.filter((l) => acadStatsLecon(l).n).length;
+      return h("section", null, secHead(`${niv} · ${faites}/${lsn.length} évaluées`),
+        h("div", { class: "list" }, lsn.map((l) => {
+          const sl = acadStatsLecon(l), i = ls.indexOf(l);
+          return rowBtn({
+            onclick: () => push({ t: "acadl", id: l.id }),
+            lead: h("span", { class: "thumb-ph ac-num", text: String(i + 1) }),
+            title: l.titre,
+            sub: `${l.duree_min} min · évaluation de ${l.questions.length} questions${sl.total && (sl.acquises || sl.aRevoir) ? ` · ${sl.acquises}/${sl.total} acquises` : ""}`,
+            end: sl.n ? [pill(`${sl.meilleur} %`, sl.meilleur >= 80 ? "ok" : sl.meilleur >= 50 ? "accent" : "warn")] : [pill("À faire")]
+          });
+        })));
+    })
+  ]];
+}
+
 /* ---------- Leçon ---------- */
 function viewAcadLecon(id) {
   const l = acadLecon(id);
   if (!l) return ["Leçon", [h("p", { class: "empty", text: "Leçon introuvable." })]];
   const st = acadStatsLecon(l), ts = acadDeLecon(l.id);
-  const idx = acadLecons().indexOf(l), suiv = acadLecons()[idx + 1];
+  const memes = acadLeconsDe(l.parcours), idx = memes.indexOf(l), suiv = memes[idx + 1], parc = acadParcours(l.parcours);
   return [`Leçon ${idx + 1}`, [
     h("section", null,
-      h("p", { class: "eyebrow", text: `${l.competence} · ${l.niveau} · ${l.duree_min} min` }),
+      h("p", { class: "eyebrow", text: `${parc ? `Parcours ${parc.numero} · ` : ""}${l.competence} · ${l.niveau} · ${l.duree_min} min` }),
       h("h1", { text: l.titre }),
       h("div", { class: "card" }, h("p", { class: "ac-h", text: "Objectifs" }), h("ul", { class: "ac-obj" }, l.objectifs.map((o) => h("li", { text: o }))))),
     h("section", { class: "ac-blocs" }, l.blocs.map((b, i) => h("div", { class: "ac-bloc" },
