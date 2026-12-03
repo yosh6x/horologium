@@ -212,9 +212,19 @@ select.search { margin-top: 8px; }
 .tg-cmp thead th:not(:first-child) { text-align: right; }
 .tg-hist { margin-top: 8px; font-size: .84rem; color: var(--muted); }
 .tg-hist summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; }
-.tg-hist ul { margin: 4px 0 0; padding-left: 18px; }''')
+.tg-hist ul { margin: 4px 0 0; padding-left: 18px; }
+.tg-graph .tg-pt.tac { fill: var(--brass); }
+.mic-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .78rem; margin-top: 4px; align-items: center; }
+.mic-leg span { display: inline-flex; align-items: center; gap: 5px; }
+.mic-pt { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.mic-pt.tac { background: var(--brass); }
+.mic-consigne { margin: 0; padding-left: 20px; font-size: .88rem; display: flex; flex-direction: column; gap: 4px; }
+.mic-zone { display: flex; flex-direction: column; gap: 12px; }
+.mic-jauge { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+.mic-niv { position: absolute; left: 0; top: 0; bottom: 50%; width: 0; background: var(--accent); transition: width .1s; }
+.mic-prog { position: absolute; left: 0; top: 50%; bottom: 0; width: 0; background: var(--muted); }''')
 # ---------- Timegrapher (outils/timegrapher.js, collection « mesures ») ----------
-timegrapher = (base / 'timegrapher.js').read_text()
+timegrapher = (base / 'timegrapher.js').read_text() + '\n' + (base / 'micro.js').read_text()
 rep('const COLS = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos", "identifications"];', 'const COLS = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos", "identifications", "mesures"];')
 rep('      else if (cur.t === "refcmp") [title, content] = viewRefComparer(cur.a, cur.b);',
     '      else if (cur.t === "refcmp") [title, content] = viewRefComparer(cur.a, cur.b);\n'

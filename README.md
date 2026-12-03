@@ -28,6 +28,8 @@ Espace accessible depuis l'onglet Plus, l'accueil (dernières mesures), la fiche
 - Comparaison de deux sessions : tableau des conditions avec les différences surlignées, écarts par position pour la marche, l'amplitude et l'erreur de repère ; amplitudes marquées « non comparable » si l'angle de levée diffère ou manque.
 - Graphiques SVG : relevés bruts par position avec la moyenne, évolution d'une montre au fil des sessions.
 
+- Mesure au micro du téléphone (v2.11, expérimental, `outils/micro.js`), depuis une session : le téléphone écoute 10 à 60 s, repère le début de chaque battement et ajuste `instant(k) = a + b·k + c·(k mod 2)`. Marche = (T0 / b − 1) × 86 400 s/j avec T0 = 3600 / alternances par heure ; erreur de repère = |c|. Fréquence choisie ou reconnue parmi 18 000, 19 800, 21 600, 25 200, 28 800 et 36 000 A/h. Pas d'amplitude. Le relevé garde les instants bruts, l'incertitude statistique, le nombre de battements retenus, la dispersion et le rapport signal/bruit ; une lecture jugée insuffisante (seuils internes, pas une norme) n'est pas proposée à l'enregistrement. La marche inclut l'écart inconnu de l'horloge audio du téléphone. Vérifié sur des tic-tac de synthèse à marche connue (−30 à +60 s/j, 18 000 à 36 000 A/h), y compris à travers la chaîne micro du navigateur.
+
 ## Installer
 - iPhone : ouvrir l'adresse GitHub Pages dans Safari, Partager › « Sur l'écran d'accueil ».
 - Android : ouvrir dans Chrome, menu › « Installer l'application ».

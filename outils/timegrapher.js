@@ -86,7 +86,9 @@ function tgPrecisionReferentiel(s) {
 function tgAlertes(s) {
   const a = [];
   const rel = tgReleves(s);
-  if (s.angle_levee_deg == null) a.push(["bad", "Angle de levée non renseigné : l'amplitude affichée par l'appareil ne peut pas être interprétée."]);
+  const microSeul = rel.length && rel.every((r) => r.saisie === "micro_experimental");
+  if (microSeul) { /* l'angle de levée ne sert qu'à l'amplitude, que le micro ne mesure pas */ }
+  else if (s.angle_levee_deg == null) a.push(["bad", "Angle de levée non renseigné : l'amplitude affichée par l'appareil ne peut pas être interprétée."]);
   else if (s.angle_levee_origine === "defaut_appareil" || s.angle_levee_origine === "inconnue" || !s.angle_levee_origine)
     a.push(["warn", `Angle de levée de ${tgNum(s.angle_levee_deg)}° d'origine non vérifiée : s'il ne correspond pas au calibre, l'amplitude affichée est faussée (pas la marche ni l'erreur de repère).`]);
   if (!s.frequence_reglee_aph) a.push(["warn", "Fréquence (alternances par heure) non renseignée."]);
@@ -95,7 +97,10 @@ function tgAlertes(s) {
     a.push(["warn", `Fréquence saisie ${s.frequence_reglee_aph.toLocaleString("fr-FR")} A/h, mais le référentiel indique ${fr.v.toLocaleString("fr-FR")} A/h pour le ${fr.cal} (${fr.source}, ${(REF_CONF[fr.conf] || [fr.conf])[0].toLowerCase()}). Vérifie le calibre ou le réglage de l'appareil.`]);
   const freqDiff = rel.filter((r) => r.frequence_mesuree_aph && s.frequence_reglee_aph && r.frequence_mesuree_aph !== s.frequence_reglee_aph);
   if (freqDiff.length) a.push(["warn", `${freqDiff.length} relevé(s) affichent une fréquence différente de celle de la session.`]);
-  if (!tgAppareil(s)) a.push(["", "Appareil de mesure non renseigné."]);
+  const modes = new Set(rel.map((r) => r.saisie || "manuelle"));
+  if (modes.size > 1) a.push(["warn", "Cette session mélange des relevés saisis depuis un timegrapher et des relevés pris au micro du téléphone : ils ne se comparent pas directement."]);
+  if (modes.has("micro_experimental")) a.push(["", "Relevés au micro : mesure expérimentale, sans amplitude ; la marche inclut l'écart inconnu de l'horloge du téléphone."]);
+  if (!tgAppareil(s) && !(modes.size === 1 && modes.has("micro_experimental"))) a.push(["", "Appareil de mesure non renseigné."]);
   if (!s.duree_mesure_s && rel.some((r) => !r.duree_s)) a.push(["", "Durée de mesure non renseignée."]);
   if (!s.remontage || s.remontage === "inconnu") a.push(["", "État du remontage inconnu : l'amplitude dépend de l'armage du ressort."]);
   if (s.temperature_c == null) a.push(["", "Température non renseignée."]);
@@ -222,7 +227,7 @@ function viewTimegrapher(montreFiltre) {
         h("p", { class: "note", text: "Calculs faits à partir des relevés bruts. Deux sessions ne se comparent que si les positions mesurées et les réglages sont les mêmes : utilise « Comparer deux sessions » pour le vérifier." }))) : null,
     h("section", null, secHead(m ? "Sessions de cette montre" : "Toutes les sessions"),
       listOrEmpty(all.map((s) => tgRow(s, !m)), "Aucune session de mesure. Une session regroupe les relevés d'une montre à un moment donné, dans des conditions données.")),
-    h("p", { class: "note", text: "Saisie manuelle uniquement. Aucune connexion à un appareil n'est simulée : un import direct ne sera ajouté qu'après vérification du protocole d'un appareil précis." })
+    h("p", { class: "note", text: "Deux façons de mesurer : recopier les chiffres d'un timegrapher, ou faire écouter la montre au micro du téléphone (expérimental, marche et erreur de repère seulement, depuis une session). Aucune connexion à un timegrapher n'est simulée : un import direct ne sera ajouté qu'après vérification du protocole d'un appareil précis." })
   ]];
 }
 
@@ -256,7 +261,7 @@ function viewSession(id) {
     ["Température", s.temperature_c != null ? tgNum(s.temperature_c) + " °C" : null],
     ["Autres conditions", s.conditions_note],
     ["Notes", s.notes],
-    ["Saisie", "Manuelle, recopiée depuis l'appareil"]
+    ["Mode de mesure", tgModeSession(s)]
   ];
   return [s.code, [
     h("section", null,
@@ -265,6 +270,7 @@ function viewSession(id) {
       h("div", { class: "chips" }, pill(TG_MOMENTS.label(s.moment), TG_MOMENT_CLASS[s.moment]), pill(fmtDate(s.date)), r ? pill(r.code) : null),
       h("div", { class: "btns" },
         h("button", { class: "btn small primary", type: "button", onclick: () => formReleve(s) }, icon("plus"), "Relevé"),
+        h("button", { class: "btn small", type: "button", onclick: () => formMicro(s) }, icon("wave"), "Micro (expérimental)"),
         h("button", { class: "btn small", type: "button", onclick: () => formSession({}, s) }, "Conditions"),
         m ? h("button", { class: "btn small", type: "button", onclick: () => push({ t: "montre", id: m.id }) }, "Montre") : null,
         r ? h("button", { class: "btn small", type: "button", onclick: () => push({ t: "resto", id: r.id }) }, "Restauration") : null,
@@ -285,7 +291,7 @@ function viewSession(id) {
         onclick: () => x.annulee_le ? toast("Relevé annulé : " + (x.motif_annulation || "")) : tgReleveSheet(s, x),
         title: TG_POSITIONS.label(x.position) + (x.position === "autre" && x.position_note ? " · " + x.position_note : ""),
         sub: [x.marche_s_j != null ? tgSigne(x.marche_s_j) + " s/j" : null, x.amplitude_deg != null ? tgNum(x.amplitude_deg, 0) + "°" : null, x.erreur_repere_ms != null ? tgNum(x.erreur_repere_ms) + " ms" : null,
-          x.frequence_mesuree_aph ? x.frequence_mesuree_aph.toLocaleString("fr-FR") + " A/h" : null, (x.duree_s || s.duree_mesure_s) ? (x.duree_s || s.duree_mesure_s) + " s" : null, x.heure, x.note, x.annulee_le ? "Annulé : " + x.motif_annulation : null].filter(Boolean).join(" · "),
+          x.frequence_mesuree_aph ? x.frequence_mesuree_aph.toLocaleString("fr-FR") + " A/h" : null, (x.duree_s || s.duree_mesure_s) ? (x.duree_s || s.duree_mesure_s) + " s" : null, x.heure, x.saisie === "micro_experimental" ? "micro" : null, x.note, x.annulee_le ? "Annulé : " + x.motif_annulation : null].filter(Boolean).join(" · "),
         end: [pill(TG_FIAB_COURT[x.fiabilite] || "—", TG_FIAB_CLASS[x.fiabilite])]
       })), "Aucun relevé. Ajoute une ligne par position mesurée ; plusieurs relevés par position sont possibles.")),
     h("section", null, secHead("Conditions et réglages", h("button", { class: "btn small", type: "button", onclick: () => formSession({}, s) }, "Modifier")),
@@ -312,14 +318,30 @@ function tgAutreRef(s) {
   const avant = autres.find((x) => x.moment === "avant");
   return (s.moment === "apres" && avant ? avant : autres[0] || {}).id || null;
 }
+function tgModeReleve(x) { return x.saisie === "micro_experimental" ? "Micro du téléphone (expérimental)" : "Manuelle, recopiée depuis l'appareil"; }
+function tgModeSession(s) {
+  const m = new Set(tgReleves(s).map((x) => x.saisie || "manuelle"));
+  return !m.size ? "—" : m.size > 1 ? "Mixte (saisie et micro)" : m.has("micro_experimental") ? "Micro du téléphone" : "Saisie manuelle";
+}
+/* Retrace le graphique d'un relevé au micro à partir des instants bruts conservés. */
+function tgTraceDepuisBrut(x) {
+  const t = x.micro.instants_s || [], k = x.micro.indices || [];
+  if (t.length < 3 || t.length !== k.length) return [];
+  const pts = t.map((v, i) => ({ k: k[i], t: v }));
+  const f = micAjuster(pts); if (!f) return [];
+  return pts.map((p, i) => ({ t: p.t, r: f.res[i] * 1000 + (p.k % 2 ? f.c * 1000 : 0), p: p.k % 2 }));
+}
 function tgReleveSheet(s, x) {
   openSheet("Relevé · " + TG_POSITIONS.label(x.position),
     h("div", { class: "card" }, h("dl", { class: "dl" },
       [["Marche", x.marche_s_j != null ? tgSigne(x.marche_s_j) + " s/j" : null], ["Amplitude", x.amplitude_deg != null ? tgNum(x.amplitude_deg) + "°" : null],
        ["Erreur de repère", x.erreur_repere_ms != null ? tgNum(x.erreur_repere_ms) + " ms" : null], ["Fréquence affichée", x.frequence_mesuree_aph ? x.frequence_mesuree_aph.toLocaleString("fr-FR") + " A/h" : null],
        ["Durée", (x.duree_s || s.duree_mesure_s) ? (x.duree_s || s.duree_mesure_s) + " s" + (x.duree_s ? "" : " (durée de la session)") : null], ["Heure", x.heure], ["Lecture", TG_FIABILITE.label(x.fiabilite)], ["Note", x.note],
-       ["Saisi le", new Date(x.saisi_le).toLocaleString("fr-FR")], ["Saisie", "Manuelle"]]
+       ["Saisi le", new Date(x.saisi_le).toLocaleString("fr-FR")], ["Saisie", tgModeReleve(x)],
+       ...(x.micro ? [["Incertitude", `± ${tgNum(x.micro.incertitude_s_j, 2)} s/j (statistique, hors erreur d'horloge du téléphone)`], ["Battements", `${x.micro.n_retenus} retenus sur ${x.micro.n_attendus} · dispersion ${tgNum(x.micro.ecart_type_ms, 3)} ms · signal/bruit ${tgNum(x.micro.snr, 1)}`],
+         ["Analyse", `${x.micro.version} · échantillonnage ${x.micro.fe} Hz · fréquence ${x.micro.frequence_detectee ? "reconnue" : "choisie"} · ${(x.micro.instants_s || []).length} instants bruts conservés`]] : [])]
         .map(([k, v]) => [h("dt", { text: k }), h("dd", { class: v ? "" : "muted", text: v || "—" })]))),
+    x.micro ? micGraphTrace({ trace: tgTraceDepuisBrut(x) }) : null,
     h("p", { class: "note", text: "Un relevé n'est jamais modifié. En cas d'erreur de saisie, annule-le (il reste visible, barré) puis saisis la bonne valeur." }),
     h("div", { class: "btns" }, h("button", { class: "btn danger", type: "button", onclick: () => { closeSheet(); setTimeout(() => askCancel("Annuler le relevé", "Le relevé sort des moyennes et des graphiques.", async (motif) => {
       const cur = clone((byId("mesures", s.id) || s).releves || []);
@@ -451,6 +473,7 @@ function tgConditionsComparees(a, b) {
     ["Date", fmtDate(a.date), fmtDate(b.date), false],
     ["Angle de levée", a.angle_levee_deg != null ? tgNum(a.angle_levee_deg) + "°" : "—", b.angle_levee_deg != null ? tgNum(b.angle_levee_deg) + "°" : "—", true],
     ["Fréquence", a.frequence_reglee_aph ? a.frequence_reglee_aph.toLocaleString("fr-FR") + " A/h" : "—", b.frequence_reglee_aph ? b.frequence_reglee_aph.toLocaleString("fr-FR") + " A/h" : "—", true],
+    ["Mode de mesure", tgModeSession(a), tgModeSession(b), true],
     ["Appareil", tgAppareil(a) || "—", tgAppareil(b) || "—", true],
     ["Durée de mesure", a.duree_mesure_s ? a.duree_mesure_s + " s" : "—", b.duree_mesure_s ? b.duree_mesure_s + " s" : "—", true],
     ["Remontage", TG_REMONTAGE.label(a.remontage || "inconnu"), TG_REMONTAGE.label(b.remontage || "inconnu"), true],
