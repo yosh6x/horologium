@@ -1,0 +1,5207 @@
+{
+ "cal-eta-2000-1": {
+  "langue": "fde",
+  "groupes": [
+   {
+    "titre": "Montage du mécanisme de mise à l’heure",
+    "pages": [
+     8,
+     9
+    ],
+    "etapes": [
+     {
+      "pos": "1",
+      "nom": "Platine, montée"
+     },
+     {
+      "pos": "2",
+      "nom": "Pignon de remontoir"
+     },
+     {
+      "pos": "3",
+      "nom": "Pignon coulant"
+     },
+     {
+      "pos": "4",
+      "nom": "Tige de remontoir S0.90 17.70"
+     },
+     {
+      "pos": "5",
+      "nom": "Commande du correcteur du quantième"
+     },
+     {
+      "pos": "6",
+      "nom": "Tirette"
+     },
+     {
+      "pos": "7",
+      "nom": "Bascule de pignon coulant"
+     },
+     {
+      "pos": "8",
+      "nom": "Sautoir de tirette, 3 fonctions"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (2x, Vis pour sautoir tirette)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     10,
+     11
+    ],
+    "etapes": [
+     {
+      "pos": "9",
+      "nom": "Levier stop"
+     },
+     {
+      "pos": "10",
+      "nom": "Roue d’échappement"
+     },
+     {
+      "pos": "11",
+      "nom": "Roue intermédiaire supplémentaire"
+     },
+     {
+      "pos": "12",
+      "nom": "Roue moyenne",
+      "couche": "rouage"
+     },
+     {
+      "pos": "13",
+      "nom": "Roue de seconde"
+     },
+     {
+      "pos": "14",
+      "nom": "Pont de rouage, empierré"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis tête cônique (2x, Vis pour pont rouage)"
+     },
+     {
+      "pos": "15",
+      "nom": "Barillet complet de mouvement",
+      "couche": "barillet"
+     },
+     {
+      "pos": "16",
+      "nom": "Rochet"
+     },
+     {
+      "pos": "17",
+      "nom": "Pont de barillet, monté",
+      "couche": "ponts"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis tête cônique (2x, Vis pour pont barillet)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     12,
+     13
+    ],
+    "etapes": [
+     {
+      "pos": "18",
+      "nom": "Ancre de chronomètre",
+      "couche": "echappement"
+     },
+     {
+      "pos": "19",
+      "nom": "Pont d’ancre, empierré"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis tête cônique (2x, Vis pour pont ancre)"
+     },
+     {
+      "pos": "20",
+      "nom": "Balancier réglé, avec piton"
+     },
+     {
+      "pos": "21",
+      "nom": "Pont de balancier, monté",
+      "couche": "balancier"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis tête cônique (1x, Vis pour pont ancre)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme automatique",
+    "pages": [
+     14,
+     15
+    ],
+    "etapes": [
+     {
+      "pos": "22",
+      "nom": "Pont du dispositif automatique, monté",
+      "couche": "automatique"
+     },
+     {
+      "pos": "23",
+      "nom": "Roue de réduction 2"
+     },
+     {
+      "pos": "24",
+      "nom": "Pont inférieur du dispositif automatique, monté"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis tête cônique (2x, Vis pour pont inférieur disposi tif automatique)"
+     },
+     {
+      "pos": "25",
+      "nom": "Roue d’inversion"
+     },
+     {
+      "pos": "26",
+      "nom": "Pignon d’arrêt"
+     },
+     {
+      "pos": "27",
+      "nom": "Plaque de maintien de roue d’inversion"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (1x, Vis pour plaque de maintien de roue d’inversion)"
+     },
+     {
+      "pos": "28",
+      "nom": "Masse oscillante, montée",
+      "couche": "rotor"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis tête cônique (3x)"
+     },
+     {
+      "pos": "903",
+      "nom": "Vis tête cônique (3x, Vis pour masse oscillante)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme de calendrier",
+    "pages": [
+     16,
+     17
+    ],
+    "etapes": [
+     {
+      "pos": "29",
+      "nom": "Renvoi de correcteur"
+     },
+     {
+      "pos": "30",
+      "nom": "Chaussée avec roue entraîneuse"
+     },
+     {
+      "pos": "31",
+      "nom": "Roue de minuterie, montée",
+      "couche": "minuterie"
+     },
+     {
+      "pos": "32",
+      "nom": "Renvoi"
+     },
+     {
+      "pos": "33",
+      "nom": "Indicateur de quantième",
+      "couche": "quantieme"
+     },
+     {
+      "pos": "34",
+      "nom": "Correcteur de quantième, monté"
+     },
+     {
+      "pos": "35",
+      "nom": "Pont de rouage de minuterie"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (1x, Vis pour pont rouage minute rie)"
+     },
+     {
+      "pos": "36",
+      "nom": "Roue de quantième"
+     },
+     {
+      "pos": "37",
+      "nom": "Roue intermédiaire de quantième"
+     },
+     {
+      "pos": "38",
+      "nom": "Sautoir de quantième"
+     },
+     {
+      "pos": "39",
+      "nom": "Pont du sautoir de quantième"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (1x, Vis pour pont sautoir quant.)"
+     },
+     {
+      "pos": "40",
+      "nom": "Roue des heures, montée"
+     },
+     {
+      "pos": "41",
+      "nom": "Clavette de roue des heures 0.250"
+     }
+    ]
+   }
+  ],
+  "document": "Communication technique 2000-1",
+  "editeur": "ETA SA",
+  "edition": "CT 2000-1 FDE 304609, version 15 du 11.05.2022",
+  "url": "https://www.cousinsuk.com/pdf/products/9650_13004.pdf"
+ },
+ "cal-eta-2660": {
+  "langue": "fde",
+  "groupes": [
+   {
+    "titre": "Montage du mécanisme de mise à l’heure",
+    "pages": [
+     6,
+     7
+    ],
+    "etapes": [
+     {
+      "pos": "1",
+      "nom": "Platine, montée"
+     },
+     {
+      "pos": "2",
+      "nom": "Pignon coulant"
+     },
+     {
+      "pos": "3",
+      "nom": "Pignon de remontoir"
+     },
+     {
+      "pos": "4",
+      "nom": "Tige de mise à l'heure avec couronne travail"
+     },
+     {
+      "pos": "5",
+      "nom": "Tirette"
+     },
+     {
+      "pos": "6",
+      "nom": "Bascule de pignon coulant"
+     },
+     {
+      "pos": "7",
+      "nom": "Ressort de bascule"
+     },
+     {
+      "pos": "8",
+      "nom": "Ressort de tirette 2 Pos."
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (1x)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     8,
+     9
+    ],
+    "etapes": [
+     {
+      "pos": "9",
+      "nom": "Roue d'échappement"
+     },
+     {
+      "pos": "10",
+      "nom": "Roue intermédiaire"
+     },
+     {
+      "pos": "11",
+      "nom": "Roue moyenne",
+      "couche": "rouage"
+     },
+     {
+      "pos": "12",
+      "nom": "Roue de seconde"
+     },
+     {
+      "pos": "13",
+      "nom": "Pont de rouage, empierré"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (2x)"
+     },
+     {
+      "pos": "14",
+      "nom": "Barillet complet de mouvement nickelé(e) normalisé",
+      "couche": "barillet"
+     },
+     {
+      "pos": "15",
+      "nom": "Levier stop nickelé(e)"
+     },
+     {
+      "pos": "16",
+      "nom": "Pont de barillet",
+      "couche": "ponts"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (3x)"
+     },
+     {
+      "pos": "17",
+      "nom": "Cliquet"
+     },
+     {
+      "pos": "18",
+      "nom": "Ressort de cliquet"
+     },
+     {
+      "pos": "19",
+      "nom": "Bague de roue de couronne"
+     },
+     {
+      "pos": "20",
+      "nom": "Roue de couronne"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis tête cylindrique (1x)"
+     },
+     {
+      "pos": "21",
+      "nom": "Rochet"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis tête cylindrique (1x)"
+     },
+     {
+      "pos": "22",
+      "nom": "Ancre",
+      "couche": "echappement"
+     },
+     {
+      "pos": "23",
+      "nom": "Pont d'ancre, empierré"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (1x)"
+     },
+     {
+      "pos": "24",
+      "nom": "Balancier réglé, avec piton"
+     },
+     {
+      "pos": "25",
+      "nom": "Pont balancier monté",
+      "couche": "balancier"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (1x)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du rouage",
+    "pages": [
+     10,
+     11
+    ],
+    "etapes": [
+     {
+      "pos": "26",
+      "nom": "Renvoi"
+     },
+     {
+      "pos": "27",
+      "nom": "Chaussée avec roue entraîneuse"
+     },
+     {
+      "pos": "28",
+      "nom": "Roue de minuterie",
+      "couche": "minuterie"
+     },
+     {
+      "pos": "29",
+      "nom": "Roue des heures, montée"
+     },
+     {
+      "pos": "30",
+      "nom": "Pont du rouage de minuterie"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (1x)"
+     },
+     {
+      "pos": "31",
+      "nom": "Clavette de roue des heures"
+     }
+    ]
+   }
+  ],
+  "document": "Communication technique 2660",
+  "editeur": "ETA SA",
+  "edition": "CT 2660 FDE 485451, version 10 du 11.07.2018",
+  "url": "https://portal.eta.ch/fr/technicaldocuments/index/pdf/id/1517/"
+ },
+ "cal-eta-2671": {
+  "langue": "fde",
+  "groupes": [
+   {
+    "titre": "Montage du mécanisme de mise à l’heure",
+    "pages": [
+     8,
+     9
+    ],
+    "etapes": [
+     {
+      "pos": "1",
+      "nom": "Platine, montée"
+     },
+     {
+      "pos": "2",
+      "nom": "Pignon coulant"
+     },
+     {
+      "pos": "3",
+      "nom": "Pignon de remontoir"
+     },
+     {
+      "pos": "4",
+      "nom": "Tige de remontoir"
+     },
+     {
+      "pos": "5",
+      "nom": "Levier de correcteur"
+     },
+     {
+      "pos": "6",
+      "nom": "Tirette"
+     },
+     {
+      "pos": "7",
+      "nom": "Bascule de pignon coulant"
+     },
+     {
+      "pos": "8",
+      "nom": "Ressort de bascule"
+     },
+     {
+      "pos": "9",
+      "nom": "Ressort de tirette"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis de ressort de tirette)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     10,
+     11
+    ],
+    "etapes": [
+     {
+      "pos": "10",
+      "nom": "Roue d’échappement"
+     },
+     {
+      "pos": "11",
+      "nom": "Roue intermédiaire"
+     },
+     {
+      "pos": "12",
+      "nom": "Roue moyenne",
+      "couche": "rouage"
+     },
+     {
+      "pos": "13",
+      "nom": "Roue de seconde"
+     },
+     {
+      "pos": "14",
+      "nom": "Pont de rouage, empierré"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (2x, Vis de pont de rouage)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     12,
+     13
+    ],
+    "etapes": [
+     {
+      "pos": "15",
+      "nom": "Barillet complet de mouvement",
+      "couche": "barillet"
+     },
+     {
+      "pos": "16",
+      "nom": "Levier stop"
+     },
+     {
+      "pos": "17",
+      "nom": "Pont de barillet, empierré",
+      "couche": "ponts"
+     },
+     {
+      "pos": "18",
+      "nom": "Cliquet"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (3x, Vis de pont de barillet)"
+     },
+     {
+      "pos": "19",
+      "nom": "Roue de couronne"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête cylindrique avec collerette (1x, Vis de roue de couronne)"
+     },
+     {
+      "pos": "20",
+      "nom": "Rochet"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis à tête cylindrique (1x, Vis de rochet)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     14,
+     15
+    ],
+    "etapes": [
+     {
+      "pos": "21",
+      "nom": "Ancre",
+      "couche": "echappement"
+     },
+     {
+      "pos": "22",
+      "nom": "Pont d’ancre, empierré"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis de pont d’ancre)"
+     },
+     {
+      "pos": "23",
+      "nom": "Balancier réglé, avec piton"
+     },
+     {
+      "pos": "24",
+      "nom": "Pont de balancier, monté",
+      "couche": "balancier"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis de pont de balancier)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme automatique",
+    "pages": [
+     16,
+     17
+    ],
+    "etapes": [
+     {
+      "pos": "25",
+      "nom": "Bâti du dispositif automatique",
+      "couche": "automatique"
+     },
+     {
+      "pos": "26",
+      "nom": "Roue entraîneuse de rochet"
+     },
+     {
+      "pos": "27",
+      "nom": "Roue auxiliaire d’inversion"
+     },
+     {
+      "pos": "28",
+      "nom": "Roue d’inversion"
+     },
+     {
+      "pos": "29",
+      "nom": "Roue de réduction"
+     },
+     {
+      "pos": "30",
+      "nom": "Pont inférieur du dispositif automatique, empierré"
+     },
+     {
+      "pos": "903",
+      "nom": "Vis à tête conique (1x, Vis de pont inférieur du dispo sitif automatique)"
+     },
+     {
+      "pos": "904",
+      "nom": "Vis à tête conique (2x, Vis de bâti du dispositif automatique)"
+     },
+     {
+      "pos": "31",
+      "nom": "Masse oscillante, montée",
+      "couche": "rotor"
+     },
+     {
+      "pos": "905",
+      "nom": "Vis à tête cylindrique avec collerette (1x, Vis de masse oscillante)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme de calendrier",
+    "pages": [
+     18,
+     19
+    ],
+    "etapes": [
+     {
+      "pos": "32",
+      "nom": "Renvoi"
+     },
+     {
+      "pos": "33",
+      "nom": "Chaussée avec roue entraîneuse"
+     },
+     {
+      "pos": "34",
+      "nom": "Roue de minuterie",
+      "couche": "minuterie"
+     },
+     {
+      "pos": "35",
+      "nom": "Correcteur de quantième, monté"
+     },
+     {
+      "pos": "36",
+      "nom": "Indicateur de quantième",
+      "couche": "quantieme"
+     },
+     {
+      "pos": "37",
+      "nom": "Roue entraîneuse de l’indicateur de quantième"
+     },
+     {
+      "pos": "38",
+      "nom": "Pont de rouage de minuterie"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis de pont de rouage de minuterie)"
+     },
+     {
+      "pos": "39",
+      "nom": "Sautoir de quantième"
+     },
+     {
+      "pos": "40",
+      "nom": "Roue intermédiaire de quantième"
+     },
+     {
+      "pos": "41",
+      "nom": "Pont du sautoir de compteur de minutes"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis de pont du sautoir de compteur de minutes)"
+     },
+     {
+      "pos": "42",
+      "nom": "Roue des heures, montée"
+     },
+     {
+      "pos": "43",
+      "nom": "Clavette de roue des heures"
+     }
+    ]
+   }
+  ],
+  "document": "Communication technique 2671",
+  "editeur": "ETA SA",
+  "edition": "CT 2671 FDE 485604, version 16 du 19.11.2018",
+  "url": "https://portal.eta.ch/fr/technicaldocuments/index/pdf/id/1893/"
+ },
+ "cal-eta-2678": {
+  "langue": "fde",
+  "groupes": [
+   {
+    "titre": "Montage du mécanisme de mise à l’heure",
+    "pages": [
+     6,
+     7
+    ],
+    "etapes": [
+     {
+      "pos": "1",
+      "nom": "Platine, montée"
+     },
+     {
+      "pos": "2",
+      "nom": "Pignon coulant"
+     },
+     {
+      "pos": "3",
+      "nom": "Pignon de remontoir"
+     },
+     {
+      "pos": "4",
+      "nom": "Tige de remontoir"
+     },
+     {
+      "pos": "5",
+      "nom": "Levier de correcteur"
+     },
+     {
+      "pos": "6",
+      "nom": "Tirette"
+     },
+     {
+      "pos": "7",
+      "nom": "Bascule de pignon coulant"
+     },
+     {
+      "pos": "8",
+      "nom": "Ressort de bascule"
+     },
+     {
+      "pos": "9",
+      "nom": "Ressort de tirette"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (1x, Vis de sautoir de tirette)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base et du mécanisme automatique",
+    "pages": [
+     8,
+     9
+    ],
+    "etapes": [
+     {
+      "pos": "10",
+      "nom": "Roue d’échappement"
+     },
+     {
+      "pos": "11",
+      "nom": "Roue intermédiaire"
+     },
+     {
+      "pos": "12",
+      "nom": "Roue moyenne",
+      "couche": "rouage"
+     },
+     {
+      "pos": "13",
+      "nom": "Roue de seconde"
+     },
+     {
+      "pos": "14",
+      "nom": "Pont de rouage, empierré"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (2x, Vis de pont de rouage)"
+     },
+     {
+      "pos": "15",
+      "nom": "Barillet complet de mouvement",
+      "couche": "barillet"
+     },
+     {
+      "pos": "16",
+      "nom": "Levier stop"
+     },
+     {
+      "pos": "17",
+      "nom": "Pont de barillet, empierré",
+      "couche": "ponts"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (3x, Vis de pont de barillet)"
+     },
+     {
+      "pos": "18",
+      "nom": "Cliquet"
+     },
+     {
+      "pos": "19",
+      "nom": "Roue de couronne"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis collerette (1x, VIs de roue de couronne)"
+     },
+     {
+      "pos": "20",
+      "nom": "Rochet"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis tête cylindrique (1x, Vis de rochet)"
+     },
+     {
+      "pos": "21",
+      "nom": "Ancre normalisée",
+      "couche": "echappement"
+     },
+     {
+      "pos": "22",
+      "nom": "Pont d’ancre, empierré"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (1x, Vis de pont d’ancre)"
+     },
+     {
+      "pos": "23",
+      "nom": "Balancier réglé, avec piton"
+     },
+     {
+      "pos": "24",
+      "nom": "Pont balancier monté",
+      "couche": "balancier"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (1x, Vis de pont de balancier)"
+     },
+     {
+      "pos": "25",
+      "nom": "Bâti du dispositif automatique, empierré",
+      "couche": "automatique"
+     },
+     {
+      "pos": "26",
+      "nom": "Roue entraîneuse de rochet"
+     },
+     {
+      "pos": "27",
+      "nom": "Roue auxiliaire d'inversion pour 17 & 25 rubis"
+     },
+     {
+      "pos": "28",
+      "nom": "Roue d’inversion"
+     },
+     {
+      "pos": "29",
+      "nom": "Roue de réduction"
+     },
+     {
+      "pos": "30",
+      "nom": "Pont inférieur du dispositif automatique, empierré"
+     },
+     {
+      "pos": "903",
+      "nom": "Vis tête cônique (1x, Vis de inférieur du dispositif automatique)"
+     },
+     {
+      "pos": "904",
+      "nom": "Vis tête cônique (2x, Vis de bâti du dispositif automatique)"
+     },
+     {
+      "pos": "31",
+      "nom": "Masse oscillante, montée",
+      "couche": "rotor"
+     },
+     {
+      "pos": "905",
+      "nom": "Vis collerette (1x, Vis de roulement à billes)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme de calendrier",
+    "pages": [
+     10,
+     11
+    ],
+    "etapes": [
+     {
+      "pos": "32",
+      "nom": "Renvoi"
+     },
+     {
+      "pos": "33",
+      "nom": "Chaussée avec roue entraîneuse"
+     },
+     {
+      "pos": "34",
+      "nom": "Roue de minuterie",
+      "couche": "minuterie"
+     },
+     {
+      "pos": "35",
+      "nom": "Correcteur double, monté"
+     },
+     {
+      "pos": "36",
+      "nom": "Pont du rouage de minuterie"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (1x, Vis de pont de rouage de minuterie)"
+     },
+     {
+      "pos": "37",
+      "nom": "Roue entraîneuse du calendrier"
+     },
+     {
+      "pos": "38",
+      "nom": "Roue intermédiaire de quantième"
+     },
+     {
+      "pos": "39",
+      "nom": "Jeu indicateur quantième + jour"
+     },
+     {
+      "pos": "40",
+      "nom": "Sautoir de quantième"
+     },
+     {
+      "pos": "41",
+      "nom": "Plaque de maintien de quantième"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (1x, Vis de plaque de maintien de l’indicateur quantième)"
+     },
+     {
+      "pos": "42",
+      "nom": "Roue des heures"
+     },
+     {
+      "pos": "43",
+      "nom": "Ressort du sautoir des jours"
+     },
+     {
+      "pos": "906",
+      "nom": "Vis collerette nickelé(e) (1x, Vis du ressort du sautoir des jours)"
+     },
+     {
+      "pos": "44",
+      "nom": "Sautoir des jours"
+     },
+     {
+      "pos": "45",
+      "nom": "Correcteur des jours, monté"
+     },
+     {
+      "pos": "906",
+      "nom": "Vis collerette nickelé(e) (1x, Vis de correcteur des jours)"
+     },
+     {
+      "pos": "46",
+      "nom": "Jeu indicateur quantième + jour"
+     },
+     {
+      "pos": "47",
+      "nom": "Clavette de l'indicateur du jour 0.150"
+     },
+     {
+      "pos": "48",
+      "nom": "Clavette de roue des heures 0.250"
+     },
+     {
+      "pos": "49",
+      "nom": "Support de cadran"
+     }
+    ]
+   }
+  ],
+  "document": "Communication technique 2678",
+  "editeur": "ETA SA",
+  "edition": "CT 2678 FDE 485879, version 12 du 20.11.2018",
+  "url": "https://portal.eta.ch/fr/technicaldocuments/index/pdf/id/1891/"
+ },
+ "cal-eta-2681": {
+  "langue": "fde",
+  "groupes": [
+   {
+    "titre": "Montage du mécanisme de mise à l’heure",
+    "pages": [
+     8,
+     9
+    ],
+    "etapes": [
+     {
+      "pos": "1",
+      "nom": "Platine, montée"
+     },
+     {
+      "pos": "2",
+      "nom": "Pignon coulant"
+     },
+     {
+      "pos": "3",
+      "nom": "Pignon de remontoir"
+     },
+     {
+      "pos": "4",
+      "nom": "Tige de remontoir"
+     },
+     {
+      "pos": "5",
+      "nom": "Levier de correcteur"
+     },
+     {
+      "pos": "6",
+      "nom": "Tirette"
+     },
+     {
+      "pos": "7",
+      "nom": "Bascule de pignon coulant"
+     },
+     {
+      "pos": "8",
+      "nom": "Ressort de tirette"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis de ressort de tirette)"
+     },
+     {
+      "pos": "9",
+      "nom": "Ressort de bascule"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     10,
+     11
+    ],
+    "etapes": [
+     {
+      "pos": "10",
+      "nom": "Roue d’échappement"
+     },
+     {
+      "pos": "11",
+      "nom": "Roue intermédiaire"
+     },
+     {
+      "pos": "12",
+      "nom": "Roue moyenne",
+      "couche": "rouage"
+     },
+     {
+      "pos": "13",
+      "nom": "Roue de seconde"
+     },
+     {
+      "pos": "14",
+      "nom": "Pont de rouage, empierré"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (2x, Vis de pont de rouage)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     12,
+     13
+    ],
+    "etapes": [
+     {
+      "pos": "15",
+      "nom": "Barillet complet de mouvement",
+      "couche": "barillet"
+     },
+     {
+      "pos": "16",
+      "nom": "Levier stop"
+     },
+     {
+      "pos": "17",
+      "nom": "Pont de barillet, empierré",
+      "couche": "ponts"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (3x, Vis de pont de barillet)"
+     },
+     {
+      "pos": "18",
+      "nom": "Cliquet"
+     },
+     {
+      "pos": "19",
+      "nom": "Roue de couronne"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête cylindrique avec collerette (1x, Vis de roue de couronne)"
+     },
+     {
+      "pos": "20",
+      "nom": "Rochet"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis à tête cylindrique (1x, Vis de rochet)"
+     },
+     {
+      "pos": "21",
+      "nom": "Ancre",
+      "couche": "echappement"
+     },
+     {
+      "pos": "22",
+      "nom": "Pont d’ancre, empierré"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis de pont d’ancre)"
+     },
+     {
+      "pos": "23",
+      "nom": "Balancier réglé, avec piton"
+     },
+     {
+      "pos": "24",
+      "nom": "Pont de balancier, monté",
+      "couche": "balancier"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis de pont de balancier)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme automatique",
+    "pages": [
+     14,
+     15
+    ],
+    "etapes": [
+     {
+      "pos": "25",
+      "nom": "Bâti du dispositif automatique",
+      "couche": "automatique"
+     },
+     {
+      "pos": "904",
+      "nom": "Vis à tête conique (2x, Vis de bâti du dispositif auto matique)"
+     },
+     {
+      "pos": "26",
+      "nom": "Roue entraîneuse de rochet"
+     },
+     {
+      "pos": "27",
+      "nom": "Roue auxiliaire d’inversion"
+     },
+     {
+      "pos": "28",
+      "nom": "Roue d’inversion"
+     },
+     {
+      "pos": "29",
+      "nom": "Roue de réduction"
+     },
+     {
+      "pos": "30",
+      "nom": "Pont inférieur du dispositif automatique, empierré"
+     },
+     {
+      "pos": "903",
+      "nom": "Vis à tête conique (1x, Vis de pont inférieur du dispo sitif automatique)"
+     },
+     {
+      "pos": "31",
+      "nom": "Masse oscillante, montée",
+      "couche": "rotor"
+     },
+     {
+      "pos": "905",
+      "nom": "Vis à tête cylindrique avec collerette (1x, Vis de masse oscillante)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme de calendrier",
+    "pages": [
+     16,
+     17
+    ],
+    "etapes": [
+     {
+      "pos": "32",
+      "nom": "Renvoi"
+     },
+     {
+      "pos": "33",
+      "nom": "Chaussée avec roue entraîneuse"
+     },
+     {
+      "pos": "34",
+      "nom": "Roue de minuterie",
+      "couche": "minuterie"
+     },
+     {
+      "pos": "35",
+      "nom": "Correcteur de quantième, monté"
+     },
+     {
+      "pos": "36",
+      "nom": "Indicateur de quantième",
+      "couche": "quantieme"
+     },
+     {
+      "pos": "37",
+      "nom": "Roue entraîneuse de l’indicateur de quantième"
+     },
+     {
+      "pos": "38",
+      "nom": "Pont de rouage de minuterie"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis de pont de rouage de minuterie)"
+     },
+     {
+      "pos": "39",
+      "nom": "Sautoir de quantième"
+     },
+     {
+      "pos": "40",
+      "nom": "Roue intermédiaire de quantième"
+     },
+     {
+      "pos": "41",
+      "nom": "Pont du sautoir de compteur de minutes"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis de pont du sautoir de compteur de minutes)"
+     },
+     {
+      "pos": "42",
+      "nom": "Roue des heures, montée"
+     },
+     {
+      "pos": "43",
+      "nom": "Clavette de roue des heures"
+     }
+    ]
+   }
+  ],
+  "document": "Communication technique 2681",
+  "editeur": "ETA SA",
+  "edition": "CT 2681 FDE 319762, version 09 du 26.11.2018",
+  "url": "https://portal.eta.ch/fr/technicaldocuments/index/pdf/id/1518/"
+ },
+ "cal-eta-2801-2": {
+  "langue": "fde",
+  "groupes": [
+   {
+    "titre": "Montage du mécanisme de mise à l’heure",
+    "pages": [
+     6,
+     7
+    ],
+    "etapes": [
+     {
+      "pos": "1",
+      "nom": "Platine, montée"
+     },
+     {
+      "pos": "2",
+      "nom": "Pignon coulant"
+     },
+     {
+      "pos": "3",
+      "nom": "Pignon de remontoir"
+     },
+     {
+      "pos": "4",
+      "nom": "Tige de remontoir"
+     },
+     {
+      "pos": "5",
+      "nom": "Commande du correcteur de quantième"
+     },
+     {
+      "pos": "6",
+      "nom": "Tirette"
+     },
+     {
+      "pos": "7",
+      "nom": "Bascule de correcteur"
+     },
+     {
+      "pos": "8",
+      "nom": "Sautoir de tirette"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis pour sautoir tirette)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     8,
+     9
+    ],
+    "etapes": [
+     {
+      "pos": "9",
+      "nom": "Roue d’échappement"
+     },
+     {
+      "pos": "10",
+      "nom": "Roue intermédiaire"
+     },
+     {
+      "pos": "11",
+      "nom": "Roue moyenne",
+      "couche": "rouage"
+     },
+     {
+      "pos": "12",
+      "nom": "Roue de seconde"
+     },
+     {
+      "pos": "13",
+      "nom": "Pont de rouage, empierré"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (2x, Vis pour pont de rouage)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     10,
+     11
+    ],
+    "etapes": [
+     {
+      "pos": "14",
+      "nom": "Barillet complet",
+      "couche": "barillet"
+     },
+     {
+      "pos": "15",
+      "nom": "Levier stop"
+     },
+     {
+      "pos": "16",
+      "nom": "Pont de barillet, empierré",
+      "couche": "ponts"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (3x, Vis pour pont de barillet)"
+     },
+     {
+      "pos": "17",
+      "nom": "Cliquet"
+     },
+     {
+      "pos": "18",
+      "nom": "Ressort de cliquet"
+     },
+     {
+      "pos": "19",
+      "nom": "Bague de roue de couronne"
+     },
+     {
+      "pos": "20",
+      "nom": "Roue de couronne"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis à tête cylindrique (1x, Vis pour roue de couronne)"
+     },
+     {
+      "pos": "21",
+      "nom": "Rochet"
+     },
+     {
+      "pos": "903",
+      "nom": "Vis à tête cylindrique (1x, Vis pour rochet)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     12,
+     13
+    ],
+    "etapes": [
+     {
+      "pos": "22",
+      "nom": "Ancre de chronomètre",
+      "couche": "echappement"
+     },
+     {
+      "pos": "23",
+      "nom": "Pont d’ancre, empierré"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (2x, Vis pour pont d’ancre)"
+     },
+     {
+      "pos": "24",
+      "nom": "Balancier réglé, avec piton, normalisé"
+     },
+     {
+      "pos": "25",
+      "nom": "Pont de balancier, monté",
+      "couche": "balancier"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (1x, Vis pour pont d’ancre)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du rouage",
+    "pages": [
+     14,
+     15
+    ],
+    "etapes": [
+     {
+      "pos": "26",
+      "nom": "Renvoi"
+     },
+     {
+      "pos": "27",
+      "nom": "Chaussée avec roue entraîneuse"
+     },
+     {
+      "pos": "28",
+      "nom": "Roue de minuterie",
+      "couche": "minuterie"
+     },
+     {
+      "pos": "29",
+      "nom": "Roue des heures, montée"
+     },
+     {
+      "pos": "30",
+      "nom": "Pont de rouage de minuterie"
+     },
+     {
+      "pos": "904",
+      "nom": "Vis à tête cylindrique portée (1x, Vis pour pont de rouage de minuterie)"
+     },
+     {
+      "pos": "31",
+      "nom": "Clavette"
+     },
+     {
+      "pos": "32",
+      "nom": "Support de cadran"
+     }
+    ]
+   }
+  ],
+  "document": "Communication technique 2801-2",
+  "editeur": "ETA SA",
+  "edition": "CT 2801-2 FDE 481538, version 15 du 12.12.2017",
+  "url": "https://portal.eta.ch/fr/technicaldocuments/index/pdf/id/1626/"
+ },
+ "cal-eta-2804-2": {
+  "langue": "esi",
+  "groupes": [
+   {
+    "titre": "Assembling of the handsetting mechanism",
+    "pages": [
+     8,
+     9
+    ],
+    "etapes": [
+     {
+      "pos": "1",
+      "nom": "Main plate, assembled"
+     },
+     {
+      "pos": "2",
+      "nom": "Sliding pinion"
+     },
+     {
+      "pos": "3",
+      "nom": "Winding pinion"
+     },
+     {
+      "pos": "4",
+      "nom": "Winding stem"
+     },
+     {
+      "pos": "5",
+      "nom": "Corrector lever"
+     },
+     {
+      "pos": "6",
+      "nom": "Setting lever"
+     },
+     {
+      "pos": "7",
+      "nom": "Corrector yoke"
+     },
+     {
+      "pos": "8",
+      "nom": "Setting lever jumper"
+     },
+     {
+      "pos": "900",
+      "nom": "Countersunk head screw (1x, Screw for setting lever jumper)"
+     }
+    ]
+   },
+   {
+    "titre": "Assembling of the basic movement",
+    "pages": [
+     10,
+     11
+    ],
+    "etapes": [
+     {
+      "pos": "9",
+      "nom": "Escape wheel"
+     },
+     {
+      "pos": "10",
+      "nom": "Intermediate wheel, assembled"
+     },
+     {
+      "pos": "11",
+      "nom": "Third wheel",
+      "couche": "rouage"
+     },
+     {
+      "pos": "12",
+      "nom": "Second wheel"
+     },
+     {
+      "pos": "13",
+      "nom": "Train wheel bridge, jewelled"
+     },
+     {
+      "pos": "901",
+      "nom": "Countersunk head screw (2x, Screw for train wheel bridge)"
+     }
+    ]
+   },
+   {
+    "titre": "Assembling of the basic movement",
+    "pages": [
+     12,
+     13
+    ],
+    "etapes": [
+     {
+      "pos": "14",
+      "nom": "Movement barrel complete",
+      "couche": "barillet"
+     },
+     {
+      "pos": "15",
+      "nom": "Stop lever"
+     },
+     {
+      "pos": "16",
+      "nom": "Barrel bridge",
+      "couche": "ponts"
+     },
+     {
+      "pos": "901",
+      "nom": "Countersunk head screw (3x, Screw for barrel bridge)"
+     },
+     {
+      "pos": "17",
+      "nom": "Click"
+     },
+     {
+      "pos": "18",
+      "nom": "Click spring"
+     },
+     {
+      "pos": "19",
+      "nom": "Crown wheel ring"
+     },
+     {
+      "pos": "20",
+      "nom": "Crown wheel"
+     },
+     {
+      "pos": "902",
+      "nom": "Cylindrical head screw (1x, Screw for crown wheel)"
+     },
+     {
+      "pos": "21",
+      "nom": "Ratchet wheel"
+     },
+     {
+      "pos": "903",
+      "nom": "Cylindrical head screw (1x, Screw for ratchet wheel)"
+     }
+    ]
+   },
+   {
+    "titre": "Assembling of the basic movement",
+    "pages": [
+     14,
+     15
+    ],
+    "etapes": [
+     {
+      "pos": "22",
+      "nom": "Pallet fork, normalized",
+      "couche": "echappement"
+     },
+     {
+      "pos": "23",
+      "nom": "Pallet bridge, jewelled"
+     },
+     {
+      "pos": "901",
+      "nom": "Countersunk head screw (2x, Screw for Pallet bridge)"
+     },
+     {
+      "pos": "24",
+      "nom": "Timed balance regulated, with stud, standardized"
+     },
+     {
+      "pos": "25",
+      "nom": "Balance bridge, assembled",
+      "couche": "balancier"
+     },
+     {
+      "pos": "901",
+      "nom": "Countersunk head screw (1x, Screw for balance bridge)"
+     }
+    ]
+   },
+   {
+    "titre": "Assembling of the wheel train",
+    "pages": [
+     16,
+     17
+    ],
+    "etapes": [
+     {
+      "pos": "26",
+      "nom": "Setting wheel"
+     },
+     {
+      "pos": "27",
+      "nom": "Cannon pinion with driving wheel"
+     },
+     {
+      "pos": "28",
+      "nom": "Minute wheel",
+      "couche": "minuterie"
+     },
+     {
+      "pos": "29",
+      "nom": "Date corrector, montiert"
+     },
+     {
+      "pos": "30",
+      "nom": "Date indicator",
+      "couche": "quantieme"
+     },
+     {
+      "pos": "31",
+      "nom": "Hour wheel, assembled"
+     },
+     {
+      "pos": "32",
+      "nom": "Date indicator driving wheel",
+      "couche": "quantieme"
+     },
+     {
+      "pos": "33",
+      "nom": "Minute train bridge"
+     },
+     {
+      "pos": "904",
+      "nom": "Cylindrical head screw shouldered (1x, Screw for Minute train bridge)"
+     },
+     {
+      "pos": "34",
+      "nom": "Date jumper"
+     },
+     {
+      "pos": "35",
+      "nom": "Date jumper maintaining plate, assembled"
+     },
+     {
+      "pos": "900",
+      "nom": "Countersunk head screw (1x)"
+     },
+     {
+      "pos": "36",
+      "nom": "Dial support"
+     },
+     {
+      "pos": "37",
+      "nom": "Key–bolt"
+     }
+    ]
+   }
+  ],
+  "document": "Communication technique 2804-2",
+  "editeur": "ETA SA",
+  "edition": "CT 2804-2 ESI 481799, version 16 du 12.12.2017",
+  "url": "https://portal.eta.ch/technicaldocuments/index/pdf/id/1886/"
+ },
+ "cal-eta-2824-2": {
+  "langue": "fde",
+  "groupes": [
+   {
+    "titre": "Montage du mécanisme de mise à l’heure",
+    "pages": [
+     8,
+     9
+    ],
+    "etapes": [
+     {
+      "pos": "1",
+      "nom": "Platine, montée"
+     },
+     {
+      "pos": "2",
+      "nom": "Pignon coulant"
+     },
+     {
+      "pos": "3",
+      "nom": "Pignon de remontoir"
+     },
+     {
+      "pos": "4",
+      "nom": "Tige de remontoir"
+     },
+     {
+      "pos": "5",
+      "nom": "Levier de correcteur"
+     },
+     {
+      "pos": "6",
+      "nom": "Tirette, montée"
+     },
+     {
+      "pos": "7",
+      "nom": "Bascule de pignon coulant"
+     },
+     {
+      "pos": "8",
+      "nom": "Sautoir de tirette"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis pour sautoir tirette)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     10,
+     11
+    ],
+    "etapes": [
+     {
+      "pos": "9",
+      "nom": "Roue d’échappement"
+     },
+     {
+      "pos": "10",
+      "nom": "Roue intermédiaire, montée"
+     },
+     {
+      "pos": "11",
+      "nom": "Roue moyenne",
+      "couche": "rouage"
+     },
+     {
+      "pos": "12",
+      "nom": "Roue de seconde"
+     },
+     {
+      "pos": "13",
+      "nom": "Pont de rouage, empierré"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (2x, Vis pour pont de rouage)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     12,
+     13
+    ],
+    "etapes": [
+     {
+      "pos": "14",
+      "nom": "Barillet complet de mouvement",
+      "couche": "barillet"
+     },
+     {
+      "pos": "15",
+      "nom": "Levier stop"
+     },
+     {
+      "pos": "16",
+      "nom": "Pont de barillet",
+      "couche": "ponts"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (3x, Vis pour pont de barillet)"
+     },
+     {
+      "pos": "17",
+      "nom": "Cliquet"
+     },
+     {
+      "pos": "18",
+      "nom": "Ressort de cliquet"
+     },
+     {
+      "pos": "19",
+      "nom": "Roue de couronne"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis à tête cylindrique avec collerette (1x, Vis pour roue de couronne)"
+     },
+     {
+      "pos": "20",
+      "nom": "Rochet"
+     },
+     {
+      "pos": "903",
+      "nom": "Vis à tête cylindrique (1x, Vis pour rochet)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     14,
+     15
+    ],
+    "etapes": [
+     {
+      "pos": "21",
+      "nom": "Ancre",
+      "couche": "echappement"
+     },
+     {
+      "pos": "22",
+      "nom": "Pont d’ancre, empierré"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (2x, Vis pour pont d’ancre)"
+     },
+     {
+      "pos": "23",
+      "nom": "Balancier réglé, avec piton, normalisé"
+     },
+     {
+      "pos": "24",
+      "nom": "Pont de balancier, monté",
+      "couche": "balancier"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (1x, Vis pour pont de balancier)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme automatique",
+    "pages": [
+     16,
+     17
+    ],
+    "etapes": [
+     {
+      "pos": "25",
+      "nom": "Bâti du dispositif automatique, empierré",
+      "couche": "automatique"
+     },
+     {
+      "pos": "26",
+      "nom": "Roue entraîneuse de rochet"
+     },
+     {
+      "pos": "27",
+      "nom": "Roue auxiliaire d’inversion"
+     },
+     {
+      "pos": "28",
+      "nom": "Roue d’inversion"
+     },
+     {
+      "pos": "29",
+      "nom": "Roue de réduction, montée"
+     },
+     {
+      "pos": "30",
+      "nom": "Pont inférieur du dispositif automatique, empierré"
+     },
+     {
+      "pos": "905",
+      "nom": "Vis à tête conique (1x, Vis pour pont inférieur du dis positif automatique)"
+     },
+     {
+      "pos": "904",
+      "nom": "Vis à tête conique (2x, Vis pour bâti du dispositif automatique)"
+     },
+     {
+      "pos": "31",
+      "nom": "Masse oscillante, montée",
+      "couche": "rotor"
+     },
+     {
+      "pos": "906",
+      "nom": "Vis à tête cylindrique avec collerette (1x, Vis pour masse oscillante)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du rouage",
+    "pages": [
+     18,
+     19
+    ],
+    "etapes": [
+     {
+      "pos": "32",
+      "nom": "Renvoi"
+     },
+     {
+      "pos": "33",
+      "nom": "Chaussée avec roue entraîneuse"
+     },
+     {
+      "pos": "34",
+      "nom": "Roue de minuterie",
+      "couche": "minuterie"
+     },
+     {
+      "pos": "35",
+      "nom": "Correcteur de quantième, monté"
+     },
+     {
+      "pos": "36",
+      "nom": "Indicateur de quantième",
+      "couche": "quantieme"
+     },
+     {
+      "pos": "37",
+      "nom": "Roue des heures, montée"
+     },
+     {
+      "pos": "38",
+      "nom": "Roue entraîneuse de l’indicateur de quantième"
+     },
+     {
+      "pos": "39",
+      "nom": "Pont de rouage de minuterie"
+     },
+     {
+      "pos": "907",
+      "nom": "Vis à portée (1x, Vis pour pont de rouage de minuterie)"
+     },
+     {
+      "pos": "40",
+      "nom": "Sautoir de quantième"
+     },
+     {
+      "pos": "41",
+      "nom": "Plaque de maintien du sautoir de quantième, montée"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis pour plaque de maintien du sautoir de quantième)"
+     },
+     {
+      "pos": "42",
+      "nom": "Support de cadran"
+     },
+     {
+      "pos": "43",
+      "nom": "Clavette"
+     }
+    ]
+   }
+  ],
+  "document": "Communication technique 2824-2",
+  "editeur": "ETA SA",
+  "edition": "CT 2824-2 FDE 481688, version 25 du 06.10.2022",
+  "url": "https://portal.eta.ch/fr/technicaldocuments/index/pdf/id/1883/"
+ },
+ "cal-eta-2826-2": {
+  "langue": "fde",
+  "groupes": [
+   {
+    "titre": "Montage du mécanisme de mise à l’heure",
+    "pages": [
+     8,
+     9
+    ],
+    "etapes": [
+     {
+      "pos": "1",
+      "nom": "Platine, montée"
+     },
+     {
+      "pos": "2",
+      "nom": "Pignon coulant"
+     },
+     {
+      "pos": "3",
+      "nom": "Pignon de remontoir"
+     },
+     {
+      "pos": "4",
+      "nom": "Tige de remontoir"
+     },
+     {
+      "pos": "5",
+      "nom": "Levier de correcteur"
+     },
+     {
+      "pos": "6",
+      "nom": "Tirette"
+     },
+     {
+      "pos": "7",
+      "nom": "Bascule de correcteur"
+     },
+     {
+      "pos": "8",
+      "nom": "Sautoir de tirette, 3 fonctions"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis de sautoir tirette)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     10,
+     11
+    ],
+    "etapes": [
+     {
+      "pos": "9",
+      "nom": "Roue d’échappement"
+     },
+     {
+      "pos": "10",
+      "nom": "Roue intermédiaire, montée"
+     },
+     {
+      "pos": "11",
+      "nom": "Roue moyenne",
+      "couche": "rouage"
+     },
+     {
+      "pos": "12",
+      "nom": "Roue de seconde"
+     },
+     {
+      "pos": "13",
+      "nom": "Pont de rouage, empierré"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (2x, Vis de pont de rouage)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     12,
+     13
+    ],
+    "etapes": [
+     {
+      "pos": "14",
+      "nom": "Barillet complet de mouvement",
+      "couche": "barillet"
+     },
+     {
+      "pos": "15",
+      "nom": "Levier stop"
+     },
+     {
+      "pos": "16",
+      "nom": "Pont de barillet, empierré",
+      "couche": "ponts"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (3x, Vis de pont de barillet)"
+     },
+     {
+      "pos": "17",
+      "nom": "Cliquet"
+     },
+     {
+      "pos": "18",
+      "nom": "Ressort de cliquet"
+     },
+     {
+      "pos": "19",
+      "nom": "Roue de couronne"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis collerette (1x, Vis de roue de couronne)"
+     },
+     {
+      "pos": "20",
+      "nom": "Rochet"
+     },
+     {
+      "pos": "903",
+      "nom": "Vis à tête cylindrique (1x, Vis de rochet)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     14,
+     15
+    ],
+    "etapes": [
+     {
+      "pos": "21",
+      "nom": "Ancre, normalisée",
+      "couche": "echappement"
+     },
+     {
+      "pos": "22",
+      "nom": "Pont d’ancre, empierré"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (2x, Vis de pont d’ancre)"
+     },
+     {
+      "pos": "23",
+      "nom": "Balancier réglé, avec piton, normalisé"
+     },
+     {
+      "pos": "24",
+      "nom": "Pont de balancier, monté, avec Nivachoc",
+      "couche": "balancier"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (1x, Vis de pont de balancier)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme automatique",
+    "pages": [
+     16,
+     17
+    ],
+    "etapes": [
+     {
+      "pos": "25",
+      "nom": "Bâti du dispositif automatique, empierré",
+      "couche": "automatique"
+     },
+     {
+      "pos": "26",
+      "nom": "Roue entraîneuse de rochet"
+     },
+     {
+      "pos": "27",
+      "nom": "Roue auxiliaire d'inversion pour 17 & 25 rubis"
+     },
+     {
+      "pos": "28",
+      "nom": "Roue d’inversion"
+     },
+     {
+      "pos": "29",
+      "nom": "Roue de réduction, montée"
+     },
+     {
+      "pos": "30",
+      "nom": "Pont inférieur du dispositif automatique, empierré"
+     },
+     {
+      "pos": "904",
+      "nom": "Vis collerette (1x, Vis de bâti du dispositif auto matique)"
+     },
+     {
+      "pos": "905",
+      "nom": "Vis à tête conique (2x, Vis de pont inférieur du dispo sitif automatique)"
+     },
+     {
+      "pos": "31",
+      "nom": "Masse oscillante, montée",
+      "couche": "rotor"
+     },
+     {
+      "pos": "906",
+      "nom": "Vis à tête conique (1x, Vis pour masse oscillante)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du rouage",
+    "pages": [
+     18,
+     19
+    ],
+    "etapes": [
+     {
+      "pos": "32",
+      "nom": "Renvoi"
+     },
+     {
+      "pos": "33",
+      "nom": "Chaussée avec roue entraîneuse H8"
+     },
+     {
+      "pos": "34",
+      "nom": "Roue de minuterie",
+      "couche": "minuterie"
+     },
+     {
+      "pos": "35",
+      "nom": "Pont de rouage de minuterie"
+     },
+     {
+      "pos": "907",
+      "nom": "Vis tête portée (1x, Vis de pont de rouage de mi nuterie)"
+     },
+     {
+      "pos": "36",
+      "nom": "Renvoi de correcteur No 1"
+     },
+     {
+      "pos": "37",
+      "nom": "Renvoi de correcteur No 2"
+     },
+     {
+      "pos": "38",
+      "nom": "Roue des heures, montée"
+     },
+     {
+      "pos": "39",
+      "nom": "Planche du mécanisme d’affichage, monté"
+     },
+     {
+      "pos": "909",
+      "nom": "Vis à tête cylindrique (3x, Vis de planche du mécanisme d’affichage)"
+     },
+     {
+      "pos": "40",
+      "nom": "Roue entraîneuse de l’indicateur de quantième"
+     },
+     {
+      "pos": "41",
+      "nom": "Sautoir de quantième"
+     },
+     {
+      "pos": "908",
+      "nom": "Vis à tête conique (1x, Vis de sautoir de quantième)"
+     },
+     {
+      "pos": "42",
+      "nom": "Jeu indicateur quantième inférieur + supérieur 3H suspendu dans l'axe"
+     },
+     {
+      "pos": "43",
+      "nom": "Plaque de maintien de l'indicateur de quantième"
+     },
+     {
+      "pos": "908",
+      "nom": "Vis à tête conique (3x, Vis de plaque de maintien de l'indicateur de quantième)"
+     }
+    ]
+   }
+  ],
+  "document": "Communication technique 2826-2",
+  "editeur": "ETA SA",
+  "edition": "CT 2826-2 FDE 458184, version 06 du 07.03.2019",
+  "url": "https://portal.eta.ch/fr/technicaldocuments/index/pdf/id/1802/"
+ },
+ "cal-eta-2834-2": {
+  "langue": "fde",
+  "groupes": [
+   {
+    "titre": "Montage du mécanisme de mise à l’heure",
+    "pages": [
+     8,
+     9
+    ],
+    "etapes": [
+     {
+      "pos": "1",
+      "nom": "Platine, montée"
+     },
+     {
+      "pos": "2",
+      "nom": "Pignon coulant"
+     },
+     {
+      "pos": "3",
+      "nom": "Pignon de remontoir"
+     },
+     {
+      "pos": "4",
+      "nom": "Tige de remontoir"
+     },
+     {
+      "pos": "5",
+      "nom": "Levier de correcteur"
+     },
+     {
+      "pos": "6",
+      "nom": "Tirette"
+     },
+     {
+      "pos": "7",
+      "nom": "Bascule de pignon coulant"
+     },
+     {
+      "pos": "8",
+      "nom": "Sautoir de tirette"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis pour sautoir de tirette)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     10,
+     11
+    ],
+    "etapes": [
+     {
+      "pos": "9",
+      "nom": "Roue d’échappement"
+     },
+     {
+      "pos": "10",
+      "nom": "Roue intermédiaire, montée"
+     },
+     {
+      "pos": "11",
+      "nom": "Roue moyenne",
+      "couche": "rouage"
+     },
+     {
+      "pos": "12",
+      "nom": "Roue de seconde"
+     },
+     {
+      "pos": "13",
+      "nom": "Pont de rouage, empierré"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (2x, Vis pour pont de rouage)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     12,
+     13
+    ],
+    "etapes": [
+     {
+      "pos": "14",
+      "nom": "Barillet complet de mouvement",
+      "couche": "barillet"
+     },
+     {
+      "pos": "15",
+      "nom": "Levier stop"
+     },
+     {
+      "pos": "16",
+      "nom": "Pont de barillet, empierré",
+      "couche": "ponts"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (3x, Vis pour pont de barillet)"
+     },
+     {
+      "pos": "17",
+      "nom": "Cliquet"
+     },
+     {
+      "pos": "18",
+      "nom": "Ressort de cliquet"
+     },
+     {
+      "pos": "19",
+      "nom": "Roue de couronne"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis tête cylindrique collerette nicklée (1x, Vis pour roue de couronne)"
+     },
+     {
+      "pos": "20",
+      "nom": "Rochet"
+     },
+     {
+      "pos": "903",
+      "nom": "Vis à tête cylindrique (1x, Vis pour rochet)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     14,
+     15
+    ],
+    "etapes": [
+     {
+      "pos": "21",
+      "nom": "Ancre normalisée",
+      "couche": "echappement"
+     },
+     {
+      "pos": "22",
+      "nom": "Pont d’ancre, empierr"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (2x, Vis pour pont d’ancre)"
+     },
+     {
+      "pos": "23",
+      "nom": "Balancier réglé, avec piton, normalisé"
+     },
+     {
+      "pos": "24",
+      "nom": "Pont de balancier, monté",
+      "couche": "balancier"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (1x, Vis pour pont de balancier)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme automatique",
+    "pages": [
+     16,
+     17
+    ],
+    "etapes": [
+     {
+      "pos": "25",
+      "nom": "Bâti du dispositif automatique, empierré",
+      "couche": "automatique"
+     },
+     {
+      "pos": "26",
+      "nom": "Roue entraîneuse de rochet"
+     },
+     {
+      "pos": "27",
+      "nom": "Roue auxiliaire d’inversion"
+     },
+     {
+      "pos": "28",
+      "nom": "Roue d’inversion exécution 21 et 25 rubis"
+     },
+     {
+      "pos": "29",
+      "nom": "Roue de réduction"
+     },
+     {
+      "pos": "30",
+      "nom": "Pont inférieur du dispositif automatique, empierré"
+     },
+     {
+      "pos": "904",
+      "nom": "Vis à tête conique (1x, Vis pour pont inférieur du dispositif automatique)"
+     },
+     {
+      "pos": "905",
+      "nom": "Vis à tête conique (2x, Vis pour bâti du dispositif automatique)"
+     },
+     {
+      "pos": "31",
+      "nom": "Masse oscillante, montée",
+      "couche": "rotor"
+     },
+     {
+      "pos": "906",
+      "nom": "Vis collerette (1x, Vis pour masse oscillante)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du module rouage",
+    "pages": [
+     18,
+     19
+    ],
+    "etapes": [
+     {
+      "pos": "32",
+      "nom": "Ressort de bascule"
+     },
+     {
+      "pos": "33",
+      "nom": "Bascule de déclenchement de quantième"
+     },
+     {
+      "pos": "34",
+      "nom": "Plaque de maintien de bascule de déclenchement"
+     },
+     {
+      "pos": "35",
+      "nom": "Roue entraîneuse de l’indicateur de quantième, montée"
+     },
+     {
+      "pos": "36",
+      "nom": "Renvoi"
+     },
+     {
+      "pos": "37",
+      "nom": "Correcteur de quantième, monté"
+     },
+     {
+      "pos": "38",
+      "nom": "Chaussée avec roue entraîneuse"
+     },
+     {
+      "pos": "39",
+      "nom": "Roue de minuterie",
+      "couche": "minuterie"
+     },
+     {
+      "pos": "40",
+      "nom": "Roue des heures"
+     },
+     {
+      "pos": "41",
+      "nom": "Roue intermédiaire de quantième"
+     },
+     {
+      "pos": "42",
+      "nom": "Pont de rouage de minuterie"
+     },
+     {
+      "pos": "907",
+      "nom": "Vis à tête cylindrique avec collerette (1x, Vis pour pont de rouage de minuterie)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme de calendrier",
+    "pages": [
+     20,
+     21
+    ],
+    "etapes": [
+     {
+      "pos": "43",
+      "nom": "Jeu indicateur quantième + jour"
+     },
+     {
+      "pos": "44",
+      "nom": "Correcteur des jours, monté"
+     },
+     {
+      "pos": "908",
+      "nom": "Vis à portée (1x, Vis pour correcteur des jours)"
+     },
+     {
+      "pos": "45",
+      "nom": "Sautoir double"
+     },
+     {
+      "pos": "46",
+      "nom": "Plaque de maintien du sautoir de quantième"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis pour plaque de maintien maintien du sautoir de quantième)"
+     },
+     {
+      "pos": "47",
+      "nom": "Cercle d’agrandissement"
+     },
+     {
+      "pos": "48",
+      "nom": "Jeu indicateur quantième + jour"
+     },
+     {
+      "pos": "49",
+      "nom": "Clavette de l’indicateur du jour"
+     }
+    ]
+   }
+  ],
+  "document": "Communication technique 2834-2",
+  "editeur": "ETA SA",
+  "edition": "CT 2834-2 FDE 481857, version 15 du 11.01.2018",
+  "url": "https://portal.eta.ch/fr/technicaldocuments/index/pdf/id/1881/"
+ },
+ "cal-eta-2836-2": {
+  "langue": "fde",
+  "groupes": [
+   {
+    "titre": "Montage du mécanisme de mise à l’heure",
+    "pages": [
+     8,
+     9
+    ],
+    "etapes": [
+     {
+      "pos": "1",
+      "nom": "Platine, montée"
+     },
+     {
+      "pos": "2",
+      "nom": "Pignon coulant"
+     },
+     {
+      "pos": "3",
+      "nom": "Pignon de remontoir"
+     },
+     {
+      "pos": "4",
+      "nom": "Tige de remontoir"
+     },
+     {
+      "pos": "5",
+      "nom": "Levier de correcteur"
+     },
+     {
+      "pos": "6",
+      "nom": "Tirette"
+     },
+     {
+      "pos": "7",
+      "nom": "Bascule de correcteur"
+     },
+     {
+      "pos": "8",
+      "nom": "Sautoir de tirette"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis de sautoir de tirette)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     10,
+     11
+    ],
+    "etapes": [
+     {
+      "pos": "9",
+      "nom": "Roue d’échappement"
+     },
+     {
+      "pos": "10",
+      "nom": "Roue intermédiaire"
+     },
+     {
+      "pos": "11",
+      "nom": "Roue moyenne",
+      "couche": "rouage"
+     },
+     {
+      "pos": "12",
+      "nom": "Roue de seconde"
+     },
+     {
+      "pos": "13",
+      "nom": "Pont de rouage, empierré"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (2x, Vis de pont de rouage)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     12,
+     13
+    ],
+    "etapes": [
+     {
+      "pos": "14",
+      "nom": "Barillet complet de mouvement",
+      "couche": "barillet"
+     },
+     {
+      "pos": "15",
+      "nom": "Levier stop"
+     },
+     {
+      "pos": "16",
+      "nom": "Pont de barillet, empierré",
+      "couche": "ponts"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (3x, Vis de pont de barillet)"
+     },
+     {
+      "pos": "17",
+      "nom": "Cliquet"
+     },
+     {
+      "pos": "18",
+      "nom": "Ressort de cliquet"
+     },
+     {
+      "pos": "19",
+      "nom": "Roue de couronne"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis collerette (1x, Vis de roue de couronne)"
+     },
+     {
+      "pos": "20",
+      "nom": "Rochet"
+     },
+     {
+      "pos": "903",
+      "nom": "Vis à tête cylindrique (1x, Vis de rochet)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     14,
+     15
+    ],
+    "etapes": [
+     {
+      "pos": "21",
+      "nom": "Ancre",
+      "couche": "echappement"
+     },
+     {
+      "pos": "22",
+      "nom": "Pont d’ancre, empierré"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (2x, Vis de pont d’ancre)"
+     },
+     {
+      "pos": "23",
+      "nom": "Balancier réglé, avec piton, normalisé"
+     },
+     {
+      "pos": "24",
+      "nom": "Pont de balancier, monté",
+      "couche": "balancier"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête conique (1x, Vis de pont de balancier)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme automatique",
+    "pages": [
+     16,
+     17
+    ],
+    "etapes": [
+     {
+      "pos": "25",
+      "nom": "Bâti du dispositif automatique",
+      "couche": "automatique"
+     },
+     {
+      "pos": "26",
+      "nom": "Roue entraîneuse de rochet"
+     },
+     {
+      "pos": "27",
+      "nom": "Roue auxiliaire d’inversion"
+     },
+     {
+      "pos": "28",
+      "nom": "Roue d’inversion"
+     },
+     {
+      "pos": "29",
+      "nom": "Roue de réduction"
+     },
+     {
+      "pos": "30",
+      "nom": "Pont inférieur du dispositif automatique, empierré"
+     },
+     {
+      "pos": "904",
+      "nom": "Vis à tête conique (1x, Vis de pont inférieur du dispositif automatique)"
+     },
+     {
+      "pos": "905",
+      "nom": "Vis à tête conique (2x, Vis de bâti du dispositif auto matique)"
+     },
+     {
+      "pos": "31",
+      "nom": "Masse oscillante, montée",
+      "couche": "rotor"
+     },
+     {
+      "pos": "906",
+      "nom": "Vis collerette (1x, Vis pour masse oscillante)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du module rouage",
+    "pages": [
+     18,
+     19
+    ],
+    "etapes": [
+     {
+      "pos": "32",
+      "nom": "Ressort de bascule"
+     },
+     {
+      "pos": "33",
+      "nom": "Bascule de déclenchement de quantième"
+     },
+     {
+      "pos": "34",
+      "nom": "Plaque de maintien de bascule de déclenchement"
+     },
+     {
+      "pos": "35",
+      "nom": "Roue entraîneuse de l’indicateur de quantième, montée"
+     },
+     {
+      "pos": "36",
+      "nom": "Renvoi"
+     },
+     {
+      "pos": "37",
+      "nom": "Correcteur double, monté"
+     },
+     {
+      "pos": "38",
+      "nom": "Chaussée avec roue entraîneuse"
+     },
+     {
+      "pos": "39",
+      "nom": "Roue de minuterie",
+      "couche": "minuterie"
+     },
+     {
+      "pos": "40",
+      "nom": "Roue des heures"
+     },
+     {
+      "pos": "41",
+      "nom": "Roue intermédiaire de quantième"
+     },
+     {
+      "pos": "42",
+      "nom": "Pont de rouage de minuterie"
+     },
+     {
+      "pos": "907",
+      "nom": "Vis à portée (1x, Vis de pont de rouage de minuterie)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme de calendrier",
+    "pages": [
+     20,
+     21
+    ],
+    "etapes": [
+     {
+      "pos": "43",
+      "nom": "Jeu indicateur quantième + jour"
+     },
+     {
+      "pos": "44",
+      "nom": "Correcteur des jours, monté"
+     },
+     {
+      "pos": "908",
+      "nom": "Vis à portée (1x, Vis de correcteur des jours)"
+     },
+     {
+      "pos": "45",
+      "nom": "Sautoir double"
+     },
+     {
+      "pos": "46",
+      "nom": "Plaque de maintien du sautoir de quantième"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis de plaque de maintien du sautoir de quantième)"
+     },
+     {
+      "pos": "47",
+      "nom": "Jeu indicateur quantième + jour"
+     },
+     {
+      "pos": "48",
+      "nom": "Clavette de l’indicateur du jour 0.100"
+     },
+     {
+      "pos": "49",
+      "nom": "Support de cadran"
+     }
+    ]
+   }
+  ],
+  "document": "Communication technique 2836-2",
+  "editeur": "ETA SA",
+  "edition": "CT 2836-2 FDE 481924, version 17 du 11.01.2018",
+  "url": "https://portal.eta.ch/fr/technicaldocuments/index/pdf/id/1879/"
+ },
+ "cal-eta-2892-a2": {
+  "langue": "fde",
+  "groupes": [
+   {
+    "titre": "Montage du mécanisme de mise à l’heure",
+    "pages": [
+     8,
+     9
+    ],
+    "etapes": [
+     {
+      "pos": "1",
+      "nom": "Platine, montée"
+     },
+     {
+      "pos": "2",
+      "nom": "Pignon coulant"
+     },
+     {
+      "pos": "3",
+      "nom": "Pignon de remontoir"
+     },
+     {
+      "pos": "4",
+      "nom": "Tige de remontoir"
+     },
+     {
+      "pos": "5",
+      "nom": "Commande correcteur de quantième"
+     },
+     {
+      "pos": "6",
+      "nom": "Tirette"
+     },
+     {
+      "pos": "7",
+      "nom": "Bascule de pignon coulant"
+     },
+     {
+      "pos": "8",
+      "nom": "Sautoir de tirette, 3 fonctions"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis de sautoir tirette)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     10,
+     11
+    ],
+    "etapes": [
+     {
+      "pos": "9",
+      "nom": "Roue d’échappement"
+     },
+     {
+      "pos": "10",
+      "nom": "Roue moyenne",
+      "couche": "rouage"
+     },
+     {
+      "pos": "11",
+      "nom": "Roue de seconde"
+     },
+     {
+      "pos": "12",
+      "nom": "Pont de rouage, empierré"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis collerette (1x, Vis pont de rouage)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     12,
+     13
+    ],
+    "etapes": [
+     {
+      "pos": "13",
+      "nom": "Roue intermédiaire"
+     },
+     {
+      "pos": "14",
+      "nom": "Barillet complet",
+      "couche": "barillet"
+     },
+     {
+      "pos": "15",
+      "nom": "Rochet"
+     },
+     {
+      "pos": "16",
+      "nom": "Pont de barillet, monté",
+      "couche": "ponts"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (3x, Vis de pont barillet)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     14,
+     15
+    ],
+    "etapes": [
+     {
+      "pos": "17",
+      "nom": "Ancre",
+      "couche": "echappement"
+     },
+     {
+      "pos": "18",
+      "nom": "Pont d’ancre, empierré"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis de pont d’ancre)"
+     },
+     {
+      "pos": "19",
+      "nom": "Balancier réglé, avec piton"
+     },
+     {
+      "pos": "20",
+      "nom": "Pont de balancier, montè",
+      "couche": "balancier"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis de pont de balencier)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme automatique",
+    "pages": [
+     16,
+     17
+    ],
+    "etapes": [
+     {
+      "pos": "21",
+      "nom": "Bâti du dispositif automatique, empierré",
+      "couche": "automatique"
+     },
+     {
+      "pos": "22",
+      "nom": "Roue intermédiaire réduction, empierré"
+     },
+     {
+      "pos": "23",
+      "nom": "Roue de réduction"
+     },
+     {
+      "pos": "24",
+      "nom": "Roue d’inversion"
+     },
+     {
+      "pos": "25",
+      "nom": "Inverseur monte"
+     },
+     {
+      "pos": "26",
+      "nom": "Pont inférieur du dispositif automatique, empierré"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis de pont inférieur du dispositif automatique)"
+     },
+     {
+      "pos": "27",
+      "nom": "Inverseur auxiliaire"
+     },
+     {
+      "pos": "28",
+      "nom": "Masse oscillante, montée",
+      "couche": "rotor"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis à tête conique (3x)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme automatique",
+    "pages": [
+     18,
+     19
+    ],
+    "etapes": [
+     {
+      "pos": "29",
+      "nom": "Levier stop"
+     },
+     {
+      "pos": "903",
+      "nom": "Vis à tête conique (3x)"
+     },
+     {
+      "pos": "15",
+      "nom": "Rochet"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme de calendrier",
+    "pages": [
+     20,
+     21
+    ],
+    "etapes": [
+     {
+      "pos": "31",
+      "nom": "Renvoi intermédiaire du correcteur de quantième"
+     },
+     {
+      "pos": "32",
+      "nom": "Correcteur de quantième, monté"
+     },
+     {
+      "pos": "33",
+      "nom": "Chaussée avec roue entraîneuse"
+     },
+     {
+      "pos": "34",
+      "nom": "Roue de minuterie, montee",
+      "couche": "minuterie"
+     },
+     {
+      "pos": "35",
+      "nom": "Pont rouage de minuterie"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis de pont rouage minuterie)"
+     },
+     {
+      "pos": "36",
+      "nom": "Indicateur quantième"
+     },
+     {
+      "pos": "37",
+      "nom": "Roue entraîneuse de l'indicateur de quantième"
+     },
+     {
+      "pos": "38",
+      "nom": "Sautoir de quantième"
+     },
+     {
+      "pos": "39",
+      "nom": "Roue intermédiaire de quantième"
+     },
+     {
+      "pos": "40",
+      "nom": "Plaque de maintien de l'indicateur de quantième"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête conique (1x, Vis pour plaque de maintien de l'indicateur quantiéme)"
+     },
+     {
+      "pos": "41",
+      "nom": "Plaquette supplémentaire de maintien de l'indicateur"
+     },
+     {
+      "pos": "904",
+      "nom": "Vis à tête conique (1x, Vis pour plaquette supplem entaire de maintien de l'indicateur)"
+     },
+     {
+      "pos": "42",
+      "nom": "Roue des heures monte"
+     },
+     {
+      "pos": "43",
+      "nom": "Clavette"
+     }
+    ]
+   }
+  ],
+  "document": "Communication technique 2892A2",
+  "editeur": "ETA SA",
+  "edition": "CT 2892A2 FDE 300054, version 15 du 13.02.2019",
+  "url": "https://portal.eta.ch/fr/technicaldocuments/index/pdf/id/1621/"
+ },
+ "cal-eta-2893-2": {
+  "langue": "esi",
+  "groupes": [
+   {
+    "titre": "Assembling of the basic movement",
+    "pages": [
+     8,
+     9
+    ],
+    "etapes": [
+     {
+      "pos": "1",
+      "nom": "Main plate,assembled"
+     },
+     {
+      "pos": "2",
+      "nom": "Sliding pinion"
+     },
+     {
+      "pos": "3",
+      "nom": "Winding pinion"
+     },
+     {
+      "pos": "4",
+      "nom": "Winding stem"
+     },
+     {
+      "pos": "5",
+      "nom": "Date corrector operating lever"
+     },
+     {
+      "pos": "6",
+      "nom": "Setting lever"
+     },
+     {
+      "pos": "7",
+      "nom": "Yoke"
+     },
+     {
+      "pos": "8",
+      "nom": "Setting lever jumper, 3 functions"
+     },
+     {
+      "pos": "900",
+      "nom": "Countersunk screw (1x, Screw for setting lever jumper)"
+     },
+     {
+      "pos": "9",
+      "nom": "Intermediate wheel"
+     },
+     {
+      "pos": "10",
+      "nom": "Movement barrel complete",
+      "couche": "barillet"
+     },
+     {
+      "pos": "11",
+      "nom": "Ratchet wheel"
+     },
+     {
+      "pos": "12",
+      "nom": "Barrel bridge, assembled",
+      "couche": "ponts"
+     },
+     {
+      "pos": "900",
+      "nom": "Countersunk screw (3x, Screw for barrel bridge)"
+     }
+    ]
+   },
+   {
+    "titre": "Assembling of the basic movement",
+    "pages": [
+     10,
+     11
+    ],
+    "etapes": [
+     {
+      "pos": "13",
+      "nom": "Escape wheel"
+     },
+     {
+      "pos": "14",
+      "nom": "Third wheel",
+      "couche": "rouage"
+     },
+     {
+      "pos": "15",
+      "nom": "Second wheel"
+     },
+     {
+      "pos": "16",
+      "nom": "Train wheel bridge, jewelled"
+     },
+     {
+      "pos": "902",
+      "nom": "Collar screw (1x, Screw for train wheel bridge)"
+     },
+     {
+      "pos": "17",
+      "nom": "Pallet fork",
+      "couche": "echappement"
+     },
+     {
+      "pos": "18",
+      "nom": "Pallet bridge, jewelled"
+     },
+     {
+      "pos": "900",
+      "nom": "Countersunk screw (1x, Screw for pallet bridge)"
+     },
+     {
+      "pos": "19",
+      "nom": "Timed balance regulated, with stud"
+     },
+     {
+      "pos": "900",
+      "nom": "Countersunk screw (1x, Screw for pallet bridge)"
+     },
+     {
+      "pos": "20",
+      "nom": "Balance bridge, assembled",
+      "couche": "balancier"
+     },
+     {
+      "pos": "900",
+      "nom": "Countersunk screw (1x, Screw for balance bridge)"
+     }
+    ]
+   },
+   {
+    "titre": "Assembling of the self-winding mechanism",
+    "pages": [
+     12,
+     13
+    ],
+    "etapes": [
+     {
+      "pos": "21",
+      "nom": "Automatic device framework",
+      "couche": "automatique"
+     },
+     {
+      "pos": "22",
+      "nom": "Intermediate reduction wheel with jewel"
+     },
+     {
+      "pos": "23",
+      "nom": "Reduction wheel"
+     },
+     {
+      "pos": "24",
+      "nom": "Reversing wheel"
+     },
+     {
+      "pos": "25",
+      "nom": "Reverser"
+     },
+     {
+      "pos": "26",
+      "nom": "Automatic device lower bridge, jewelled"
+     },
+     {
+      "pos": "900",
+      "nom": "Countersunk screw (1x, Screw for automatic device lower bridge)"
+     },
+     {
+      "pos": "27",
+      "nom": "Auxiliary reverser, assembled"
+     },
+     {
+      "pos": "28",
+      "nom": "Oscillating weight, assembled",
+      "couche": "rotor"
+     },
+     {
+      "pos": "903",
+      "nom": "Countersunk screw (3x)"
+     }
+    ]
+   },
+   {
+    "titre": "Assembling of the self-winding mechanism",
+    "pages": [
+     14,
+     15
+    ],
+    "etapes": [
+     {
+      "pos": "29",
+      "nom": "Stop lever"
+     },
+     {
+      "pos": "901",
+      "nom": "Countersunk screw (3x)"
+     }
+    ]
+   },
+   {
+    "titre": "Assembling of date and 24 hour hand mechanism",
+    "pages": [
+     16,
+     17
+    ],
+    "etapes": [
+     {
+      "pos": "30",
+      "nom": "Setting wheel"
+     },
+     {
+      "pos": "31",
+      "nom": "Date corrector intermediate setting wheel"
+     },
+     {
+      "pos": "32",
+      "nom": "Double corrector, assembled"
+     },
+     {
+      "pos": "33",
+      "nom": "Cannon pinion with driving wheel"
+     },
+     {
+      "pos": "34",
+      "nom": "Minute wheel, assembled",
+      "couche": "minuterie"
+     },
+     {
+      "pos": "35",
+      "nom": "Minute train bridge"
+     },
+     {
+      "pos": "900",
+      "nom": "Countersunk screw (1x, Screw for minute train bridge)"
+     },
+     {
+      "pos": "905",
+      "nom": "Cylindrical head screw (1x, Screw for minute train bridge)"
+     },
+     {
+      "pos": "36",
+      "nom": "Date indicator driving wheel",
+      "couche": "quantieme"
+     },
+     {
+      "pos": "37",
+      "nom": "Date indicator",
+      "couche": "quantieme"
+     },
+     {
+      "pos": "38",
+      "nom": "Date jumper"
+     },
+     {
+      "pos": "39",
+      "nom": "Intermediate date wheel"
+     },
+     {
+      "pos": "40",
+      "nom": "Date indicator maintaining plate",
+      "couche": "quantieme"
+     },
+     {
+      "pos": "900",
+      "nom": "Countersunk screw (1x, Screw for date indicator main taining plate)"
+     },
+     {
+      "pos": "41",
+      "nom": "Additional indicator maintaining small plate"
+     },
+     {
+      "pos": "904",
+      "nom": "Countersunk screw (1x, Screw for additional indicator maintaining small plate)"
+     },
+     {
+      "pos": "42",
+      "nom": "Hour wheel, assembled"
+     },
+     {
+      "pos": "43",
+      "nom": "Universal hour indicator, assembled"
+     },
+     {
+      "pos": "44",
+      "nom": "Corrector setting wheel, assembled"
+     },
+     {
+      "pos": "906",
+      "nom": "Collar screw (1x, Screw for corrector setting wheel)"
+     },
+     {
+      "pos": "45",
+      "nom": "Hour indicator driving wheel"
+     },
+     {
+      "pos": "906",
+      "nom": "Collar screw (1x, Screw for hour indicator driving wheel)"
+     },
+     {
+      "pos": "46",
+      "nom": "Dial support"
+     }
+    ]
+   }
+  ],
+  "document": "Communication technique 2893-2",
+  "editeur": "ETA SA",
+  "edition": "CT 2893-2 ESI 481273, version 12 du 13.05.2019",
+  "url": "https://portal.eta.ch/fr/technicaldocuments/index/pdf/id/1905/"
+ },
+ "cal-eta-2893-3": {
+  "langue": "fde",
+  "groupes": [
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     6,
+     7
+    ],
+    "etapes": [
+     {
+      "pos": "1",
+      "nom": "Platine, montée"
+     },
+     {
+      "pos": "2",
+      "nom": "Pignon coulant"
+     },
+     {
+      "pos": "3",
+      "nom": "Pignon de remontoir"
+     },
+     {
+      "pos": "4",
+      "nom": "Tige de remontoir"
+     },
+     {
+      "pos": "5",
+      "nom": "Commande du correcteur de quantième"
+     },
+     {
+      "pos": "6",
+      "nom": "Tirette"
+     },
+     {
+      "pos": "7",
+      "nom": "Bascule de pignon coulant"
+     },
+     {
+      "pos": "8",
+      "nom": "Sautoir de tirette, 3 fonctions"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (1x, Vis pour sautoir de tirette)"
+     },
+     {
+      "pos": "9",
+      "nom": "Roue intermédiaire"
+     },
+     {
+      "pos": "10",
+      "nom": "Barillet complet de mouvement",
+      "couche": "barillet"
+     },
+     {
+      "pos": "11",
+      "nom": "Rochet"
+     },
+     {
+      "pos": "12",
+      "nom": "Pont de barillet, monté",
+      "couche": "ponts"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (3x, Vis pour pont de barillet)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     8,
+     9
+    ],
+    "etapes": [
+     {
+      "pos": "13",
+      "nom": "Roue d’échappement"
+     },
+     {
+      "pos": "14",
+      "nom": "Roue moyenne",
+      "couche": "rouage"
+     },
+     {
+      "pos": "15",
+      "nom": "Roue de seconde"
+     },
+     {
+      "pos": "16",
+      "nom": "Pont de rouage, empierré"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis collerette (1x, Vis pour pont rouage)"
+     },
+     {
+      "pos": "17",
+      "nom": "Ancre",
+      "couche": "echappement"
+     },
+     {
+      "pos": "18",
+      "nom": "Pont d’ancre, empierré"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (1x, Vis pour pont d'ancre)"
+     },
+     {
+      "pos": "19",
+      "nom": "Balancier réglé, avec piton"
+     },
+     {
+      "pos": "20",
+      "nom": "Pont balancier monté",
+      "couche": "balancier"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (1x, Vis pour pont balancier)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme automatique",
+    "pages": [
+     10,
+     11
+    ],
+    "etapes": [
+     {
+      "pos": "21",
+      "nom": "Bâti du dispositif automatique",
+      "couche": "automatique"
+     },
+     {
+      "pos": "22",
+      "nom": "Roue intermédiaire de réduction, empierrée"
+     },
+     {
+      "pos": "23",
+      "nom": "Roue de réduction"
+     },
+     {
+      "pos": "24",
+      "nom": "Roue d’inversion"
+     },
+     {
+      "pos": "25",
+      "nom": "Inverseur, monté"
+     },
+     {
+      "pos": "26",
+      "nom": "Pont inférieur du dispositif automatique, empierré"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (1x, Vis pour pont inférieur du dispositif automatique)"
+     },
+     {
+      "pos": "27",
+      "nom": "Inverseur auxiliaire, monté"
+     },
+     {
+      "pos": "28",
+      "nom": "Masse oscillante, montée",
+      "couche": "rotor"
+     },
+     {
+      "pos": "903",
+      "nom": "Vis tête cônique (3x)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme automatique",
+    "pages": [
+     12,
+     13
+    ],
+    "etapes": [
+     {
+      "pos": "29",
+      "nom": "Levier stop"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis tête cônique (3x)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme d’heure universelle",
+    "pages": [
+     14,
+     15
+    ],
+    "etapes": [
+     {
+      "pos": "30",
+      "nom": "Renvoi"
+     },
+     {
+      "pos": "31",
+      "nom": "Renvoi intermédiaire du correcteur de quantième"
+     },
+     {
+      "pos": "32",
+      "nom": "Correcteur double, monté"
+     },
+     {
+      "pos": "33",
+      "nom": "Chaussée avec roue entraîneuse"
+     },
+     {
+      "pos": "34",
+      "nom": "Roue de minuterie, montée",
+      "couche": "minuterie"
+     },
+     {
+      "pos": "35",
+      "nom": "Pont de rouage de minuterie"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis tête cônique (1x, Vis pour pont du rouage de minuterie)"
+     },
+     {
+      "pos": "904",
+      "nom": "Vis tête cylindrique (1x, Vis pour pont du rouage de minuterie)"
+     },
+     {
+      "pos": "36",
+      "nom": "Roue des heures, montée"
+     },
+     {
+      "pos": "37",
+      "nom": "Roue entraîneuse de l’indicateur d’heure"
+     },
+     {
+      "pos": "905",
+      "nom": "Vis collerette (1x, Vis pour roue entraîneuse de l'indicateur d'heure)"
+     },
+     {
+      "pos": "38",
+      "nom": "Renvoi correcteur, monté"
+     },
+     {
+      "pos": "905",
+      "nom": "Vis collerette (1x, Vis de renvoi correcteur)"
+     },
+     {
+      "pos": "39",
+      "nom": "Ressort de friction"
+     },
+     {
+      "pos": "40",
+      "nom": "Indicateur d’heure universelle, monté"
+     },
+     {
+      "pos": "41",
+      "nom": "Support de cadran"
+     },
+     {
+      "pos": "42",
+      "nom": "Support de cadran"
+     }
+    ]
+   }
+  ],
+  "document": "Communication technique 2893-3",
+  "editeur": "ETA SA",
+  "edition": "CT 2893-3 FDE 481299, version 07 du 19.02.2019",
+  "url": "https://portal.eta.ch/fr/technicaldocuments/index/pdf/id/1906/"
+ },
+ "cal-eta-2894-2": {
+  "langue": "esi",
+  "groupes": [
+   {
+    "titre": "Assembling of the handsetting mechanism",
+    "pages": [
+     9
+    ],
+    "etapes": [
+     {
+      "pos": "1",
+      "nom": "Main plate, assembled"
+     },
+     {
+      "pos": "2",
+      "nom": "Sliding pinion"
+     },
+     {
+      "pos": "3",
+      "nom": "Winding pinion"
+     },
+     {
+      "pos": "4",
+      "nom": "Winding stem"
+     },
+     {
+      "pos": "5",
+      "nom": "Date corrector operating lever"
+     },
+     {
+      "pos": "6",
+      "nom": "Setting lever"
+     },
+     {
+      "pos": "7",
+      "nom": "Yoke"
+     },
+     {
+      "pos": "8",
+      "nom": "Setting lever jumper"
+     },
+     {
+      "pos": "900",
+      "nom": "Countersunk head screw"
+     }
+    ]
+   },
+   {
+    "titre": "Assembling of the basic movement",
+    "pages": [
+     11
+    ],
+    "etapes": [
+     {
+      "pos": "9",
+      "nom": "Escape wheel"
+     },
+     {
+      "pos": "10",
+      "nom": "Third wheel",
+      "couche": "rouage"
+     },
+     {
+      "pos": "11",
+      "nom": "Second wheel"
+     },
+     {
+      "pos": "12",
+      "nom": "Train wheel bridge, jewelled"
+     },
+     {
+      "pos": "901",
+      "nom": "Cylindrical head screw (1x, Screw for train wheel bridge)"
+     }
+    ]
+   },
+   {
+    "titre": "Assembling of the basic movement",
+    "pages": [
+     13
+    ],
+    "etapes": [
+     {
+      "pos": "13",
+      "nom": "Intermediate wheel"
+     },
+     {
+      "pos": "14",
+      "nom": "Movement barrel complete",
+      "couche": "barillet"
+     },
+     {
+      "pos": "15",
+      "nom": "Ratchet wheel"
+     },
+     {
+      "pos": "16",
+      "nom": "Barrel bridge, assembled",
+      "couche": "ponts"
+     },
+     {
+      "pos": "900",
+      "nom": "Countersunk head screw (3x, Screw for barrel bridge)"
+     }
+    ]
+   },
+   {
+    "titre": "Assembling of the basic movement",
+    "pages": [
+     15
+    ],
+    "etapes": [
+     {
+      "pos": "17",
+      "nom": "Pallet fork",
+      "couche": "echappement"
+     },
+     {
+      "pos": "18",
+      "nom": "Pallet bridge, jewelled"
+     },
+     {
+      "pos": "900",
+      "nom": "Countersunk head screw (1x)"
+     },
+     {
+      "pos": "19",
+      "nom": "Timed balance regulated, with stud"
+     },
+     {
+      "pos": "20",
+      "nom": "Balance bridge, assembled",
+      "couche": "balancier"
+     },
+     {
+      "pos": "900",
+      "nom": "Countersunk head screw (1x)"
+     }
+    ]
+   },
+   {
+    "titre": "Assembling of the self-winding mechanism",
+    "pages": [
+     17
+    ],
+    "etapes": [
+     {
+      "pos": "21",
+      "nom": "Automatic device framework",
+      "couche": "automatique"
+     },
+     {
+      "pos": "22",
+      "nom": "Intermediate reduction wheel"
+     },
+     {
+      "pos": "23",
+      "nom": "Reduction wheel"
+     },
+     {
+      "pos": "24",
+      "nom": "Reversing wheel gold plated"
+     },
+     {
+      "pos": "25",
+      "nom": "Reverser"
+     },
+     {
+      "pos": "26",
+      "nom": "Automatic device lower bridge, jewelled"
+     },
+     {
+      "pos": "900",
+      "nom": "Countersunk head screw (1x)"
+     },
+     {
+      "pos": "27",
+      "nom": "Auxiliary reverser, assembled"
+     },
+     {
+      "pos": "28",
+      "nom": "Oscillating weight, assembled",
+      "couche": "rotor"
+     },
+     {
+      "pos": "902",
+      "nom": "Countersunk head screw (3x, Screw for oscillating weight)"
+     }
+    ]
+   },
+   {
+    "titre": "Assembling of the self-winding mechanism",
+    "pages": [
+     19
+    ],
+    "etapes": [
+     {
+      "pos": "29",
+      "nom": "Stop lever"
+     },
+     {
+      "pos": "903",
+      "nom": "Countersunk head screw (3x)"
+     },
+     {
+      "pos": "14",
+      "nom": "Movement barrel complete",
+      "couche": "barillet"
+     }
+    ]
+   },
+   {
+    "titre": "Assembling of the hand-winding, hand-setting, date and corrector mechanisms",
+    "pages": [
+     21
+    ],
+    "etapes": [
+     {
+      "pos": "30",
+      "nom": "Setting wheel"
+     },
+     {
+      "pos": "31",
+      "nom": "Date corrector intermediate setting wheel"
+     },
+     {
+      "pos": "32",
+      "nom": "Date corrector, assembled"
+     },
+     {
+      "pos": "33",
+      "nom": "Cannon pinion with driving wheel"
+     },
+     {
+      "pos": "34",
+      "nom": "Minute wheel, assembled",
+      "couche": "minuterie"
+     },
+     {
+      "pos": "35",
+      "nom": "Minute train bridge"
+     },
+     {
+      "pos": "900",
+      "nom": "Countersunk head screw (1x)"
+     }
+    ]
+   },
+   {
+    "titre": "Assembling of the hand-winding, hand-setting, date and corrector mechanisms",
+    "pages": [
+     23
+    ],
+    "etapes": [
+     {
+      "pos": "36",
+      "nom": "Date indicator driving wheel",
+      "couche": "quantieme"
+     },
+     {
+      "pos": "37",
+      "nom": "Additional intermediate date wheel setting wheel"
+     },
+     {
+      "pos": "38",
+      "nom": "Additional date indicator maintaining small plate"
+     },
+     {
+      "pos": "904",
+      "nom": "Countersunk head screw (1x, Screw for additional date indi cator maintaining small plate)"
+     },
+     {
+      "pos": "39",
+      "nom": "Date jumper"
+     },
+     {
+      "pos": "40",
+      "nom": "Intermediate date wheel"
+     },
+     {
+      "pos": "41",
+      "nom": "Date indicator maintaining plate",
+      "couche": "quantieme"
+     },
+     {
+      "pos": "900",
+      "nom": "Countersunk head screw (1x)"
+     }
+    ]
+   },
+   {
+    "titre": "Assembling of the chronograph module with basic movement",
+    "pages": [
+     25
+    ],
+    "etapes": [
+     {
+      "pos": "42",
+      "nom": "Driving wheel on second wheel"
+     },
+     {
+      "pos": "43",
+      "nom": "Driving wheel on third wheel"
+     },
+     {
+      "pos": "44",
+      "nom": "Chronograph module"
+     },
+     {
+      "pos": "906",
+      "nom": "Cylindrical head screw (3x, Screw for chronograph mod ule)"
+     },
+     {
+      "pos": "45",
+      "nom": "Additional date indicator driving wheel"
+     },
+     {
+      "pos": "46",
+      "nom": "Date indicator",
+      "couche": "quantieme"
+     },
+     {
+      "pos": "47",
+      "nom": "Date indicator maintaining plate",
+      "couche": "quantieme"
+     },
+     {
+      "pos": "905",
+      "nom": "Countersunk head screw (2x, Screw for date indicator main taining plate)"
+     },
+     {
+      "pos": "48",
+      "nom": "Additional date jumper"
+     },
+     {
+      "pos": "905",
+      "nom": "Countersunk head screw (1x, Screw for additional date jumper)"
+     },
+     {
+      "pos": "49",
+      "nom": "Free cannon pinion"
+     },
+     {
+      "pos": "50",
+      "nom": "Hour wheel, assembled"
+     }
+    ]
+   }
+  ],
+  "document": "Communication technique 2894-2",
+  "editeur": "ETA SA",
+  "edition": "CT 2894-2 ESI 453304, version 14 du 20.01.2020",
+  "url": "https://portal.eta.ch/en/technicaldocuments/index/pdf/id/2032/"
+ },
+ "cal-eta-6498-2": {
+  "langue": "fde",
+  "groupes": [
+   {
+    "titre": "Montage du mécanisme de mise à l’heure",
+    "pages": [
+     6,
+     7
+    ],
+    "etapes": [
+     {
+      "pos": "1",
+      "nom": "Platine, montée"
+     },
+     {
+      "pos": "904",
+      "nom": "Vis spécial (1x)"
+     },
+     {
+      "pos": "2",
+      "nom": "Tige de remontoir"
+     },
+     {
+      "pos": "3",
+      "nom": "Pignon de remontoir"
+     },
+     {
+      "pos": "4",
+      "nom": "Pignon coulant"
+     },
+     {
+      "pos": "5",
+      "nom": "Tirette"
+     },
+     {
+      "pos": "6",
+      "nom": "Bascule de pignon coulant"
+     },
+     {
+      "pos": "7",
+      "nom": "Ressort de bascule"
+     },
+     {
+      "pos": "8",
+      "nom": "Renvoi"
+     },
+     {
+      "pos": "9",
+      "nom": "Renvoi"
+     },
+     {
+      "pos": "10",
+      "nom": "Roue de minuterie",
+      "couche": "minuterie"
+     },
+     {
+      "pos": "11",
+      "nom": "Sautoir de tirette"
+     },
+     {
+      "pos": "906",
+      "nom": "Vis à tête conique (1x, Vis de sautoir de tirette)"
+     },
+     {
+      "pos": "12",
+      "nom": "Chaussée entraîneuse"
+     },
+     {
+      "pos": "13",
+      "nom": "Roue des heures"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     8,
+     9
+    ],
+    "etapes": [
+     {
+      "pos": "14",
+      "nom": "Roue d’échappement"
+     },
+     {
+      "pos": "16",
+      "nom": "Roue moyenne",
+      "couche": "rouage"
+     },
+     {
+      "pos": "17",
+      "nom": "Roue de centre"
+     },
+     {
+      "pos": "18",
+      "nom": "Pont de rouage, empierré"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête cylindrique (2x, Vis de pont rouage)"
+     },
+     {
+      "pos": "19",
+      "nom": "Barillet complet de mouvement",
+      "couche": "barillet"
+     },
+     {
+      "pos": "20",
+      "nom": "Pont de barillet, empierré",
+      "couche": "ponts"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête cylindrique (3x, Vis de pont barillet)"
+     },
+     {
+      "pos": "21",
+      "nom": "Ancre",
+      "couche": "echappement"
+     },
+     {
+      "pos": "22",
+      "nom": "Pont d’ancre, empierré"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête cylindrique (2x, Vis de pont barillet)"
+     },
+     {
+      "pos": "23",
+      "nom": "Balancier réglé, avec piton, chronomètre"
+     },
+     {
+      "pos": "24",
+      "nom": "Pont balancier monté",
+      "couche": "balancier"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête cylindrique (1x, Vis de pont balancier)"
+     },
+     {
+      "pos": "25",
+      "nom": "Bague de roue de couronne"
+     },
+     {
+      "pos": "26",
+      "nom": "Roue de couronne"
+     },
+     {
+      "pos": "903",
+      "nom": "Vis à tête cylindrique (1x, Vis de roue couronne)"
+     },
+     {
+      "pos": "27",
+      "nom": "Ressort de cliquet"
+     },
+     {
+      "pos": "28",
+      "nom": "Cliquet"
+     },
+     {
+      "pos": "29",
+      "nom": "Rochet"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis à tête cylindrique (1x, Vis de rochet)"
+     }
+    ]
+   }
+  ],
+  "document": "Communication technique 6498-2 (ancienne édition)",
+  "editeur": "ETA SA",
+  "edition": "CT 6498-2 FDE 482480, version 05 du 18.04.2011",
+  "url": "https://www.flume.de/media/55/55/29/1637201712/pimFile_0000003238.pdf"
+ },
+ "cal-eta-a07-111": {
+  "langue": "fde",
+  "groupes": [
+   {
+    "titre": "Montage du mécanisme de mise à l’heure",
+    "pages": [
+     8,
+     9
+    ],
+    "etapes": [
+     {
+      "pos": "1",
+      "nom": "Platine, montée chasser, à portée, dessous INCABLOC"
+     },
+     {
+      "pos": "2",
+      "nom": "Pignon de remontoir"
+     },
+     {
+      "pos": "3",
+      "nom": "Pignon coulant"
+     },
+     {
+      "pos": "4",
+      "nom": "Tige de remontoir"
+     },
+     {
+      "pos": "5",
+      "nom": "Tirette, montée"
+     },
+     {
+      "pos": "6",
+      "nom": "Bascule de pignon coulant"
+     },
+     {
+      "pos": "7",
+      "nom": "Ressort de bascule"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis à tête cylindrique (1x, Vis de ressort de bascule -)"
+     },
+     {
+      "pos": "8",
+      "nom": "Bascule de renvoi, montée"
+     },
+     {
+      "pos": "9",
+      "nom": "Renvoi de mise à l'heure"
+     },
+     {
+      "pos": "10",
+      "nom": "Renvoi intermédiaire, monté"
+     },
+     {
+      "pos": "11",
+      "nom": "Sautoir de tirette"
+     },
+     {
+      "pos": "904",
+      "nom": "Vis à tête conique (2x, Vis de sautoir de tirette)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     10,
+     11
+    ],
+    "etapes": [
+     {
+      "pos": "12",
+      "nom": "Barillet complet de mouvement nickelé",
+      "couche": "barillet"
+     },
+     {
+      "pos": "13",
+      "nom": "Roue d'échappement"
+     },
+     {
+      "pos": "14",
+      "nom": "Roue de seconde sans seconde"
+     },
+     {
+      "pos": "15",
+      "nom": "Roue moyenne",
+      "couche": "rouage"
+     },
+     {
+      "pos": "16",
+      "nom": "Roue de grande moyenne"
+     },
+     {
+      "pos": "17",
+      "nom": "Levier stop"
+     },
+     {
+      "pos": "18",
+      "nom": "Pont de barillet, empierré",
+      "couche": "ponts"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête cylindrique (3x, Vis de pont de barillet et de rouage)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     12,
+     13
+    ],
+    "etapes": [
+     {
+      "pos": "19",
+      "nom": "Ressort de cliquet"
+     },
+     {
+      "pos": "20",
+      "nom": "Roue de couronne"
+     },
+     {
+      "pos": "21",
+      "nom": "Noyau de roue de couronne"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis à tête cylindrique (2x, Vis de noyau de roue de couronne)"
+     },
+     {
+      "pos": "22",
+      "nom": "Rochet"
+     },
+     {
+      "pos": "23",
+      "nom": "Ancre de chronomètre",
+      "couche": "echappement"
+     },
+     {
+      "pos": "24",
+      "nom": "Pont d'ancre, empierré"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête cylindrique (2x, Vis de pont d’ancre)"
+     },
+     {
+      "pos": "25",
+      "nom": "Balancier réglé, avec piton, normalisé"
+     },
+     {
+      "pos": "26",
+      "nom": "Pont balancier monté chasser, à portée, dessus INCABLOC",
+      "couche": "balancier"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête cylindrique (1x, Vis de pont de balancier)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme automatique",
+    "pages": [
+     14,
+     15
+    ],
+    "etapes": [
+     {
+      "pos": "27",
+      "nom": "Roue entraîneuse de rochet"
+     },
+     {
+      "pos": "28",
+      "nom": "Pignon oscillant, 60 s"
+     },
+     {
+      "pos": "29",
+      "nom": "Ressort–friction monté pour roue de chronographe"
+     },
+     {
+      "pos": "30",
+      "nom": "Pont de roue de seconde, empierré"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête cylindrique (2x, Vis de pont roue seconde)"
+     },
+     {
+      "pos": "906",
+      "nom": "Vis à tête cylindrique (1x, Vis de pont de roue de seconde)"
+     },
+     {
+      "pos": "31",
+      "nom": "Roue de réduction"
+     },
+     {
+      "pos": "32",
+      "nom": "Roue de seconde"
+     },
+     {
+      "pos": "33",
+      "nom": "Roue d'inversion"
+     },
+     {
+      "pos": "34",
+      "nom": "Pont du dispositif automatique, empierré",
+      "couche": "automatique"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête cylindrique (3x, Vis de pont du dispositif auto matique)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme automatique",
+    "pages": [
+     16,
+     17
+    ],
+    "etapes": [
+     {
+      "pos": "35",
+      "nom": "Masse oscillante, montée",
+      "couche": "rotor"
+     },
+     {
+      "pos": "905",
+      "nom": "Vis à tête cylindrique (1x, Vis de masse oscillante, montée)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme de calendrier",
+    "pages": [
+     18,
+     19
+    ],
+    "etapes": [
+     {
+      "pos": "36",
+      "nom": "Chaussée entraîneuse, montée"
+     },
+     {
+      "pos": "37",
+      "nom": "Roue intermédiaire de quantième"
+     },
+     {
+      "pos": "38",
+      "nom": "Chaussée libre"
+     },
+     {
+      "pos": "39",
+      "nom": "Roue de minuterie",
+      "couche": "minuterie"
+     },
+     {
+      "pos": "40",
+      "nom": "Roue entraîneuse de l'indicateur de quantième"
+     },
+     {
+      "pos": "41",
+      "nom": "Roue des heures"
+     },
+     {
+      "pos": "42",
+      "nom": "Planche de calendrier, montée"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis à tête cylindrique (3x, Vis de planche de calendrier)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme de calendrier",
+    "pages": [
+     20,
+     21
+    ],
+    "etapes": [
+     {
+      "pos": "43",
+      "nom": "Sautoir de quantième"
+     },
+     {
+      "pos": "44",
+      "nom": "Ressort du sautoir de quantième"
+     },
+     {
+      "pos": "45",
+      "nom": "Bascule du correcteur de quantième"
+     },
+     {
+      "pos": "46",
+      "nom": "Indicateur de quantième",
+      "couche": "quantieme"
+     },
+     {
+      "pos": "47",
+      "nom": "Plaque de maintien du mécanisme de calendrier"
+     },
+     {
+      "pos": "903",
+      "nom": "Vis à tête conique (3x, Vis de plaque de maintien du mécanisme de calendrier)"
+     }
+    ]
+   }
+  ],
+  "document": "Communication technique A07.111",
+  "editeur": "ETA SA",
+  "edition": "CT A07111 FDE 486308, version 12 du 05.10.2018",
+  "url": "https://portal.eta.ch/fr/technicaldocuments/index/pdf/id/2060/"
+ },
+ "cal-valjoux-7753": {
+  "langue": "fde",
+  "groupes": [
+   {
+    "titre": "Montage du mécanisme de mise à l’heure",
+    "pages": [
+     10,
+     11
+    ],
+    "etapes": [
+     {
+      "pos": "1",
+      "nom": "Platine, montée"
+     },
+     {
+      "pos": "2",
+      "nom": "Pignon de remontoir"
+     },
+     {
+      "pos": "3",
+      "nom": "Pignon coulant"
+     },
+     {
+      "pos": "4",
+      "nom": "Tige de remontoir"
+     },
+     {
+      "pos": "5",
+      "nom": "Tirette montée"
+     },
+     {
+      "pos": "6",
+      "nom": "Bascule de pignon coulant"
+     },
+     {
+      "pos": "7",
+      "nom": "Ressort de bascule"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête cylindrique (1x, Vis de ressort de bascule)"
+     },
+     {
+      "pos": "8",
+      "nom": "Bascule de renvoi"
+     },
+     {
+      "pos": "9",
+      "nom": "Renvoi de mise à l'heure"
+     },
+     {
+      "pos": "10",
+      "nom": "Renvoi intermédiaire"
+     },
+     {
+      "pos": "11",
+      "nom": "Sautoir de tirette"
+     },
+     {
+      "pos": "906",
+      "nom": "Vis à tête conique (2x, Vis de sautoir de tirette)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     12,
+     13
+    ],
+    "etapes": [
+     {
+      "pos": "12",
+      "nom": "Barillet complet de mouvement",
+      "couche": "barillet"
+     },
+     {
+      "pos": "14",
+      "nom": "Roue de seconde"
+     },
+     {
+      "pos": "15",
+      "nom": "Roue moyenne",
+      "couche": "rouage"
+     },
+     {
+      "pos": "16",
+      "nom": "Roue de grande moyenne"
+     },
+     {
+      "pos": "17",
+      "nom": "Levier stop"
+     },
+     {
+      "pos": "18",
+      "nom": "Pont de barillet, empierré",
+      "couche": "ponts"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis à tête cylindrique (3x, Vis de pont de barillet et de rouage)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mouvement de base",
+    "pages": [
+     14,
+     15
+    ],
+    "etapes": [
+     {
+      "pos": "19",
+      "nom": "Roue entraîneuse du compteur de minutes, 30 min."
+     },
+     {
+      "pos": "20",
+      "nom": "Ressort de cliquet"
+     },
+     {
+      "pos": "21",
+      "nom": "Roue de couronne"
+     },
+     {
+      "pos": "22",
+      "nom": "Noyau de roue de couronne"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête cylindrique (2x, Vis de noyau de roue de cou ronne)"
+     },
+     {
+      "pos": "23",
+      "nom": "Rochet"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête cylindrique (1x, Vis de rochet)"
+     },
+     {
+      "pos": "24",
+      "nom": "Ancre",
+      "couche": "echappement"
+     },
+     {
+      "pos": "25",
+      "nom": "Pont d’ancre, empierré"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis à tête cylindrique (2x, Vis de pont d’ancre)"
+     },
+     {
+      "pos": "26",
+      "nom": "Balancier réglé, avec piton"
+     },
+     {
+      "pos": "27",
+      "nom": "Pont de balancier, monté",
+      "couche": "balancier"
+     },
+     {
+      "pos": "904",
+      "nom": "Vis à tête cylindrique (1x, Vis de pont de balancier)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage des mécanismes automatique et de chronographe",
+    "pages": [
+     16,
+     17
+    ],
+    "etapes": [
+     {
+      "pos": "28",
+      "nom": "Sautoir de came"
+     },
+     {
+      "pos": "29",
+      "nom": "Came de chronographe, monté"
+     },
+     {
+      "pos": "903",
+      "nom": "Vis à tête cylindrique (1x, Vis de came de chronographe)"
+     },
+     {
+      "pos": "30",
+      "nom": "Détente"
+     },
+     {
+      "pos": "31",
+      "nom": "Roue entraîneuse de rochet"
+     },
+     {
+      "pos": "32",
+      "nom": "Ressort–friction monté pour roue de chronographe"
+     },
+     {
+      "pos": "33",
+      "nom": "Bloqueur, montée"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis à tête cylindrique (1x, Vis de bloqueur)"
+     },
+     {
+      "pos": "34",
+      "nom": "Pont de chronographe, empierré"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis à tête cylindrique (2x, Vis de pont de chronographe)"
+     },
+     {
+      "pos": "35",
+      "nom": "Ressort de commande"
+     },
+     {
+      "pos": "36",
+      "nom": "Commande, 2 fonctions, montée"
+     },
+     {
+      "pos": "903",
+      "nom": "Vis à tête cylindrique (1x, Vis de commande, 2 fonctions)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage des mécanismes automatique et de chronographe",
+    "pages": [
+     18,
+     19
+    ],
+    "etapes": [
+     {
+      "pos": "37",
+      "nom": "Roue de chronographe, 60 s, 30 min"
+     },
+     {
+      "pos": "38",
+      "nom": "Roue compteuse de minutes, 30 min."
+     },
+     {
+      "pos": "39",
+      "nom": "Pignon oscillant, 60 s"
+     },
+     {
+      "pos": "40",
+      "nom": "Embrayage, 60 s, 2 fonctions"
+     },
+     {
+      "pos": "41",
+      "nom": "Roue de réduction"
+     },
+     {
+      "pos": "42",
+      "nom": "Marteau, monté"
+     },
+     {
+      "pos": "43",
+      "nom": "Roue d’inversion"
+     },
+     {
+      "pos": "44",
+      "nom": "Pont du dispositif automatique, empierré",
+      "couche": "automatique"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis à tête cylindrique (3x, Vis de pont du dispositif au tomatique)"
+     },
+     {
+      "pos": "45",
+      "nom": "Ressort de marteau"
+     },
+     {
+      "pos": "46",
+      "nom": "Sautoir du compteur de minutes"
+     },
+     {
+      "pos": "902",
+      "nom": "Vis à tête cylindrique (1x, Vis de sautoir du compteur de minutes)"
+     },
+     {
+      "pos": "47",
+      "nom": "Ressort d'embrayage"
+     }
+    ]
+   },
+   {
+    "titre": "Montage des mécanismes automatique et de chronographe",
+    "pages": [
+     20,
+     21
+    ],
+    "etapes": [
+     {
+      "pos": "48",
+      "nom": "Masse oscillante, montée",
+      "couche": "rotor"
+     },
+     {
+      "pos": "900",
+      "nom": "Vis à tête cylindrique (1x, Vis masse oscillante)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme de quantième",
+    "pages": [
+     22,
+     23
+    ],
+    "etapes": [
+     {
+      "pos": "49",
+      "nom": "Bascule du correcteur de quantième"
+     },
+     {
+      "pos": "50",
+      "nom": "Ressort de bascule du correcteur"
+     },
+     {
+      "pos": "51",
+      "nom": "Chaussée entraîneuse, montée"
+     },
+     {
+      "pos": "52",
+      "nom": "Roue de minuterie",
+      "couche": "minuterie"
+     },
+     {
+      "pos": "53",
+      "nom": "Roue entraîneuse supplémentaire"
+     },
+     {
+      "pos": "54",
+      "nom": "Chaussée libre"
+     },
+     {
+      "pos": "55",
+      "nom": "Roue des heures double denture, montée"
+     },
+     {
+      "pos": "56",
+      "nom": "Roue compteuse d'heures"
+     },
+     {
+      "pos": "59",
+      "nom": "Bloqueur du compteur d'heures"
+     },
+     {
+      "pos": "60",
+      "nom": "Ressort de marteau, 2 fonctions"
+     },
+     {
+      "pos": "61",
+      "nom": "Planche de calendrier, montée"
+     },
+     {
+      "pos": "901",
+      "nom": "Vis à tête cylindrique (3x, Vis de planche de calendrier)"
+     }
+    ]
+   },
+   {
+    "titre": "Montage du mécanisme de quantième",
+    "pages": [
+     24,
+     25
+    ],
+    "etapes": [
+     {
+      "pos": "62",
+      "nom": "Sautoir quantième"
+     },
+     {
+      "pos": "63",
+      "nom": "Ressort du sautoir de quantième"
+     },
+     {
+      "pos": "64",
+      "nom": "Roue entraîneuse de l'indicateur de quantième"
+     },
+     {
+      "pos": "65",
+      "nom": "Correcteur de quantième, monté"
+     },
+     {
+      "pos": "66",
+      "nom": "Renvoi intermédiaire du correcteur de quantième"
+     },
+     {
+      "pos": "67",
+      "nom": "Roue intermédiaire du compteur de minutes"
+     },
+     {
+      "pos": "68",
+      "nom": "Roue compteuse de minutes supplémentaire"
+     },
+     {
+      "pos": "69",
+      "nom": "Indicateur quantième"
+     },
+     {
+      "pos": "70",
+      "nom": "Plaque de maintien du mécanisme de calendrier"
+     },
+     {
+      "pos": "905",
+      "nom": "Vis à tête conique (3x, Vis de plaque de maintien)"
+     }
+    ]
+   }
+  ],
+  "document": "Communication technique 7753",
+  "editeur": "ETA SA",
+  "edition": "CT 7753 FDE 465598, version 13 du 07.06.2017",
+  "url": "https://portal.eta.ch/fr/technicaldocuments/index/pdf/id/2087/"
+ }
+}
