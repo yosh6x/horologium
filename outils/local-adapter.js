@@ -1,12 +1,12 @@
 /* ---------- Stockage local (IndexedDB) exposé avec la même interface que l'artefact ---------- */
 (function () {
   "use strict";
-  const STORES = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos", "identifications", "mesures", "blobs"];
+  const STORES = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos", "identifications", "mesures", "academie", "blobs"];
   let dbp = null;
   function open() {
     if (dbp) return dbp;
     dbp = new Promise((res, rej) => {
-      const r = indexedDB.open("horologium", 3);
+      const r = indexedDB.open("horologium", 4);
       r.onupgradeneeded = (ev) => {
         const d = r.result;
         for (const s of STORES) if (!d.objectStoreNames.contains(s)) d.createObjectStore(s);
