@@ -358,12 +358,20 @@ rep('.mic-prog {', """.broc-cands { display: flex; flex-direction: column; gap: 
 .broc-photo img { width: 100%; max-height: 300px; object-fit: contain; background: var(--surface-2); border-radius: var(--r); display: block; }
 .broc-photo figcaption { font-size: .74rem; color: var(--muted); margin-top: 4px; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
 .broc-photo figcaption a { color: var(--accent); }
+.broc-photo .linklike { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
 .broc-leg { color: var(--ink); }
 .broc-sansphoto { margin: 4px 0; padding: 12px; border: 1px dashed var(--line); border-radius: var(--r); font-size: .84rem; color: var(--muted); }
 .broc-reperes { background: var(--surface-2); border-radius: var(--r); padding: 10px 12px; }
 .broc-reperes ol { margin: 4px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: .92rem; }
 .broc-reperes li > span { font-weight: 600; }
 .broc-google { margin: 2px 0 4px; }
+.broc-car { position: relative; margin: 4px 0; }
+.broc-car-piste { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0; scrollbar-width: none; }
+.broc-car-piste::-webkit-scrollbar { display: none; }
+.broc-car-piste > .broc-photo { flex: 0 0 100%; scroll-snap-align: start; margin: 0; position: relative; min-width: 0; }
+.broc-car-piste .broc-photo img { height: 260px; max-height: none; }
+.broc-car-tag { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,.6); color: #fff; font-size: .72rem; padding: 2px 8px; border-radius: 999px; z-index: 1; }
+.broc-car-n { position: absolute; top: 6px; right: 6px; background: rgba(0,0,0,.6); color: #fff; font-size: .72rem; padding: 2px 8px; border-radius: 999px; }
 .broc-mes { margin: 4px 0 8px; display: grid; gap: 6px; }
 .broc-mes .btn { justify-self: start; }
 a.btn { text-decoration: none; }
