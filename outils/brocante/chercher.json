@@ -327,7 +327,8 @@
     "organes",
     "rouage",
     "echappement"
-   ]
+   ],
+   "recherche": "montre ETA Unitas 6497"
   },
   {
    "id": "poche-us",
@@ -373,7 +374,8 @@
    "lecons": [
     "organes",
     "rouage"
-   ]
+   ],
+   "recherche": "montre de poche Waltham Elgin"
   },
   {
    "id": "suisse-manuelle",
@@ -411,7 +413,8 @@
     "rouage",
     "rubis",
     "antichoc"
-   ]
+   ],
+   "recherche": "montre suisse mécanique vintage ETA 2801"
   },
   {
    "id": "seiko-7s26",
@@ -470,7 +473,8 @@
     "licence": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Seiko_SNK381_with_7S26-01V0.jpg",
     "legende": "Seiko SNK381, cadran et fond transparent (titre du fichier : « Seiko SNK381 with 7S26-01V0 »)."
-   }
+   },
+   "recherche": "Seiko 5 7S26"
   },
   {
    "id": "vostok",
@@ -507,7 +511,8 @@
     "licence": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Un_Vostok_Amphibia_di_era_Sovietica.jpg",
     "legende": "Vostok Amphibia de l'époque soviétique (titre du fichier : « Un Vostok Amphibia di era Sovietica »)."
-   }
+   },
+   "recherche": "Vostok Komandirskie Amphibia 2409"
   }
  ],
  "sur_place": [
@@ -635,7 +640,8 @@
       "x": "I always get my students working on a big ETA 6497 copy."
      }
     }
-   ]
+   ],
+   "recherche": "Parnis ST36 montre remontage manuel"
   },
   {
    "rang": 2,
@@ -697,7 +703,8 @@
       "x": "Best value watch with ETA 6497 for the money: Hamilton H696190"
      }
     }
-   ]
+   ],
+   "recherche": "Hamilton H696190"
   },
   {
    "rang": 3,
@@ -783,7 +790,8 @@
     "licence": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Molnija_pocket_watch%E2%80%93back.JPG",
     "legende": "Le dos : couvercle gravé et bélière avec chaîne (titre du fichier : « Molnija pocket watch–back »)."
-   }
+   },
+   "recherche": "Molnija 3602 montre de poche"
   },
   {
    "rang": 4,
@@ -863,7 +871,8 @@
      }
     }
    ],
-   "verso_note": "La photo ci-dessus montre aussi le fond transparent, à droite."
+   "verso_note": "La photo ci-dessus montre aussi le fond transparent, à droite.",
+   "recherche": "Seiko SNK381"
   },
   {
    "rang": 5,
@@ -937,7 +946,8 @@
      }
     }
    ],
-   "verso_note": "Aucune photo libre du dos de la SKX007 trouvée : fie-toi aux repères ci-dessous."
+   "verso_note": "Aucune photo libre du dos de la SKX007 trouvée : fie-toi aux repères ci-dessous.",
+   "recherche": "Seiko SKX007"
   },
   {
    "rang": 6,
@@ -1009,7 +1019,8 @@
     "licence": "CC BY 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Amfibia_PL_03.JPG",
     "legende": "Le dos d'une Amphibia : fond gravé tenu par une bague (titre du fichier : « Amfibia PL 03 »)."
-   }
+   },
+   "recherche": "Vostok Amphibia"
   }
  ]
 }

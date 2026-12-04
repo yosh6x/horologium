@@ -363,6 +363,10 @@ rep('.mic-prog {', """.broc-cands { display: flex; flex-direction: column; gap: 
 .broc-reperes { background: var(--surface-2); border-radius: var(--r); padding: 10px 12px; }
 .broc-reperes ol { margin: 4px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: .92rem; }
 .broc-reperes li > span { font-weight: 600; }
+.broc-google { margin: 2px 0 4px; }
+.broc-mes { margin: 4px 0 8px; display: grid; gap: 6px; }
+.broc-mes .btn { justify-self: start; }
+a.btn { text-decoration: none; }
 .broc-regles { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 4px; }
 .broc-cand { display: flex; flex-direction: column; gap: 6px; }
 .broc-cand h3 { margin: 0; font-size: 1.05rem; line-height: 1.3; }

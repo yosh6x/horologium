@@ -40,12 +40,45 @@ function brocCites(label, cites, sources, open) {
 /* Photo de reconnaissance : fichier copié dans le dépôt (photos/brocante/), sous licence libre, avec son crédit. */
 function brocPhoto(m) {
   const ph = m.photo;
-  if (!ph) return h("p", { class: "broc-sansphoto", text: "Aucune photo sous licence libre trouvée pour ce modèle : cherche son nom sur ton téléphone avant d'acheter." });
+  if (!ph) return h("p", { class: "broc-sansphoto", text: "Aucune photo libre de droits trouvée : cherche-la sur Google Images ci-dessous, puis « Ajouter ma photo » pour la garder sur ton téléphone." });
   const img = h("img", { src: (typeof BROC_IMG !== "undefined" && BROC_IMG[ph.fichier]) || ph.fichier, alt: m.nom });
   img.addEventListener("error", () => img.replaceWith(h("p", { class: "broc-sansphoto", text: "Photo non disponible hors ligne sur cet appareil." })));
   return h("figure", { class: "broc-photo" }, img,
     h("figcaption", null, ph.legende ? h("span", { class: "broc-leg", text: ph.legende }) : null,
       h("span", null, `Photo : ${ph.auteur} · ${ph.licence} · `, brocLien(ph.page, "Wikimedia Commons"))));
+}
+
+/* Recherche d'images sur Google (réseau nécessaire) : rien n'est copié dans l'application. */
+function brocGoogle(q) {
+  if (!q) return null;
+  const u = (s) => "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(s);
+  return h("div", { class: "btns broc-google" },
+    h("a", { class: "btn small", href: u(q), target: "_blank", rel: "noopener" }, icon("search"), "Photos sur Google Images"),
+    h("a", { class: "btn small", href: u(q + " caseback"), target: "_blank", rel: "noopener" }, icon("search"), "Photos du dos"));
+}
+
+/* Mes photos : images que Léo enregistre lui-même (depuis Google Images ou ailleurs).
+   Elles restent dans le stockage local du téléphone (comme les photos de l'atelier), ne sont jamais publiées,
+   et partent dans l'export de sauvegarde. */
+function brocCle(s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+function brocMesPhotos(cle, nom) {
+  const ps = photosDe("brocante", cle);
+  const ajouter = () => openForm({
+    title: "Ajouter ma photo",
+    fields: [
+      { type: "info", text: "Dans Google Images, appuie longuement sur l'image puis « Enregistrer l'image », et choisis-la ici. Elle reste sur ce téléphone et n'est publiée nulle part." },
+      { name: "fichier", label: "Photo", type: "file", required: true },
+      { name: "sujet", label: "Ce qu'elle montre", type: "select", options: [["montre", "La montre (cadran)"], ["fond", "Le dos"], ["mouvement", "Le mouvement"], ["autre", "Autre"]], value: ps.some((p) => p.sujet === "montre") ? "fond" : "montre" },
+      { name: "legende", label: "D'où vient-elle ?", hint: "Facultatif : le site d'origine, pour t'en souvenir." }
+    ],
+    submit: "Enregistrer",
+    onSubmit: async (v) => { await uploadPhoto(v.fichier, { cible_type: "brocante", cible_id: cle, sujet: v.sujet, phase: "sans_objet", legende: (v.legende ? v.legende + " · " : "") + nom }); return "Photo enregistrée sur ce téléphone"; }
+  });
+  return h("div", { class: "broc-mes" },
+    ps.length ? h("div", { class: "photos" }, ps.map((p) => h("button", { class: "photo", type: "button", onclick: () => photoSheet(p), "aria-label": "Voir ma photo" },
+      h("img", { src: blobUrl(p.asset_id), alt: nom, loading: "lazy" }), h("span", { class: "tag", text: PHOTO_SUJETS.label(p.sujet) })))) : null,
+    S.assets ? h("button", { class: "btn small", type: "button", onclick: ajouter }, icon("camera"), ps.length ? "Ajouter une autre photo" : "Ajouter ma photo")
+      : h("p", { class: "note", text: "L'ajout de photos n'est pas disponible dans cette vue." }));
 }
 
 /* ---------- Page 1 : montres à chercher ---------- */
@@ -65,6 +98,8 @@ function viewBrocChercher() {
       h("div", { class: "broc-cands" }, D.priorites.map((m) => h("article", { class: "card broc-cand" },
         h("div", { class: "broc-prio-h" }, h("span", { class: "broc-prio-n", text: String(m.rang) }), h("h3", { class: "broc-nom", text: m.nom })),
         brocPhoto(m),
+        brocGoogle(m.recherche),
+        brocMesPhotos("prio-" + m.rang, m.nom),
         m.verso ? brocPhoto({ nom: m.nom + " (dos)", photo: m.verso }) : m.verso_note ? h("p", { class: "note", text: m.verso_note }) : null,
         h("p", { class: "small muted", text: "Mouvement : " + m.calibre }),
         m.reperes && m.reperes.length ? h("div", { class: "broc-reperes" }, h("span", { class: "ac-h", text: "Pour la reconnaître" }),
@@ -92,6 +127,8 @@ function viewBrocChercher() {
       h("div", { class: "broc-cands" }, D.candidats.map((c) => h("article", { class: "card broc-cand" },
         h("h3", { text: c.titre }),
         c.photo ? brocPhoto({ nom: c.titre, photo: c.photo }) : null,
+        brocGoogle(c.recherche),
+        brocMesPhotos("piste-" + c.id, c.titre),
         h("p", { class: "small", text: c.resume }),
         brocCites("Pourquoi", c.pourquoi, S0, true),
         c.pourquoi && !c.pourquoi.length ? h("p", { class: "note", text: "Aucune source lue ne la recommande pour débuter." }) : null,
@@ -152,6 +189,8 @@ function viewBrocCotes() {
       h("div", { class: "broc-cands" }, D.anciens.map((m) => h("article", { class: "card broc-cand" },
         h("h3", { text: m.nom }),
         m.photo ? brocPhoto({ nom: m.nom, photo: m.photo }) : null,
+        brocGoogle(m.recherche || m.nom.replace(/\s*\(.*\)\s*/g, " ").trim()),
+        brocMesPhotos("ancien-" + brocCle(m.nom), m.nom),
         m.prix.map((p) => brocPrix(p, S0)),
         (m.ref || m.cal) ? h("div", { class: "btns", style: "margin-top:8px" },
           m.ref ? h("button", { class: "btn small", type: "button", onclick: () => push({ t: "refmod", id: m.ref }) }, icon("watch"), "Fiche du modèle") : null,

@@ -50,6 +50,7 @@ Deux pages dans l'onglet Plus, section « Brocante », utilisables hors ligne (c
 - **Liste prioritaire** (v2.16), en tête de la même page : six montres précises avec leur calibre (montre à Seagull ST36 type Parnis, Hamilton H696190, Molnija 3602, Seiko 5 SNK381, Seiko SKX007, Vostok Amphibia), classées par l'application selon des règles affichées (nombre de sources qui conseillent le mouvement pour apprendre, remontage manuel sans date, documentation dans l'appli, prix le plus bas). Chaque montre affiche ses prix cités ou demandés avec date et source, et ses citations.
 - Photos de la liste (v2.17) : quatre photos de Wikimedia Commons sous licence libre (CC0, CC BY-SA 4.0), vignettes de 500 px copiées dans `photos/brocante/` et mises en cache à l'installation pour l'usage hors ligne ; auteur, licence et lien sous chaque photo. Aucune photo libre trouvée pour la Parnis et la Hamilton H696190 : la fiche le dit.
 - Reconnaissance (v2.18) : photo du dos quand une photo libre existe (Molnija, Vostok Amphibia ; le fond transparent de la SNK381 est sur sa photo) et deux à trois repères par montre, chacun avec sa citation (Wikipédia, Monochrome, Fifth Wrist, WatchScanning, Pocket Watch Database, annonce Pinkoi) ou marqué « Déduit ». Aucune photo libre du dos de la SKX007.
+- Google Images (v2.20) : chaque montre et chaque piste a deux boutons « Photos sur Google Images » et « Photos du dos » qui ouvrent la recherche d'images du modèle (réseau nécessaire). Aucune image protégée n'est copiée dans le dépôt public.
 - **Modèles recherchés et prix** : trois classements publiés, chacun avec sa méthode (WatchPatrol : nombre d'annonces ; Chrono24 via Hypebeast : achats aux États-Unis en 2025, hausse de la demande en 2025), et neuf modèles anciens qu'on peut croiser en brocante. Chaque prix porte son type (prix demandé, estimation d'enchères, fourchette d'article), sa devise (pas de conversion), sa date, son nombre d'annonces et sa source. Aucun prix réellement vendu n'a pu être relevé : c'est dit en tête de page, et un modèle sans prix relevé affiche « non relevé ». Contenu : `outils/brocante/recherches.py` produit `recherches.json`.
 - Relevé du 2026-12-04. Les prix changent : refaire le relevé avant de s'en servir pour acheter ou vendre.
 
@@ -67,3 +68,7 @@ Deux pages dans l'onglet Plus, section « Brocante », utilisables hors ligne (c
 - Pas de synchronisation entre appareils : un export/import JSON sert de sauvegarde et de transfert.
 - Sur iPhone, le stockage d'un site non installé peut être effacé par le système ; installer l'application et exporter régulièrement.
 - Prototype autonome : la cible long terme reste React + API Python + PostgreSQL.
+
+### Mes photos (v2.21)
+
+Chaque montre des pages Brocante a un bouton « Ajouter ma photo ». On enregistre une image trouvée sur Google Images (appui long, « Enregistrer l'image »), puis on la choisit dans l'application. Elle est gardée dans le stockage local du téléphone, comme les photos de l'atelier, elle s'affiche hors ligne et part dans l'export de sauvegarde. Rien n'est copié dans ce dépôt ni publié sur le site, parce que ces images ont des droits d'auteur et que le dépôt est public.
