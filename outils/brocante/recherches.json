@@ -664,6 +664,13 @@
    "nom": "Seiko SKX007 (7S26-0020)",
    "ref": "mod-seiko-skx007",
    "cal": "cal-seiko-7s26",
+   "photo": {
+    "fichier": "photos/brocante/seiko-skx007.jpg",
+    "auteur": "Ashley Pomeroy",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Seiko_SKX007.jpg",
+    "legende": "Seiko SKX007 (image de l'élément Wikidata du modèle)."
+   },
    "prix": [
     {
      "type": "demande",
@@ -707,6 +714,13 @@
   {
    "nom": "Seiko 5 (toutes références)",
    "ref": "mod-seiko-5",
+   "photo": {
+    "fichier": "photos/brocante/seiko-snk381.jpg",
+    "auteur": "Racomi",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Seiko_SNK381_with_7S26-01V0.jpg",
+    "legende": "Exemple de Seiko 5 : la SNK381 (titre du fichier : « Seiko SNK381 with 7S26-01V0 »)."
+   },
    "prix": [
     {
      "type": "demande",
@@ -775,6 +789,13 @@
   {
    "nom": "Vostok Amphibia",
    "ref": "mod-vostok-amphibia",
+   "photo": {
+    "fichier": "photos/brocante/vostok-amphibia.jpg",
+    "auteur": "Smolmauzir130",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Un_Vostok_Amphibia_di_era_Sovietica.jpg",
+    "legende": "Vostok Amphibia de l'époque soviétique (titre du fichier : « Un Vostok Amphibia di era Sovietica »)."
+   },
    "prix": [
     {
      "type": "demande",

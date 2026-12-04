@@ -79,17 +79,20 @@ c24_hype = [
  ("Omega Seamaster Diver 300M", "210.30.42.20.03.002", "+81,3 % de demande"),
  ("Grand Seiko Heritage", "SBGA413", "+59,4 % de demande"),
 ]
+_ch = json.loads((pathlib.Path(__file__).parent / "chercher.json").read_text())
+_ph = {m["rang"]: m.get("photo") for m in _ch["priorites"]}
+PH = {"snk": dict(_ph[4], legende="Exemple de Seiko 5 : la SNK381 (titre du fichier : « Seiko SNK381 with 7S26-01V0 »)."), "skx": _ph[5], "amph": _ph[6]}
 anciens = [
- {"nom": "Seiko SKX007 (7S26-0020)", "ref": "mod-seiko-skx007", "cal": "cal-seiko-7s26", "prix": [
+ {"nom": "Seiko SKX007 (7S26-0020)", "ref": "mod-seiko-skx007", "cal": "cal-seiko-7s26", "photo": PH["skx"], "prix": [
    wp("https://www.watchpatrol.net/discover/brands/seiko/", 295, 250, 350, 319, label="fourchette affichée sans libellé"),
    {"type": "editorial", "devise": "USD", "bas": 250, "haut": 400, "source": "watchology", "url": sources["watchology"]["url"], "le": "2026-11-19", "date_type": "article mis à jour le", "etat": "exemplaire propre, série K (export), fin 2026"},
    {"type": "editorial", "devise": "USD", "bas": 600, "haut": 1000, "plus": True, "source": "watchology", "url": sources["watchology"]["url"], "le": "2026-11-19", "date_type": "article mis à jour le", "etat": "série J (marché japonais), bel exemplaire ; le tableau du même article dit « 1 000 $ et plus » pour les plus beaux", "note": "Le texte et le tableau de l'article ne concordent pas tout à fait."}]},
- {"nom": "Seiko 5 (toutes références)", "ref": "mod-seiko-5", "prix": [wp("https://www.watchpatrol.net/discover/brands/seiko/", 150, 120, 195, 365, label="fourchette affichée sans libellé")]},
+ {"nom": "Seiko 5 (toutes références)", "ref": "mod-seiko-5", "photo": PH["snk"], "prix": [wp("https://www.watchpatrol.net/discover/brands/seiko/", 150, 120, 195, 365, label="fourchette affichée sans libellé")]},
  {"nom": "Seiko Lord Matic", "prix": [wp("https://www.watchpatrol.net/discover/brands/seiko/", 330, 285, 400, 475, label="fourchette affichée sans libellé")]},
  {"nom": "Seiko 6139 (chronographe automatique, 1969 et après)", "ref": "mod-seiko-5-sports-speed-timer", "cal": "cal-seiko-6139", "prix": [
    wp("https://www.watchpatrol.net/discover/brands/seiko/6139/", 685, 590, 786, 22, label="bas / haut affichés"),
    {"type": "demande", "devise": "USD", "mediane": None, "valeur": 1195, "source": "wp-about", "url": "https://www.watchpatrol.net/fr/annonce/3597714/", "le": C, "date_type": "consulté le", "etat": "6139-6002 « Pepsi » de 1971, révisé en juillet 2026 (annonce d'un marchand)"}]},
- {"nom": "Vostok Amphibia", "ref": "mod-vostok-amphibia", "prix": [wp("https://www.watchpatrol.net/de/entdecken/marken/vostok/amphibia/", 101, 90, 135, 102, label="bas / haut affichés", note="La même page liste aussi des annonces à 173 et 175 $, au-dessus du « haut » affiché.")]},
+ {"nom": "Vostok Amphibia", "ref": "mod-vostok-amphibia", "photo": PH["amph"], "prix": [wp("https://www.watchpatrol.net/de/entdecken/marken/vostok/amphibia/", 101, 90, 135, 102, label="bas / haut affichés", note="La même page liste aussi des annonces à 173 et 175 $, au-dessus du « haut » affiché.")]},
  {"nom": "Yema Sous Marine", "prix": [wp("https://www.watchpatrol.net/discover/brands/yema/sous-marine/", 438, 215, 498, 17, label="bas / haut affichés", note="Peu d'annonces (17) : chiffre fragile.")]},
  {"nom": "Yema Superman (vers 1968-1970, calibre FE 3611)", "prix": [
    {"type": "estimation", "devise": "EUR", "bas": 350, "haut": 550, "source": "enc-yema", "url": sources["enc-yema"]["url"], "le": "2026-06-15", "date_type": "vente du", "etat": "en état de marche lors de l'expertise, micro-rayures, insert de lunette patiné", "note": "Estimation avant vente, résultat non affiché. Frais non précisés."}]},

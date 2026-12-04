@@ -329,8 +329,21 @@ h1.ac-q { font-size: 1.25rem; line-height: 1.35; }
 .ac-actions { margin-top: 4px; }
 .mic-prog {""")
 # ---------- Brocante (outils/brocante.js, contenus outils/brocante/chercher.json et recherches.json) ----------
-broc = ('const BROC_CHERCHER = ' + _json.dumps(_json.loads((base / 'brocante' / 'chercher.json').read_text()), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'
-        + 'const BROC_COTES = ' + _json.dumps(_json.loads((base / 'brocante' / 'recherches.json').read_text()), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'
+import base64 as _b64
+_BROC_IMG = {}
+def _broc_photos(o):
+    """Relève les photos de la brocante pour les intégrer une seule fois à la page (data URI) : elles s'affichent dès que la page est à jour, même hors ligne."""
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k == 'fichier' and isinstance(v, str) and v.startswith('photos/') and v not in _BROC_IMG:
+                _BROC_IMG[v] = 'data:image/jpeg;base64,' + _b64.b64encode((base.parent / v).read_bytes()).decode()
+            else: _broc_photos(v)
+    elif isinstance(o, list):
+        for x in o: _broc_photos(x)
+    return o
+broc = ('const BROC_CHERCHER = ' + _json.dumps(_broc_photos(_json.loads((base / 'brocante' / 'chercher.json').read_text())), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'
+        + 'const BROC_COTES = ' + _json.dumps(_broc_photos(_json.loads((base / 'brocante' / 'recherches.json').read_text())), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'
+        + 'const BROC_IMG = ' + _json.dumps(_BROC_IMG) + ';\n'
         + (base / 'brocante.js').read_text())
 rep('      else if (cur.t === "acadq") [title, content] = viewAcadQuiz();',
     '      else if (cur.t === "acadq") [title, content] = viewAcadQuiz();\n'

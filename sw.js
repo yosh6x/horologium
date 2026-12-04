@@ -1,5 +1,5 @@
 /* Horologium : fonctionne hors ligne. L'application est mise en cache ; les données restent dans IndexedDB. */
-const VERSION = "horologium-v2.18.0";
+const VERSION = "horologium-v2.19.0";
 const APP = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./referentiel.json", "./photos/brocante/molnija.jpg", "./photos/brocante/seiko-snk381.jpg", "./photos/brocante/seiko-skx007.jpg", "./photos/brocante/vostok-amphibia.jpg", "./photos/brocante/molnija-fond.jpg", "./photos/brocante/vostok-amphibia-fond.jpg"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(APP)).then(() => self.skipWaiting()));
