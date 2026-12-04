@@ -1,0 +1,867 @@
+{
+ "maj": "2026-12-04",
+ "sources": {
+  "wp-top": {
+   "titre": "WatchPatrol : « Top 25 Watches Right Now »",
+   "url": "https://www.watchpatrol.net/discover/top-watches/",
+   "consulte_le": "2026-12-04",
+   "methode": "Classement par nombre d'annonces sur les forums et places de marché indexés (vue « All Time », réglage par défaut). Prix : premier chiffre = médiane des prix demandés, puis fourchette affichée sans libellé.",
+   "x": "These are the 25 most listed watches across watch forums and marketplaces right now, ranked by real listing volume."
+  },
+  "wp-about": {
+   "titre": "WatchPatrol : page « About »",
+   "url": "https://www.watchpatrol.net/about/",
+   "consulte_le": "2026-12-04",
+   "methode": "Annonces de 18 forums et places de marché (Reddit, WatchUSeek, eBay, Forum à Montres, Omega Forums…). Les prix sont des prix demandés, jamais des ventes.",
+   "x": "Each price is the median ask from one reference's own listings"
+  },
+  "c24-us": {
+   "titre": "Hypebeast (partenariat Chrono24) : « Here Are the Best-Selling Watches in the US According to Chrono24 »",
+   "url": "https://hypebeast.com/2026/02/chrono24-best-selling-watches-us-2025-info",
+   "consulte_le": "2026-12-04",
+   "methode": "Montres achetées aux États-Unis sur Chrono24 en 2025, d'après les données de la place de marché. L'article ne donne aucun prix ni chiffre de vente.",
+   "x": "the latest list considers Chrono24's global marketplace data to provide a snapshot of the models that were purchased in the US."
+  },
+  "c24-hype": {
+   "titre": "Hypebeast (partenariat Chrono24) : « Chrono24's Most Hyped Watches of the Year » (2025)",
+   "url": "https://hypebeast.com/2025/12/chrono24-best-selling-watches-2025-round-up-info",
+   "consulte_le": "2026-12-04",
+   "methode": "Hausse de la « demande » sur Chrono24 en 2025 par rapport à 2024. L'article ne dit pas comment la demande est mesurée et ne donne aucun prix.",
+   "x": "real-time findings from Chrono24's global marketplace"
+  },
+  "watchology": {
+   "titre": "The Watchology : « Seiko SKX007 price history »",
+   "url": "https://thewatchology.com/articles/seiko/seiko-skx007-price-history/",
+   "consulte_le": "2026-12-04",
+   "methode": "Article éditorial mis à jour le 19 nov. 2026. Fourchettes en dollars, sans méthode de calcul ni nombre de ventes."
+  },
+  "enc-lip": {
+   "titre": "Interencheres : Astrid Guillon, vente « Le Temps est Comté : 220 Lip & horlogerie classique », lot 77",
+   "url": "https://www.interencheres.com/en-US/art-decoration/le-temps-est-comte-220-lip-et-horlogerie-classique-dont-cartier-681078/lot-87348833.html",
+   "consulte_le": "2026-12-04",
+   "methode": "Estimation de la maison de ventes avant la vente du 19 juin 2026. Le résultat n'est pas affiché sur la page."
+  },
+  "enc-yema": {
+   "titre": "Interencheres : Jezequel – Rennes Enchères Bretagne, vente « Bijoux & Montres – Mode & Stylos », lot 334",
+   "url": "https://www.interencheres.com/en-US/art-decoration/bijoux-et-montres-mode-et-stylos-681662/lot-87271596.html",
+   "consulte_le": "2026-12-04",
+   "methode": "Estimation de la maison de ventes avant la vente du 15 juin 2026. Le résultat n'est pas affiché sur la page."
+  }
+ },
+ "avertissement": "Aucun prix réellement payé n'a pu être relevé : les résultats d'enchères consultés ne sont pas affichés (réservés aux abonnés ou absents), et eBay, Chrono24 et WatchCharts n'ont pas pu être lus. Les chiffres ci-dessous sont des prix demandés par des vendeurs, des estimations de maisons de ventes ou des fourchettes d'articles : aucun n'est une garantie de revente. Frais, commissions et taxes ne sont pas inclus sauf mention. Les dollars ne sont pas convertis.",
+ "classement_wp": [
+  {
+   "rang": 1,
+   "nom": "Omega Seamaster Diver 300M (4e génération)",
+   "taille": "42 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 4756,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 4345,
+     "haut": 5475,
+     "annonces": 1446,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 2,
+   "nom": "Tudor Black Bay 58",
+   "taille": "39 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 3100,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 2824,
+     "haut": 3350,
+     "annonces": 1190,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 3,
+   "nom": "Rolex Datejust 126334",
+   "taille": "41 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 15525,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 14476,
+     "haut": 16875,
+     "annonces": 778,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 4,
+   "nom": "Rolex Explorer II 16570",
+   "taille": "40 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 8373,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 7750,
+     "haut": 9317,
+     "annonces": 711,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 5,
+   "nom": "Cartier Santos de Cartier",
+   "taille": "",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 7150,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 6700,
+     "haut": 7657,
+     "annonces": 646,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 6,
+   "nom": "Omega Seamaster Aqua Terra 150M",
+   "taille": "41 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 4815,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 4250,
+     "haut": 5684,
+     "annonces": 627,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 7,
+   "nom": "Tudor Black Bay 41 METAS",
+   "taille": "41 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 3899,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 3649,
+     "haut": 4195,
+     "annonces": 587,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 8,
+   "nom": "Tudor Black Bay GMT",
+   "taille": "41 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 3300,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 3008,
+     "haut": 3785,
+     "annonces": 585,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 9,
+   "nom": "Tudor Black Bay 54",
+   "taille": "37 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 3500,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 3350,
+     "haut": 3799,
+     "annonces": 529,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 10,
+   "nom": "Omega Speedmaster Sapphire Sandwich",
+   "taille": "42 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 6468,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 6050,
+     "haut": 6824,
+     "annonces": 517,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 11,
+   "nom": "Seiko 5 Sports GMT",
+   "taille": "42,5 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 319,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 280,
+     "haut": 357,
+     "annonces": 508,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 12,
+   "nom": "Tudor Pelagos 39",
+   "taille": "39 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 3999,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 3773,
+     "haut": 4400,
+     "annonces": 507,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 13,
+   "nom": "Tissot PRX Powermatic 80",
+   "taille": "40 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 475,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 425,
+     "haut": 524,
+     "annonces": 485,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 14,
+   "nom": "Seiko Lord Matic",
+   "taille": "36 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 330,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 285,
+     "haut": 400,
+     "annonces": 472,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 15,
+   "nom": "Rolex GMT-Master II « Batman »",
+   "taille": "40 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 18395,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 17400,
+     "haut": 19100,
+     "annonces": 469,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 16,
+   "nom": "Rolex Datejust 126300",
+   "taille": "41 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 11200,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 10000,
+     "haut": 11983,
+     "annonces": 467,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 17,
+   "nom": "Oris Big Crown Pointer Date",
+   "taille": "40 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 1085,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 900,
+     "haut": 1350,
+     "annonces": 459,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 18,
+   "nom": "Tudor Pelagos FXD",
+   "taille": "42 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 3258,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 3106,
+     "haut": 3599,
+     "annonces": 442,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 19,
+   "nom": "Seiko 5 Sports",
+   "taille": "",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 220,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 180,
+     "haut": 265,
+     "annonces": 428,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 20,
+   "nom": "Tudor Black Bay 58 GMT",
+   "taille": "39 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 4256,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 3998,
+     "haut": 4599,
+     "annonces": 424,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 21,
+   "nom": "Seiko Prospex Diver 1965",
+   "taille": "40,5 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 793,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 706,
+     "haut": 895,
+     "annonces": 420,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 22,
+   "nom": "Rolex Submariner 126610LN",
+   "taille": "",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 14473,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 13577,
+     "haut": 15000,
+     "annonces": 406,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 23,
+   "nom": "Omega Seamaster",
+   "taille": "41 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 981,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 700,
+     "haut": 1800,
+     "annonces": 405,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 24,
+   "nom": "Omega Seamaster Diver 300M",
+   "taille": "42 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 3895,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 3008,
+     "haut": 4500,
+     "annonces": 394,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "rang": 25,
+   "nom": "Rolex Datejust 16233",
+   "taille": "36 mm",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 6950,
+     "source": "wp-top",
+     "url": "https://www.watchpatrol.net/discover/top-watches/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 6200,
+     "haut": 7500,
+     "annonces": 388,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  }
+ ],
+ "c24_us": [
+  {
+   "rang": 1,
+   "nom": "Rolex GMT-Master II",
+   "ref": "126710BLNR « Batman »",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 18300,
+     "source": "wp-about",
+     "url": "https://www.watchpatrol.net/discover/brands/rolex/gmt-master-ii/",
+     "le": "2026-12-04",
+     "date_type": "prix au",
+     "bas": 17400,
+     "haut": 19099,
+     "annonces": 470,
+     "fourchette": "fourchette de la référence"
+    }
+   ]
+  },
+  {
+   "rang": 2,
+   "nom": "Omega Speedmaster Professional Moonwatch",
+   "ref": "310.30.42.50.01.002",
+   "prix": []
+  },
+  {
+   "rang": 3,
+   "nom": "Vacheron Constantin Overseas",
+   "ref": "4500V/110A-B128",
+   "prix": []
+  },
+  {
+   "rang": 4,
+   "nom": "Grand Seiko Heritage « Snowflake »",
+   "ref": "SBGA211",
+   "prix": []
+  },
+  {
+   "rang": 5,
+   "nom": "Tudor Pelagos",
+   "ref": "25407N",
+   "prix": []
+  },
+  {
+   "rang": 6,
+   "nom": "IWC Ingenieur Automatic 40",
+   "ref": "IW328908",
+   "prix": []
+  },
+  {
+   "rang": 7,
+   "nom": "Cartier Santos de Cartier",
+   "ref": "WSSA0029",
+   "prix": []
+  },
+  {
+   "rang": 8,
+   "nom": "Girard-Perregaux Laureato",
+   "ref": "81010-11-431-11A",
+   "prix": []
+  },
+  {
+   "rang": 9,
+   "nom": "Zenith Chronomaster Sport",
+   "ref": "03.3100.3600/69.M3100",
+   "prix": []
+  },
+  {
+   "rang": 10,
+   "nom": "Seiko Prospex Alpinist",
+   "ref": "SBDC091",
+   "prix": []
+  }
+ ],
+ "c24_hype": [
+  {
+   "rang": 1,
+   "nom": "Tissot PRX, cadran vert",
+   "ref": "T137.410.11.091.00",
+   "demande": "+210 % de demande par rapport à 2024"
+  },
+  {
+   "rang": 2,
+   "nom": "Cartier Tank Solo",
+   "ref": "WSTA0028",
+   "demande": "+151,2 % de demande en 2025"
+  },
+  {
+   "rang": 3,
+   "nom": "Rolex Daytona, cadran noir",
+   "ref": "126500LN",
+   "demande": "+81,9 % de demande"
+  },
+  {
+   "rang": 4,
+   "nom": "Omega Seamaster Diver 300M",
+   "ref": "210.30.42.20.03.002",
+   "demande": "+81,3 % de demande"
+  },
+  {
+   "rang": 5,
+   "nom": "Grand Seiko Heritage",
+   "ref": "SBGA413",
+   "demande": "+59,4 % de demande"
+  }
+ ],
+ "anciens": [
+  {
+   "nom": "Seiko SKX007 (7S26-0020)",
+   "ref": "mod-seiko-skx007",
+   "cal": "cal-seiko-7s26",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 295,
+     "source": "wp-about",
+     "url": "https://www.watchpatrol.net/discover/brands/seiko/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 250,
+     "haut": 350,
+     "annonces": 319,
+     "fourchette": "fourchette affichée sans libellé"
+    },
+    {
+     "type": "editorial",
+     "devise": "USD",
+     "bas": 250,
+     "haut": 400,
+     "source": "watchology",
+     "url": "https://thewatchology.com/articles/seiko/seiko-skx007-price-history/",
+     "le": "2026-11-19",
+     "date_type": "article mis à jour le",
+     "etat": "exemplaire propre, série K (export), fin 2026"
+    },
+    {
+     "type": "editorial",
+     "devise": "USD",
+     "bas": 600,
+     "haut": 1000,
+     "plus": true,
+     "source": "watchology",
+     "url": "https://thewatchology.com/articles/seiko/seiko-skx007-price-history/",
+     "le": "2026-11-19",
+     "date_type": "article mis à jour le",
+     "etat": "série J (marché japonais), bel exemplaire ; le tableau du même article dit « 1 000 $ et plus » pour les plus beaux",
+     "note": "Le texte et le tableau de l'article ne concordent pas tout à fait."
+    }
+   ]
+  },
+  {
+   "nom": "Seiko 5 (toutes références)",
+   "ref": "mod-seiko-5",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 150,
+     "source": "wp-about",
+     "url": "https://www.watchpatrol.net/discover/brands/seiko/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 120,
+     "haut": 195,
+     "annonces": 365,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "nom": "Seiko Lord Matic",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 330,
+     "source": "wp-about",
+     "url": "https://www.watchpatrol.net/discover/brands/seiko/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 285,
+     "haut": 400,
+     "annonces": 475,
+     "fourchette": "fourchette affichée sans libellé"
+    }
+   ]
+  },
+  {
+   "nom": "Seiko 6139 (chronographe automatique, 1969 et après)",
+   "ref": "mod-seiko-5-sports-speed-timer",
+   "cal": "cal-seiko-6139",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 685,
+     "source": "wp-about",
+     "url": "https://www.watchpatrol.net/discover/brands/seiko/6139/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 590,
+     "haut": 786,
+     "annonces": 22,
+     "fourchette": "bas / haut affichés"
+    },
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": null,
+     "valeur": 1195,
+     "source": "wp-about",
+     "url": "https://www.watchpatrol.net/fr/annonce/3597714/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "etat": "6139-6002 « Pepsi » de 1971, révisé en juillet 2026 (annonce d'un marchand)"
+    }
+   ]
+  },
+  {
+   "nom": "Vostok Amphibia",
+   "ref": "mod-vostok-amphibia",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 101,
+     "source": "wp-about",
+     "url": "https://www.watchpatrol.net/de/entdecken/marken/vostok/amphibia/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 90,
+     "haut": 135,
+     "annonces": 102,
+     "fourchette": "bas / haut affichés",
+     "note": "La même page liste aussi des annonces à 173 et 175 $, au-dessus du « haut » affiché."
+    }
+   ]
+  },
+  {
+   "nom": "Yema Sous Marine",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 438,
+     "source": "wp-about",
+     "url": "https://www.watchpatrol.net/discover/brands/yema/sous-marine/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 215,
+     "haut": 498,
+     "annonces": 17,
+     "fourchette": "bas / haut affichés",
+     "note": "Peu d'annonces (17) : chiffre fragile."
+    }
+   ]
+  },
+  {
+   "nom": "Yema Superman (vers 1968-1970, calibre FE 3611)",
+   "prix": [
+    {
+     "type": "estimation",
+     "devise": "EUR",
+     "bas": 350,
+     "haut": 550,
+     "source": "enc-yema",
+     "url": "https://www.interencheres.com/en-US/art-decoration/bijoux-et-montres-mode-et-stylos-681662/lot-87271596.html",
+     "le": "2026-06-15",
+     "date_type": "vente du",
+     "etat": "en état de marche lors de l'expertise, micro-rayures, insert de lunette patiné",
+     "note": "Estimation avant vente, résultat non affiché. Frais non précisés."
+    }
+   ]
+  },
+  {
+   "nom": "Lip Nautic-Ski Electronic (réf. 42982, vers 1972-1976)",
+   "prix": [
+    {
+     "type": "estimation",
+     "devise": "EUR",
+     "bas": 220,
+     "haut": 280,
+     "source": "enc-lip",
+     "url": "https://www.interencheres.com/en-US/art-decoration/le-temps-est-comte-220-lip-et-horlogerie-classique-dont-cartier-681078/lot-87348833.html",
+     "le": "2026-06-19",
+     "date_type": "vente du",
+     "etat": "usures au cadran et au boîtier, à réviser, fonctionnement non garanti",
+     "note": "Mouvement électromécanique R184, pas mécanique. Estimation avant vente, résultat non affiché. Frais non précisés."
+    }
+   ]
+  },
+  {
+   "nom": "Omega Seamaster 300 réf. 165.024 (années 1960)",
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 6944,
+     "source": "wp-about",
+     "url": "https://www.watchpatrol.net/discover/brands/omega/seamaster-300/",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "bas": 6066,
+     "haut": 7331,
+     "annonces": 40,
+     "fourchette": "fourchette de la référence"
+    }
+   ]
+  }
+ ]
+}

@@ -44,6 +44,12 @@ Espace accessible depuis l'onglet Plus. L'accueil montre les parcours, chacun av
 - Seuils chiffrés enseignés seulement avec leur source et leur contexte (critères COSC de certification d'un mouvement neuf, test ISO 1413 décrit par Wikipédia). Non enseigné faute de source vérifiée : seuils « bon / mauvais » d'amplitude ou d'erreur de repère. Le démontage est présenté comme l'inverse du montage de la notice, déduction signalée.
 - Contenu : `outils/academie/lecons.py`. Construire : `python3 outils/academie/construire.py CACHE` (télécharge les révisions citées, refuse de produire `outils/academie/academie.json` si un extrait n'est pas retrouvé), puis `python3 outils/build.py`.
 
+## Brocante (v2.15)
+Deux pages dans l'onglet Plus, section « Brocante », utilisables hors ligne (contenu intégré à `index.html`).
+- **À chercher pour débuter** : cinq pistes de montres pour une première restauration (ETA/Unitas 6497-6498, montres de poche américaines, montres suisses courantes à remontage manuel, Seiko 7S26, Vostok à remontage manuel), ce qui compte, ce qu'il vaut mieux laisser, et six points à vérifier sur place. Chaque conseil cite mot pour mot un message de forum (auteur, date, lien ; marqué « supposé ») ou un article de Wikipédia à une révision précise. Chaque piste renvoie aux fiches de calibres, aux notices relevées et aux leçons de l'Académie quand elles existent, et dit quand rien n'est documenté. Contenu : `outils/brocante/chercher.json`.
+- **Modèles recherchés et prix** : trois classements publiés, chacun avec sa méthode (WatchPatrol : nombre d'annonces ; Chrono24 via Hypebeast : achats aux États-Unis en 2025, hausse de la demande en 2025), et neuf modèles anciens qu'on peut croiser en brocante. Chaque prix porte son type (prix demandé, estimation d'enchères, fourchette d'article), sa devise (pas de conversion), sa date, son nombre d'annonces et sa source. Aucun prix réellement vendu n'a pu être relevé : c'est dit en tête de page, et un modèle sans prix relevé affiche « non relevé ». Contenu : `outils/brocante/recherches.py` produit `recherches.json`.
+- Relevé du 2026-12-04. Les prix changent : refaire le relevé avant de s'en servir pour acheter ou vendre.
+
 ## Installer
 - iPhone : ouvrir l'adresse GitHub Pages dans Safari, Partager › « Sur l'écran d'accueil ».
 - Android : ouvrir dans Chrome, menu › « Installer l'application ».
