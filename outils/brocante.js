@@ -6,6 +6,7 @@ const BROC_TYPES = {
   demande: ["Prix demandé", "warn", "Ce qu'un vendeur affiche dans une annonce. Ce n'est pas un prix de vente."],
   estimation: ["Estimation d'enchères", "warn", "Fourchette annoncée par la maison de ventes avant la vente."],
   editorial: ["Fourchette d'article", "warn", "Fourchette donnée par un article, sans méthode publiée."],
+  cite: ["Prix cité", "warn", "Prix mentionné dans un message ou un article, à sa date."],
   vendu: ["Prix vendu", "ok", "Prix réellement payé."]
 };
 function brocMoney(v, dev) {
@@ -18,10 +19,10 @@ function brocLien(url, text) { return h("a", { href: url, target: "_blank", rel:
 /* Une citation : extrait mot pour mot (anglais), auteur, date, source et niveau de confiance. */
 function brocCite(c, sources) {
   const s = sources[c.s] || {};
-  const forum = s.type === "forum";
+  const forum = s.type === "forum", article = s.type === "article";
   return h("div", { class: "ac-src" },
     h("span", { class: "ac-src-t" }, forum ? `${c.qui || "Intervenant"}, ${fmtDate(c.le)}` : s.titre || "Source",
-      forum ? pill("Avis de forum · supposé", "warn") : pill("Probable", "accent")),
+      forum ? pill("Avis de forum · supposé", "warn") : article ? pill("Article · supposé", "warn") : pill("Probable", "accent")),
     c.texte ? h("span", { class: "muted", text: c.texte }) : null,
     h("q", { class: "ac-src-x", lang: "en", text: c.x }),
     h("span", { class: "ac-src-m" },
@@ -48,6 +49,22 @@ function viewBrocChercher() {
       h("h1", { text: "Montres pour une première restauration" }),
       h("p", { text: "Ce qu'il faut chercher, ce qu'il vaut mieux laisser, et ce que l'application documente déjà pour chaque piste." }),
       h("p", { class: "note", text: D.methode })),
+    h("section", null, secHead("Liste prioritaire"),
+      h("p", { class: "note", text: D.priorite_regle }),
+      h("div", { class: "broc-cands" }, D.priorites.map((m) => h("article", { class: "card broc-cand" },
+        h("div", { class: "broc-prio-h" }, h("span", { class: "broc-prio-n", text: String(m.rang) }), h("h3", { text: m.nom })),
+        h("p", { class: "small mono", text: "Calibre : " + m.calibre }),
+        h("div", { class: "broc-regles" },
+          pill(m.regles.sources ? `${m.regles.sources} source${m.regles.sources > 1 ? "s" : ""} pour apprendre` : "Aucune source pour apprendre", m.regles.sources >= 2 ? "ok" : m.regles.sources ? "" : "warn"),
+          pill(m.regles.manuel_sans_date ? "Manuel, sans date" : "Automatique ou date", m.regles.manuel_sans_date ? "ok" : ""),
+          pill(m.regles.doc ? "Documentée dans l'appli" : "Pas dans l'appli", m.regles.doc ? "ok" : "")),
+        m.prix.map((p) => brocPrix(p, S0)),
+        brocCites("Pourquoi", m.cites, S0),
+        brocCites("Prudence", m.prudence, S0),
+        h("p", { class: "note", text: m.cal_note }),
+        (m.cal || m.mod) ? h("div", { class: "btns" },
+          m.cal ? h("button", { class: "btn small", type: "button", onclick: () => push({ t: "refcal", id: m.cal }) }, icon("book"), "Calibre " + nomCal(m.cal)) : null,
+          m.mod ? h("button", { class: "btn small", type: "button", onclick: () => push({ t: "refmod", id: m.mod }) }, icon("watch"), nomMod(m.mod)) : null) : null)))),
     h("section", null, secHead("Sur place"),
       h("div", { class: "list" }, D.sur_place.map((p, i) => h("div", { class: "row static broc-pt" },
         h("span", { class: "ac-bloc-n", text: String(i + 1) }),
@@ -90,7 +107,9 @@ function brocPrix(p, sources) {
   let montant;
   if (p.mediane != null) montant = `${brocMoney(p.mediane, p.devise)} (médiane)` + (p.bas != null ? ` · ${brocMoney(p.bas, p.devise)} – ${brocMoney(p.haut, p.devise)}` : "");
   else if (p.valeur != null) montant = brocMoney(p.valeur, p.devise);
+  else if (p.haut == null) montant = `${brocMoney(p.bas, p.devise)}${p.plus ? " et plus" : ""}`;
   else montant = `${brocMoney(p.bas, p.devise)} – ${brocMoney(p.haut, p.devise)}${p.plus ? " et plus" : ""}`;
+  if (p.environ) montant = "environ " + montant;
   return h("div", { class: "broc-prix" },
     h("div", { class: "broc-prix-l" }, h("span", { class: "broc-montant", text: montant }), pill(t[0], t[1])),
     h("span", { class: "sub" }, [p.annonces ? `${p.annonces.toLocaleString("fr-FR")} annonces` : null, p.fourchette || null, `${p.date_type} ${fmtDate(p.le)}`, `devise : ${p.devise}`].filter(Boolean).join(" · ")),
