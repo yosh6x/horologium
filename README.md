@@ -68,3 +68,7 @@ Deux pages dans l'onglet Plus, section « Brocante », utilisables hors ligne (c
 - Pas de synchronisation entre appareils : un export/import JSON sert de sauvegarde et de transfert.
 - Sur iPhone, le stockage d'un site non installé peut être effacé par le système ; installer l'application et exporter régulièrement.
 - Prototype autonome : la cible long terme reste React + API Python + PostgreSQL.
+
+### Mes photos (v2.21)
+
+Chaque montre des pages Brocante a un bouton « Ajouter ma photo ». On enregistre une image trouvée sur Google Images (appui long, « Enregistrer l'image »), puis on la choisit dans l'application. Elle est gardée dans le stockage local du téléphone, comme les photos de l'atelier, elle s'affiche hors ligne et part dans l'export de sauvegarde. Rien n'est copié dans ce dépôt ni publié sur le site, parce que ces images ont des droits d'auteur et que le dépôt est public.
