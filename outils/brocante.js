@@ -65,7 +65,13 @@ function viewBrocChercher() {
       h("div", { class: "broc-cands" }, D.priorites.map((m) => h("article", { class: "card broc-cand" },
         h("div", { class: "broc-prio-h" }, h("span", { class: "broc-prio-n", text: String(m.rang) }), h("h3", { class: "broc-nom", text: m.nom })),
         brocPhoto(m),
+        m.verso ? brocPhoto({ nom: m.nom + " (dos)", photo: m.verso }) : m.verso_note ? h("p", { class: "note", text: m.verso_note }) : null,
         h("p", { class: "small muted", text: "Mouvement : " + m.calibre }),
+        m.reperes && m.reperes.length ? h("div", { class: "broc-reperes" }, h("span", { class: "ac-h", text: "Pour la reconnaître" }),
+          h("ol", null, m.reperes.map((r) => h("li", null, h("span", { text: r.texte }),
+            r.cite.k === "deduit"
+              ? h("details", { class: "ac-srcs" }, h("summary", null, icon("book"), "Déduit"), h("div", { class: "ac-srcs-corps" }, h("div", { class: "ac-src" }, h("span", { class: "ac-src-t" }, "Raisonnement", pill("Déduit", "warn")), h("span", { class: "ac-src-x", text: r.cite.x }))))
+              : brocCites("Source", [r.cite], S0))))) : null,
         h("div", { class: "broc-regles" },
           pill(m.regles.sources ? `${m.regles.sources} source${m.regles.sources > 1 ? "s" : ""} pour apprendre` : "Aucune source pour apprendre", m.regles.sources >= 2 ? "ok" : m.regles.sources ? "" : "warn"),
           pill(m.regles.manuel_sans_date ? "Manuel, sans date" : "Automatique ou date", m.regles.manuel_sans_date ? "ok" : ""),
