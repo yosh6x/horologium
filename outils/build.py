@@ -328,6 +328,34 @@ h1.ac-q { font-size: 1.25rem; line-height: 1.35; }
 .ac-corr.ok .ac-verdict { color: var(--ok); } .ac-corr.bad .ac-verdict { color: var(--bad); }
 .ac-actions { margin-top: 4px; }
 .mic-prog {""")
+# ---------- Brocante (outils/brocante.js, contenus outils/brocante/chercher.json et recherches.json) ----------
+broc = ('const BROC_CHERCHER = ' + _json.dumps(_json.loads((base / 'brocante' / 'chercher.json').read_text()), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'
+        + 'const BROC_COTES = ' + _json.dumps(_json.loads((base / 'brocante' / 'recherches.json').read_text()), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'
+        + (base / 'brocante.js').read_text())
+rep('      else if (cur.t === "acadq") [title, content] = viewAcadQuiz();',
+    '      else if (cur.t === "acadq") [title, content] = viewAcadQuiz();\n'
+    '      else if (cur.t === "broc") [title, content] = viewBrocChercher();\n'
+    '      else if (cur.t === "broccotes") [title, content] = viewBrocCotes();')
+rep('function viewSpace(k) {', broc + '\nfunction viewSpace(k) {')
+rep('.mic-prog {', """.broc-cands { display: flex; flex-direction: column; gap: 12px; }
+.broc-cand { display: flex; flex-direction: column; gap: 6px; }
+.broc-cand h3 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+.broc-cand > p { margin: 0; }
+.broc-appli { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; }
+.broc-appli p { margin: 0 0 8px; }
+.broc-pt { align-items: flex-start; }
+.broc-pt .ttl { white-space: normal; }
+.row.static .ttl, .row.static .sub { white-space: normal; overflow-wrap: anywhere; }
+.broc-rang { flex: 0 0 28px; font-family: var(--f-mono); font-weight: 600; color: var(--accent); align-self: flex-start; padding-top: 2px; }
+.broc-prix { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: 1px dashed var(--line); }
+.broc-prix:first-of-type { border-top: 0; }
+.broc-prix-l { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.broc-montant { font-family: var(--f-mono); font-weight: 600; }
+.broc-prix .sub { font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
+.broc-prix a { color: var(--accent); }
+.broc-srcs { margin: 0 0 8px; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: .86rem; }
+.broc-srcs a { color: var(--accent); }
+.mic-prog {""")
 # boot extras
 rep('boot();\n</script>', '''window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); S.installEvt = e; scheduleRender(); });
 try { S.lastExport = localStorage.getItem("horologium-dernier-export"); } catch {}

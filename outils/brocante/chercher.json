@@ -1,0 +1,452 @@
+{
+ "maj": "2026-12-04",
+ "methode": "Liste construite à partir de conseils publiés par des horlogers amateurs et professionnels sur deux forums spécialisés (citations mot pour mot, en anglais, avec auteur et date), recoupés avec ce que l'application documente déjà : fiches de calibres, notices du fabricant relevées, leçons de l'Académie. Un avis de forum reste un avis : il est marqué « supposé ». L'ordre de la liste n'est pas un classement.",
+ "sources": {
+  "omf-starter": {
+   "type": "forum",
+   "titre": "Omega Forums : « Good starter movement to pull apart (to learn!) »",
+   "url": "https://omegaforums.net/threads/good-starter-movement-to-pull-apart-to-learn.104010/",
+   "periode": "31 oct. – 5 nov. 2019",
+   "consulte_le": "2026-12-04"
+  },
+  "omf-servicing": {
+   "type": "forum",
+   "titre": "Omega Forums : « Experiences/Tips on getting started with servicing for myself? » (page 1)",
+   "url": "https://omegaforums.net/threads/experiences-tips-on-getting-started-with-servicing-for-myself.180073/",
+   "periode": "13 – 22 janv. 2025",
+   "consulte_le": "2026-12-04"
+  },
+  "wrt-practice": {
+   "type": "forum",
+   "titre": "Watch Repair Talk : « Best movements for practice » (page 3)",
+   "url": "https://www.watchrepairtalk.com/topic/1970-best-movements-for-practice/page/3",
+   "periode": "2015 – 2017",
+   "consulte_le": "2026-12-04"
+  },
+  "wrt-first": {
+   "type": "forum",
+   "titre": "Watch Repair Talk : « Watch for first project? »",
+   "url": "https://watchrepairtalk.com/topic/14481-watch-for-first-project",
+   "periode": "17 – 19 avr. 2020",
+   "consulte_le": "2026-12-04"
+  },
+  "wp-seiko": {
+   "type": "wikipedia",
+   "titre": "Wikipédia (en) : Seiko",
+   "url": "https://en.wikipedia.org/w/index.php?title=Seiko&oldid=1389391038",
+   "periode": "révision du 3 déc. 2026",
+   "consulte_le": "2026-12-04",
+   "licence": "CC BY-SA 4.0"
+  },
+  "wp-vostok": {
+   "type": "wikipedia",
+   "titre": "Wikipédia (en) : Vostok (watches)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Vostok_(watches)&oldid=1388595633",
+   "periode": "révision du 28 nov. 2026",
+   "consulte_le": "2026-12-04",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ "criteres": [
+  {
+   "titre": "Un gros mouvement à remontage manuel",
+   "texte": "Les pièces sont plus grandes, moins nombreuses et supportent mieux les maladresses. C'est le mouvement utilisé dans les écoles d'horlogerie, d'après plusieurs intervenants.",
+   "cites": [
+    {
+     "s": "omf-servicing",
+     "qui": "Archer",
+     "le": "2025-01-16",
+     "x": "Starting with an ETA 6497 or clone is good advice. There's a reason most watchmaking schools use these. They are large, parts are relatively easy to find, and the parts are robust to withstand ham fisted beginners."
+    },
+    {
+     "s": "omf-starter",
+     "qui": "omegasaso12",
+     "le": "2019-10-31",
+     "x": "Unitas 6497/8. Big and not much parts to play for rookie."
+    }
+   ]
+  },
+  {
+   "titre": "Des pièces détachées qu'on trouve",
+   "texte": "Avant d'acheter, vérifie qu'on trouve des pièces pour ce mouvement. Un second mouvement identique, même en panne, sert de réserve.",
+   "cites": [
+    {
+     "s": "omf-servicing",
+     "qui": "Pip",
+     "le": "2025-01-14",
+     "x": "make sure that you can get spare parts for whatever it is you tackle."
+    },
+    {
+     "s": "omf-servicing",
+     "qui": "Mkewatch",
+     "le": "2025-01-19",
+     "x": "recommend you get a second movement to the one you are going to use for practice."
+    }
+   ]
+  },
+  {
+   "titre": "Un fabricant courant, 15 rubis ou plus",
+   "texte": "Un mouvement suisse courant (ETA, AS, FE) d'au moins 15 rubis est un bon terrain d'entraînement.",
+   "cites": [
+    {
+     "s": "wrt-practice",
+     "qui": "anilv",
+     "le": "2017-02-17",
+     "x": "Any swiss movement with a jewel count of 15 and above is good. I would stick with the more common makers, ETA, AS, FE."
+    },
+    {
+     "s": "wrt-first",
+     "qui": "mikepilk",
+     "le": "2020-04-18",
+     "x": "I don't buy movement with less than 15 jewels."
+    }
+   ]
+  },
+  {
+   "titre": "Sans date ni jour pour commencer",
+   "texte": "Les complications de calendrier ajoutent des pièces : garde-les pour plus tard.",
+   "cites": [
+    {
+     "s": "wrt-practice",
+     "qui": "szbalogh",
+     "le": "2017-02-17",
+     "x": "I would leave for the end the wristwatches with date and day complications."
+    },
+    {
+     "s": "wrt-first",
+     "qui": "Nucejoe",
+     "le": "2020-04-17",
+     "x": "Pocket watches are easier to work on as they generally lack date complications and are larger in size."
+    }
+   ]
+  },
+  {
+   "titre": "Une montre qui marche, de préférence",
+   "texte": "Une montre qui fonctionne te sert de référence : tu sais qu'elle doit fonctionner après ton remontage.",
+   "cites": [
+    {
+     "s": "wrt-practice",
+     "qui": "anilv",
+     "le": "2015-04-21",
+     "x": "try to get a watch advertised as running."
+    },
+    {
+     "s": "omf-servicing",
+     "qui": "sheepdoll",
+     "le": "2025-01-13",
+     "x": "There is a temptation to go for cheap non working stuff."
+    }
+   ]
+  }
+ ],
+ "eviter": [
+  {
+   "titre": "Timex, Ebauches Bettlach (EB) et autres échappements à goupilles, mouvements de dame",
+   "cites": [
+    {
+     "s": "wrt-practice",
+     "qui": "anilv",
+     "le": "2017-02-17",
+     "x": "Avoid....Timex, EB (or any pin-levers), ladies sized movements."
+    }
+   ],
+   "nuance": {
+    "s": "wrt-practice",
+    "qui": "szbalogh",
+    "le": "2017-02-17",
+    "x": "After cleaning and service it is surprisingly accurate.",
+    "texte": "Un autre intervenant n'est pas d'accord pour l'EB 1197."
+   }
+  },
+  {
+   "titre": "La petite seconde, fragile côté cadran",
+   "cites": [
+    {
+     "s": "wrt-practice",
+     "qui": "anilv",
+     "le": "2017-02-17",
+     "x": "its quite easy for a beginner to break the sub-seconds pivot where it sticks out on the dial side"
+    }
+   ]
+  },
+  {
+   "titre": "Les montres très anciennes",
+   "cites": [
+    {
+     "s": "omf-starter",
+     "qui": "Deafboy",
+     "le": "2019-11-05",
+     "x": "the older the watch the more challenging it becomes."
+    },
+    {
+     "s": "omf-starter",
+     "qui": "Deafboy",
+     "le": "2019-11-05",
+     "x": "I would stick with a watch made after 1950 as a starter movement."
+    }
+   ]
+  },
+  {
+   "titre": "Le spiral déjà abîmé",
+   "cites": [
+    {
+     "s": "omf-servicing",
+     "qui": "sheepdoll",
+     "le": "2025-01-13",
+     "x": "Hairsprings are easy to mess up. A lot of the beater out there have messed up hairsprings."
+    }
+   ]
+  }
+ ],
+ "candidats": [
+  {
+   "id": "unitas",
+   "titre": "Montre de poche ou grosse montre à mouvement ETA / Unitas 6497 ou 6498",
+   "resume": "Le mouvement le plus cité pour apprendre. Remontage manuel, 36,6 mm, 17 rubis, sans date.",
+   "pourquoi": [
+    {
+     "s": "omf-starter",
+     "qui": "Archer",
+     "le": "2019-10-31",
+     "x": "ETA 6497/6498 are used in watchmaking schools for a reason."
+    },
+    {
+     "s": "omf-servicing",
+     "qui": "JimInOz",
+     "le": "2025-01-17",
+     "x": "get a decent Swiss 6497 or 6498 to get familiar with. These are easy to work on and don't have the floppy jewels/pivots etc that the Chinese clones have."
+    }
+   ],
+   "prudence": [
+    {
+     "s": "wrt-first",
+     "qui": "Jon",
+     "le": "2020-04-18",
+     "x": "the escape wheel pinions are really easy to break and the lyre springs will ping out very easily.",
+     "texte": "À propos des copies chinoises ST 36."
+    },
+    {
+     "s": "wrt-practice",
+     "qui": "anilv",
+     "le": "2017-02-17",
+     "x": "its quite easy for a beginner to break the sub-seconds pivot where it sticks out on the dial side",
+     "texte": "Le 6497 et le 6498 ont une petite seconde (fiche du calibre)."
+    }
+   ],
+   "calibres": [
+    "cal-eta-6498-2",
+    "cal-eta-6498-1"
+   ],
+   "appli": "Notice ETA du 6498-2 relevée dans l'application : 36 étapes de montage, et la vue 3D pièce par pièce.",
+   "lecons": [
+    "organes",
+    "rouage",
+    "echappement"
+   ]
+  },
+  {
+   "id": "poche-us",
+   "titre": "Montre de poche américaine (Waltham, Elgin)",
+   "resume": "Grosses pièces, souvent vendues pour pas cher, même en panne.",
+   "pourquoi": [
+    {
+     "s": "wrt-first",
+     "qui": "JohnR725",
+     "le": "2020-04-18",
+     "x": "The best approach would be starting with a broken American pocket watch because it's big 16 size is ideal."
+    },
+    {
+     "s": "wrt-first",
+     "qui": "mikepilk",
+     "le": "2020-04-18",
+     "x": "I started with American pocket watches - mainly Waltham and Elgin , as parts (and scrap movements) were easy to find."
+    },
+    {
+     "s": "wrt-first",
+     "qui": "JGrainger",
+     "le": "2020-04-18",
+     "x": "this is probably the least appreciated size (cheap)",
+     "texte": "À propos de la taille 12."
+    }
+   ],
+   "prudence": [
+    {
+     "s": "omf-servicing",
+     "qui": "JimInOz",
+     "le": "2025-01-17",
+     "x": "Most pocket watches you'll find will be bucket cases and they can be very difficult to work on."
+    },
+    {
+     "s": "wrt-first",
+     "qui": "JGrainger",
+     "le": "2020-04-18",
+     "x": "most parts have to be taken from other watches unless you've got access to NOS parts."
+    }
+   ],
+   "calibres": [],
+   "appli": "Aucune fiche ni notice dans l'application pour ces mouvements pour l'instant.",
+   "lecons": [
+    "organes",
+    "rouage"
+   ]
+  },
+  {
+   "id": "suisse-manuelle",
+   "titre": "Montre suisse mécanique courante, sans date (ETA, AS, FE)",
+   "resume": "Une montre-bracelet ordinaire des années 1950 à 1980, à remontage manuel, 15 rubis ou plus.",
+   "pourquoi": [
+    {
+     "s": "wrt-practice",
+     "qui": "anilv",
+     "le": "2017-02-17",
+     "x": "I would stick with the more common makers, ETA, AS, FE."
+    },
+    {
+     "s": "omf-starter",
+     "qui": "redpcar",
+     "le": "2019-11-01",
+     "x": "The AS1187 was very common among the generic Swiss watch industry."
+    }
+   ],
+   "prudence": [
+    {
+     "s": "wrt-first",
+     "qui": "mikepilk",
+     "le": "2020-04-18",
+     "x": "The problem is you will find plenty of broken jewels in the movements."
+    }
+   ],
+   "calibres": [
+    "cal-eta-2801-2",
+    "cal-eta-2804-2"
+   ],
+   "appli": "Deux calibres ETA à remontage manuel ont leur notice relevée dans l'application : 2801-2 (sans date, 40 étapes) et 2804-2 (avec date, 46 étapes). Les calibres AS et FE n'y sont pas encore documentés.",
+   "lecons": [
+    "organes",
+    "rouage",
+    "rubis",
+    "antichoc"
+   ]
+  },
+  {
+   "id": "seiko-7s26",
+   "titre": "Seiko automatique à calibre 7S26 (Seiko 5, SKX007, SNK)",
+   "resume": "Automatique avec jour et date : cité pour apprendre, mais jugé moins facile que le 6497 par une débutante.",
+   "pourquoi": [
+    {
+     "s": "omf-starter",
+     "qui": "timjohn",
+     "le": "2019-11-01",
+     "x": "Seiko 7S26..."
+    }
+   ],
+   "prudence": [
+    {
+     "s": "omf-starter",
+     "qui": "Eve",
+     "le": "2019-11-04",
+     "x": "i found working on these much easier then the two SEIKOS mentioned above.",
+     "texte": "Elle compare deux copies du 6497/6498 avec le Seiko."
+    },
+    {
+     "s": "wrt-practice",
+     "qui": "anilv",
+     "le": "2017-02-17",
+     "x": "Seiko's are good but you wont learn about hand-winding clutches and reversor wheel on most of their common movements."
+    }
+   ],
+   "reperer_cites": [
+    {
+     "s": "wp-seiko",
+     "x": "A recessed crown at the 4 o'clock position",
+     "texte": "Un des cinq attributs d'une Seiko 5, avec le jour et la date au cadran et le remontage automatique."
+    },
+    {
+     "s": "wp-seiko",
+     "x": "The day and the date displayed on the dial"
+    }
+   ],
+   "calibres": [
+    "cal-seiko-7s26"
+   ],
+   "modeles": [
+    "mod-seiko-5",
+    "mod-seiko-snk381",
+    "mod-seiko-skx007"
+   ],
+   "appli": "Fiche du 7S26 avec trois guides techniques Seiko en lien (pas d'étapes relevées dans l'application).",
+   "lecons": [
+    "automatique",
+    "organes"
+   ]
+  },
+  {
+   "id": "vostok",
+   "titre": "Vostok à remontage manuel (Amphibia 2409, Komandirskie 2414A)",
+   "resume": "Courantes et documentées dans le référentiel. Aucune des sources lues ne les recommande pour débuter : à toi de juger.",
+   "pourquoi": [],
+   "prudence": [
+    {
+     "s": "wp-vostok",
+     "x": "A significant volume of fake ''Vostok'' watches was produced by third parties in Western Europe and the US."
+    }
+   ],
+   "reperer_cites": [
+    {
+     "s": "wp-vostok",
+     "x": "The Vostok ''Komandirskie'', marked \"ЗАКАЗ МО СССР\", meaning \"Ordered by the Ministry of Defence of the [[USSR]]\""
+    }
+   ],
+   "calibres": [
+    "cal-vostok-2409",
+    "cal-vostok-2414a"
+   ],
+   "modeles": [
+    "mod-vostok-amphibia"
+   ],
+   "appli": "Fiches des calibres d'après Wikipédia (17 rubis, 19 800 A/h, remontage manuel). Pas de notice dans l'application.",
+   "lecons": [
+    "organes",
+    "rouage"
+   ]
+  }
+ ],
+ "sur_place": [
+  {
+   "texte": "Préfère une montre annoncée comme fonctionnant : remonte-la quelques tours et écoute le tic-tac.",
+   "s": "wrt-practice",
+   "qui": "anilv",
+   "le": "2015-04-21",
+   "x": "try to get a watch advertised as running."
+  },
+  {
+   "texte": "Compte les rubis s'ils sont indiqués (cadran ou mouvement) : 15 ou plus.",
+   "s": "wrt-first",
+   "qui": "mikepilk",
+   "le": "2020-04-18",
+   "x": "I don't buy movement with less than 15 jewels."
+  },
+  {
+   "texte": "Pour la première, évite jour, date et chronographe.",
+   "s": "wrt-practice",
+   "qui": "szbalogh",
+   "le": "2017-02-17",
+   "x": "I would leave for the end the wristwatches with date and day complications."
+  },
+  {
+   "texte": "Si le vendeur a deux montres identiques, la seconde peut servir de réserve de pièces.",
+   "s": "omf-servicing",
+   "qui": "Mkewatch",
+   "le": "2025-01-19",
+   "x": "recommend you get a second movement to the one you are going to use for practice."
+  },
+  {
+   "texte": "Photographie cadran, fond et, si on te laisse ouvrir, le mouvement : l'espace Identifier les range dans un dossier.",
+   "regle": "Règle de l'application : l'identification se fait ensuite, photos à l'appui."
+  },
+  {
+   "texte": "Note le prix payé dans Finances le jour même, avec le nom de la brocante.",
+   "regle": "Règle de l'application : chaque dépense est saisie avec sa date et sa preuve."
+  }
+ ]
+}
