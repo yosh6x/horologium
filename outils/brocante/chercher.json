@@ -1,6 +1,6 @@
 {
  "maj": "2026-12-04",
- "methode": "Liste construite à partir de conseils publiés par des horlogers amateurs et professionnels sur deux forums spécialisés (citations mot pour mot, en anglais, avec auteur et date), recoupés avec ce que l'application documente déjà : fiches de calibres, notices du fabricant relevées, leçons de l'Académie. Un avis de forum reste un avis : il est marqué « supposé ». L'ordre de la liste n'est pas un classement.",
+ "methode": "Liste construite à partir de conseils publiés par des horlogers amateurs et professionnels sur deux forums spécialisés (citations mot pour mot, en anglais, avec auteur et date), recoupés avec ce que l'application documente déjà : fiches de calibres, notices du fabricant relevées, leçons de l'Académie. Un avis de forum reste un avis : il est marqué « supposé ». Seule la liste prioritaire est classée, selon les règles affichées avec elle ; l'ordre des pistes plus bas n'est pas un classement.",
  "sources": {
   "omf-starter": {
    "type": "forum",
@@ -45,6 +45,48 @@
    "periode": "révision du 28 nov. 2026",
    "consulte_le": "2026-12-04",
    "licence": "CC BY-SA 4.0"
+  },
+  "monochrome-6497": {
+   "type": "article",
+   "titre": "Monochrome Watches : « The History of the ETA Unitas 6497 and 6498 » (Denis Peshkov)",
+   "url": "https://monochrome-watches.com/history-eta-unitas-6497-and-6498-hand-wound-lepine-savonette-movements-technical-guide/",
+   "periode": "20 sept. 2024",
+   "consulte_le": "2026-12-04"
+  },
+  "ww-6497": {
+   "type": "article",
+   "titre": "Worn & Wound : « Caliber Spec: Unitas 6497/6498 » (Mark McArthur-Christie)",
+   "url": "https://wornandwound.com/caliber-spec-unitas-64976498/",
+   "periode": "4 déc. 2017",
+   "consulte_le": "2026-12-04"
+  },
+  "wfl-6497": {
+   "type": "forum",
+   "titre": "Wound For Life : « Face Off: Unitas 6497 Powered Watches », commentaire de lecteur",
+   "url": "https://www.woundforlife.com/2014/11/05/face-unitas-6497-powered-watches/",
+   "periode": "commentaire du 3 janv. 2017",
+   "consulte_le": "2026-12-04"
+  },
+  "wrt-molnija": {
+   "type": "forum",
+   "titre": "Watch Repair Talk : « Looks like this watch will be my first vitim.... » (page 2)",
+   "url": "https://www.watchrepairtalk.com/topic/5979-looks-like-this-watch-will-be-my-first-vitim/page/2",
+   "periode": "16 – 22 févr. 2017",
+   "consulte_le": "2026-12-04"
+  },
+  "wp-seiko5": {
+   "type": "marche",
+   "titre": "WatchPatrol : page Seiko, « Most Popular Seiko Models »",
+   "url": "https://www.watchpatrol.net/discover/brands/seiko/",
+   "periode": "consulté le 4 déc. 2026",
+   "consulte_le": "2026-12-04"
+  },
+  "wp-amphibia": {
+   "type": "marche",
+   "titre": "WatchPatrol : Vostok Amphibia",
+   "url": "https://www.watchpatrol.net/de/entdecken/marken/vostok/amphibia/",
+   "periode": "consulté le 4 déc. 2026",
+   "consulte_le": "2026-12-04"
   }
  },
  "criteres": [
@@ -447,6 +489,283 @@
   {
    "texte": "Note le prix payé dans Finances le jour même, avec le nom de la brocante.",
    "regle": "Règle de l'application : chaque dépense est saisie avec sa date et sa preuve."
+  }
+ ],
+ "priorite_regle": "Classement fait par l'application, pas par une source. Règles appliquées dans l'ordre : 1) nombre de sources qui conseillent ce mouvement pour apprendre ; 2) remontage manuel et pas de date ; 3) documentation déjà présente dans l'application ; 4) prix relevé le plus bas. Les prix sont des prix demandés ou cités, souvent anciens : à revérifier.",
+ "priorites": [
+  {
+   "rang": 1,
+   "nom": "Montre à mouvement Seagull ST36 (copie du 6497), par exemple Parnis",
+   "calibre": "Seagull ST36, copie de l'ETA/Unitas 6497",
+   "cal": "cal-eta-6498-2",
+   "cal_note": "Pas de fiche ST36 : la fiche et la notice du 6498-2, même famille, servent de guide.",
+   "regles": {
+    "sources": 5,
+    "manuel_sans_date": true,
+    "doc": true
+   },
+   "cites": [
+    {
+     "s": "wrt-first",
+     "qui": "Jon",
+     "le": "2020-04-18",
+     "x": "I always get my students working on a big ETA 6497 copy.",
+     "texte": "Il cite la Parnis ST 36 / ST 3600."
+    },
+    {
+     "s": "monochrome-6497",
+     "x": "The 6497 is the most widely used teaching calibre in watchmaking schools, as it is easy to understand and handle."
+    }
+   ],
+   "prudence": [
+    {
+     "s": "wrt-first",
+     "qui": "Jon",
+     "le": "2020-04-18",
+     "x": "the escape wheel pinions are really easy to break and the lyre springs will ping out very easily."
+    },
+    {
+     "s": "omf-servicing",
+     "qui": "JimInOz",
+     "le": "2025-01-17",
+     "x": "get a decent Swiss 6497 or 6498 to get familiar with. These are easy to work on and don't have the floppy jewels/pivots etc that the Chinese clones have."
+    }
+   ],
+   "prix": [
+    {
+     "type": "cite",
+     "devise": "GBP",
+     "bas": 45,
+     "haut": 70,
+     "source": "wrt-first",
+     "le": "2020-04-18",
+     "date_type": "message du",
+     "etat": "montre Parnis à mouvement ST 36 / ST 3600, d'après un formateur sur le forum"
+    },
+    {
+     "type": "cite",
+     "devise": "EUR",
+     "valeur": 40,
+     "environ": true,
+     "source": "monochrome-6497",
+     "le": "2024-09-20",
+     "date_type": "article du",
+     "etat": "mouvement ST36 seul, sans boîte ni cadran"
+    }
+   ]
+  },
+  {
+   "rang": 2,
+   "nom": "Hamilton H696190 (ETA 6497)",
+   "calibre": "ETA/Unitas 6497",
+   "cal": "cal-eta-6498-2",
+   "cal_note": "La fiche et la notice du 6498-2 (même famille) servent de guide.",
+   "regles": {
+    "sources": 5,
+    "manuel_sans_date": true,
+    "doc": true
+   },
+   "cites": [
+    {
+     "s": "wfl-6497",
+     "qui": "Jim (lecteur)",
+     "le": "2017-01-03",
+     "x": "Best value watch with ETA 6497 for the money: Hamilton H696190",
+     "texte": "Le lien modèle-calibre ne vient que de ce commentaire : à vérifier sur la montre."
+    },
+    {
+     "s": "ww-6497",
+     "x": "Invest in a watch running a cal. 6497 and you'll never need to worry about servicing or parts costs."
+    }
+   ],
+   "prudence": [
+    {
+     "s": "ww-6497",
+     "x": "It can be a little hard to set accurately (it's non-hacking)"
+    }
+   ],
+   "prix": [
+    {
+     "type": "cite",
+     "devise": "USD",
+     "valeur": 450,
+     "environ": true,
+     "source": "wfl-6497",
+     "le": "2017-01-03",
+     "date_type": "commentaire du",
+     "etat": "neuve, marché gris, d'après un lecteur ; non vérifié"
+    }
+   ]
+  },
+  {
+   "rang": 3,
+   "nom": "Montre de poche soviétique Molnija (calibre 3602)",
+   "calibre": "Molnija 3602 (3603 avec antichoc)",
+   "cal": null,
+   "cal_note": "Aucune fiche ni notice dans l'application pour ce calibre.",
+   "regles": {
+    "sources": 2,
+    "manuel_sans_date": true,
+    "doc": false
+   },
+   "cites": [
+    {
+     "s": "wrt-molnija",
+     "qui": "Endeavor",
+     "le": "2017-02-16",
+     "x": "I just serviced one, very nice and easy to work on; great 'starter';"
+    },
+    {
+     "s": "wrt-molnija",
+     "qui": "SeikoWatch",
+     "le": "2017-02-16",
+     "x": "good choice because it's a simple movement"
+    }
+   ],
+   "prudence": [
+    {
+     "s": "wrt-molnija",
+     "qui": "Endeavor",
+     "le": "2017-02-16",
+     "x": "Perhaps leave it for a while till you have more experience? Plenty of other (cheap) trainers out there",
+     "texte": "Conseil donné à propos de l'exemplaire précis du fil, pas du modèle en général."
+    }
+   ],
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "bas": 20,
+     "plus": true,
+     "source": "wrt-molnija",
+     "le": "2017-02-20",
+     "date_type": "message du",
+     "etat": "annonces eBay citées par Douglas1701 : « start about $20 and up »"
+    }
+   ]
+  },
+  {
+   "rang": 4,
+   "nom": "Seiko 5 SNK381 (calibre 7S26)",
+   "calibre": "Seiko 7S26, automatique, jour et date",
+   "cal": "cal-seiko-7s26",
+   "mod": "mod-seiko-snk381",
+   "cal_note": "Fiche du 7S26 avec trois guides techniques Seiko en lien.",
+   "regles": {
+    "sources": 1,
+    "manuel_sans_date": false,
+    "doc": true
+   },
+   "cites": [
+    {
+     "s": "omf-starter",
+     "qui": "timjohn",
+     "le": "2019-11-01",
+     "x": "Seiko 7S26..."
+    }
+   ],
+   "prudence": [
+    {
+     "s": "omf-starter",
+     "qui": "Eve",
+     "le": "2019-11-04",
+     "x": "i found working on these much easier then the two SEIKOS mentioned above.",
+     "texte": "Elle compare des copies du 6497/6498 avec le Seiko."
+    }
+   ],
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 150,
+     "bas": 120,
+     "haut": 195,
+     "annonces": 365,
+     "fourchette": "fourchette affichée sans libellé",
+     "source": "wp-seiko5",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "etat": "toutes les Seiko 5 confondues, pas seulement la SNK381"
+    }
+   ]
+  },
+  {
+   "rang": 5,
+   "nom": "Seiko SKX007 (7S26-0020)",
+   "calibre": "Seiko 7S26, automatique, jour et date",
+   "cal": "cal-seiko-7s26",
+   "mod": "mod-seiko-skx007",
+   "cal_note": "Même calibre que la SNK381.",
+   "regles": {
+    "sources": 1,
+    "manuel_sans_date": false,
+    "doc": true
+   },
+   "cites": [
+    {
+     "s": "omf-starter",
+     "qui": "timjohn",
+     "le": "2019-11-01",
+     "x": "Seiko 7S26..."
+    }
+   ],
+   "prudence": [
+    {
+     "s": "wrt-practice",
+     "qui": "anilv",
+     "le": "2017-02-17",
+     "x": "Seiko's are good but you wont learn about hand-winding clutches and reversor wheel on most of their common movements."
+    }
+   ],
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 295,
+     "bas": 250,
+     "haut": 350,
+     "annonces": 319,
+     "fourchette": "fourchette affichée sans libellé",
+     "source": "wp-seiko5",
+     "le": "2026-12-04",
+     "date_type": "consulté le"
+    }
+   ]
+  },
+  {
+   "rang": 6,
+   "nom": "Vostok Amphibia (calibre 2409, puis 2416)",
+   "calibre": "Vostok 2409 (manuel, sans date) ou 2416 (automatique, date)",
+   "cal": "cal-vostok-2409",
+   "mod": "mod-vostok-amphibia",
+   "cal_note": "Fiches d'après Wikipédia, pas de notice.",
+   "regles": {
+    "sources": 0,
+    "manuel_sans_date": true,
+    "doc": true
+   },
+   "cites": [],
+   "prudence": [
+    {
+     "s": "wp-vostok",
+     "x": "A significant volume of fake ''Vostok'' watches was produced by third parties in Western Europe and the US."
+    }
+   ],
+   "prix": [
+    {
+     "type": "demande",
+     "devise": "USD",
+     "mediane": 101,
+     "bas": 90,
+     "haut": 135,
+     "annonces": 102,
+     "fourchette": "bas / haut affichés",
+     "source": "wp-amphibia",
+     "le": "2026-12-04",
+     "date_type": "consulté le",
+     "note": "Toutes versions confondues : le calibre n'est pas précisé dans les annonces agrégées."
+    }
+   ]
   }
  ]
 }

@@ -338,6 +338,9 @@ rep('      else if (cur.t === "acadq") [title, content] = viewAcadQuiz();',
     '      else if (cur.t === "broccotes") [title, content] = viewBrocCotes();')
 rep('function viewSpace(k) {', broc + '\nfunction viewSpace(k) {')
 rep('.mic-prog {', """.broc-cands { display: flex; flex-direction: column; gap: 12px; }
+.broc-prio-h { display: flex; align-items: flex-start; gap: 10px; }
+.broc-prio-n { flex: 0 0 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-family: var(--f-mono); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.broc-regles { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 4px; }
 .broc-cand { display: flex; flex-direction: column; gap: 6px; }
 .broc-cand h3 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
 .broc-cand > p { margin: 0; }
