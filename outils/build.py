@@ -340,6 +340,13 @@ rep('function viewSpace(k) {', broc + '\nfunction viewSpace(k) {')
 rep('.mic-prog {', """.broc-cands { display: flex; flex-direction: column; gap: 12px; }
 .broc-prio-h { display: flex; align-items: flex-start; gap: 10px; }
 .broc-prio-n { flex: 0 0 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-family: var(--f-mono); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.broc-nom { font-size: 1.2rem !important; }
+.broc-photo { margin: 4px 0; }
+.broc-photo img { width: 100%; max-height: 300px; object-fit: contain; background: var(--surface-2); border-radius: var(--r); display: block; }
+.broc-photo figcaption { font-size: .74rem; color: var(--muted); margin-top: 4px; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+.broc-photo figcaption a { color: var(--accent); }
+.broc-leg { color: var(--ink); }
+.broc-sansphoto { margin: 4px 0; padding: 12px; border: 1px dashed var(--line); border-radius: var(--r); font-size: .84rem; color: var(--muted); }
 .broc-regles { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 4px; }
 .broc-cand { display: flex; flex-direction: column; gap: 6px; }
 .broc-cand h3 { margin: 0; font-size: 1.05rem; line-height: 1.3; }

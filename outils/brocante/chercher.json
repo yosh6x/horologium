@@ -495,7 +495,7 @@
  "priorites": [
   {
    "rang": 1,
-   "nom": "Montre à mouvement Seagull ST36 (copie du 6497), par exemple Parnis",
+   "nom": "Parnis à remontage manuel (mouvement ST 36)",
    "calibre": "Seagull ST36, copie de l'ETA/Unitas 6497",
    "cal": "cal-eta-6498-2",
    "cal_note": "Pas de fiche ST36 : la fiche et la notice du 6498-2, même famille, servent de guide.",
@@ -552,11 +552,12 @@
      "date_type": "article du",
      "etat": "mouvement ST36 seul, sans boîte ni cadran"
     }
-   ]
+   ],
+   "photo": null
   },
   {
    "rang": 2,
-   "nom": "Hamilton H696190 (ETA 6497)",
+   "nom": "Hamilton H696190",
    "calibre": "ETA/Unitas 6497",
    "cal": "cal-eta-6498-2",
    "cal_note": "La fiche et la notice du 6498-2 (même famille) servent de guide.",
@@ -595,11 +596,12 @@
      "date_type": "commentaire du",
      "etat": "neuve, marché gris, d'après un lecteur ; non vérifié"
     }
-   ]
+   ],
+   "photo": null
   },
   {
    "rang": 3,
-   "nom": "Montre de poche soviétique Molnija (calibre 3602)",
+   "nom": "Montre de poche Molnija",
    "calibre": "Molnija 3602 (3603 avec antichoc)",
    "cal": null,
    "cal_note": "Aucune fiche ni notice dans l'application pour ce calibre.",
@@ -642,11 +644,18 @@
      "date_type": "message du",
      "etat": "annonces eBay citées par Douglas1701 : « start about $20 and up »"
     }
-   ]
+   ],
+   "photo": {
+    "fichier": "photos/brocante/molnija.jpg",
+    "auteur": "Cbaile19",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Molniya_Pocket_Watch_01.jpg",
+    "legende": "Montre de poche Molnija, cadran (titre du fichier : « Molniya Pocket Watch 01 »)."
+   }
   },
   {
    "rang": 4,
-   "nom": "Seiko 5 SNK381 (calibre 7S26)",
+   "nom": "Seiko 5 SNK381",
    "calibre": "Seiko 7S26, automatique, jour et date",
    "cal": "cal-seiko-7s26",
    "mod": "mod-seiko-snk381",
@@ -687,11 +696,18 @@
      "date_type": "consulté le",
      "etat": "toutes les Seiko 5 confondues, pas seulement la SNK381"
     }
-   ]
+   ],
+   "photo": {
+    "fichier": "photos/brocante/seiko-snk381.jpg",
+    "auteur": "Racomi",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Seiko_SNK381_with_7S26-01V0.jpg",
+    "legende": "Seiko SNK381, cadran et fond transparent (titre du fichier : « Seiko SNK381 with 7S26-01V0 »)."
+   }
   },
   {
    "rang": 5,
-   "nom": "Seiko SKX007 (7S26-0020)",
+   "nom": "Seiko SKX007",
    "calibre": "Seiko 7S26, automatique, jour et date",
    "cal": "cal-seiko-7s26",
    "mod": "mod-seiko-skx007",
@@ -730,11 +746,18 @@
      "le": "2026-12-04",
      "date_type": "consulté le"
     }
-   ]
+   ],
+   "photo": {
+    "fichier": "photos/brocante/seiko-skx007.jpg",
+    "auteur": "Ashley Pomeroy",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Seiko_SKX007.jpg",
+    "legende": "Seiko SKX007 (image de l'élément Wikidata du modèle)."
+   }
   },
   {
    "rang": 6,
-   "nom": "Vostok Amphibia (calibre 2409, puis 2416)",
+   "nom": "Vostok Amphibia",
    "calibre": "Vostok 2409 (manuel, sans date) ou 2416 (automatique, date)",
    "cal": "cal-vostok-2409",
    "mod": "mod-vostok-amphibia",
@@ -765,7 +788,14 @@
      "date_type": "consulté le",
      "note": "Toutes versions confondues : le calibre n'est pas précisé dans les annonces agrégées."
     }
-   ]
+   ],
+   "photo": {
+    "fichier": "photos/brocante/vostok-amphibia.jpg",
+    "auteur": "Smolmauzir130",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Un_Vostok_Amphibia_di_era_Sovietica.jpg",
+    "legende": "Vostok Amphibia de l'époque soviétique (titre du fichier : « Un Vostok Amphibia di era Sovietica »)."
+   }
   }
  ]
 }
