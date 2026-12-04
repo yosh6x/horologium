@@ -358,6 +358,7 @@ rep('.mic-prog {', """.broc-cands { display: flex; flex-direction: column; gap: 
 .broc-photo img { width: 100%; max-height: 300px; object-fit: contain; background: var(--surface-2); border-radius: var(--r); display: block; }
 .broc-photo figcaption { font-size: .74rem; color: var(--muted); margin-top: 4px; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
 .broc-photo figcaption a { color: var(--accent); }
+.broc-photo .linklike { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
 .broc-leg { color: var(--ink); }
 .broc-sansphoto { margin: 4px 0; padding: 12px; border: 1px dashed var(--line); border-radius: var(--r); font-size: .84rem; color: var(--muted); }
 .broc-reperes { background: var(--surface-2); border-radius: var(--r); padding: 10px 12px; }
