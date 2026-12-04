@@ -41,7 +41,7 @@ function brocCites(label, cites, sources, open) {
 function brocPhoto(m) {
   const ph = m.photo;
   if (!ph) return h("p", { class: "broc-sansphoto", text: "Aucune photo sous licence libre trouvée pour ce modèle : cherche son nom sur ton téléphone avant d'acheter." });
-  const img = h("img", { src: ph.fichier, alt: m.nom, loading: "lazy" });
+  const img = h("img", { src: (typeof BROC_IMG !== "undefined" && BROC_IMG[ph.fichier]) || ph.fichier, alt: m.nom });
   img.addEventListener("error", () => img.replaceWith(h("p", { class: "broc-sansphoto", text: "Photo non disponible hors ligne sur cet appareil." })));
   return h("figure", { class: "broc-photo" }, img,
     h("figcaption", null, ph.legende ? h("span", { class: "broc-leg", text: ph.legende }) : null,
@@ -91,6 +91,7 @@ function viewBrocChercher() {
     h("section", null, secHead("Pistes à chercher"),
       h("div", { class: "broc-cands" }, D.candidats.map((c) => h("article", { class: "card broc-cand" },
         h("h3", { text: c.titre }),
+        c.photo ? brocPhoto({ nom: c.titre, photo: c.photo }) : null,
         h("p", { class: "small", text: c.resume }),
         brocCites("Pourquoi", c.pourquoi, S0, true),
         c.pourquoi && !c.pourquoi.length ? h("p", { class: "note", text: "Aucune source lue ne la recommande pour débuter." }) : null,
@@ -150,6 +151,7 @@ function viewBrocCotes() {
       h("p", { class: "note", text: "Sans classement : modèles du référentiel ou proches de la page « À chercher », pour lesquels un prix a été trouvé." }),
       h("div", { class: "broc-cands" }, D.anciens.map((m) => h("article", { class: "card broc-cand" },
         h("h3", { text: m.nom }),
+        m.photo ? brocPhoto({ nom: m.nom, photo: m.photo }) : null,
         m.prix.map((p) => brocPrix(p, S0)),
         (m.ref || m.cal) ? h("div", { class: "btns", style: "margin-top:8px" },
           m.ref ? h("button", { class: "btn small", type: "button", onclick: () => push({ t: "refmod", id: m.ref }) }, icon("watch"), "Fiche du modèle") : null,
