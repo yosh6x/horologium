@@ -120,6 +120,26 @@ function viewBrocChercher() {
   const nomCal = (id) => (REF.data && REF.data.calibres[id] ? refCalNom(id) : id.replace(/^cal-/, "").toUpperCase().replace(/-/g, " "));
   const nomMod = (id) => { const m = REF.data && REF.data.modeles[id]; if (!m) return id; const mq = REF.data.marques[m.marque]; return ((mq && (mq.nom || mq.n)) || m.marque) + " " + m.nom; };
   const nomLecon = (id) => { const l = typeof acadLecon === "function" && acadLecon(id); return l ? l.titre : id; };
+  const carte = (m, cle) => h("article", { class: "card broc-cand" },
+        m.rang ? h("div", { class: "broc-prio-h" }, h("span", { class: "broc-prio-n", text: String(m.rang) }), h("h3", { class: "broc-nom", text: m.nom })) : h("h3", { class: "broc-nom", text: m.nom }),
+        brocPhotos(cle, m.nom, m.photo, m.verso, m.verso_note, m.recherche),
+        h("p", { class: "small muted", text: "Mouvement : " + m.calibre }),
+        m.reperes && m.reperes.length ? h("div", { class: "broc-reperes" }, h("span", { class: "ac-h", text: "Pour la reconnaître" }),
+          h("ol", null, m.reperes.map((r) => h("li", null, h("span", { text: r.texte }),
+            r.cite.k === "deduit"
+              ? h("details", { class: "ac-srcs" }, h("summary", null, icon("book"), "Déduit"), h("div", { class: "ac-srcs-corps" }, h("div", { class: "ac-src" }, h("span", { class: "ac-src-t" }, "Raisonnement", pill("Déduit", "warn")), h("span", { class: "ac-src-x", text: r.cite.x }))))
+              : brocCites("Source", [r.cite], S0))))) : null,
+        m.regles ? h("div", { class: "broc-regles" },
+          pill(m.regles.sources ? `${m.regles.sources} source${m.regles.sources > 1 ? "s" : ""} pour apprendre` : "Aucune source pour apprendre", m.regles.sources >= 2 ? "ok" : m.regles.sources ? "" : "warn"),
+          pill(m.regles.manuel_sans_date ? "Manuel, sans date" : "Automatique ou date", m.regles.manuel_sans_date ? "ok" : ""),
+          pill(m.regles.doc ? "Documentée dans l'appli" : "Pas dans l'appli", m.regles.doc ? "ok" : "")) : null,
+        m.prix.map((p) => brocPrix(p, S0)),
+        brocCites("Pourquoi", m.cites, S0),
+        brocCites("Prudence", m.prudence, S0),
+        h("p", { class: "note", text: m.cal_note }),
+        (m.cal || m.mod) ? h("div", { class: "btns" },
+          m.cal ? h("button", { class: "btn small", type: "button", onclick: () => push({ t: "refcal", id: m.cal }) }, icon("book"), "Calibre " + nomCal(m.cal)) : null,
+          m.mod ? h("button", { class: "btn small", type: "button", onclick: () => push({ t: "refmod", id: m.mod }) }, icon("watch"), nomMod(m.mod)) : null) : null);
   return ["À chercher en brocante", [
     h("section", null,
       h("h1", { text: "Montres pour une première restauration" }),
@@ -127,26 +147,10 @@ function viewBrocChercher() {
       h("p", { class: "note", text: D.methode })),
     h("section", null, secHead("Liste prioritaire"),
       h("p", { class: "note", text: D.priorite_regle }),
-      h("div", { class: "broc-cands" }, D.priorites.map((m) => h("article", { class: "card broc-cand" },
-        h("div", { class: "broc-prio-h" }, h("span", { class: "broc-prio-n", text: String(m.rang) }), h("h3", { class: "broc-nom", text: m.nom })),
-        brocPhotos("prio-" + m.rang, m.nom, m.photo, m.verso, m.verso_note, m.recherche),
-        h("p", { class: "small muted", text: "Mouvement : " + m.calibre }),
-        m.reperes && m.reperes.length ? h("div", { class: "broc-reperes" }, h("span", { class: "ac-h", text: "Pour la reconnaître" }),
-          h("ol", null, m.reperes.map((r) => h("li", null, h("span", { text: r.texte }),
-            r.cite.k === "deduit"
-              ? h("details", { class: "ac-srcs" }, h("summary", null, icon("book"), "Déduit"), h("div", { class: "ac-srcs-corps" }, h("div", { class: "ac-src" }, h("span", { class: "ac-src-t" }, "Raisonnement", pill("Déduit", "warn")), h("span", { class: "ac-src-x", text: r.cite.x }))))
-              : brocCites("Source", [r.cite], S0))))) : null,
-        h("div", { class: "broc-regles" },
-          pill(m.regles.sources ? `${m.regles.sources} source${m.regles.sources > 1 ? "s" : ""} pour apprendre` : "Aucune source pour apprendre", m.regles.sources >= 2 ? "ok" : m.regles.sources ? "" : "warn"),
-          pill(m.regles.manuel_sans_date ? "Manuel, sans date" : "Automatique ou date", m.regles.manuel_sans_date ? "ok" : ""),
-          pill(m.regles.doc ? "Documentée dans l'appli" : "Pas dans l'appli", m.regles.doc ? "ok" : "")),
-        m.prix.map((p) => brocPrix(p, S0)),
-        brocCites("Pourquoi", m.cites, S0),
-        brocCites("Prudence", m.prudence, S0),
-        h("p", { class: "note", text: m.cal_note }),
-        (m.cal || m.mod) ? h("div", { class: "btns" },
-          m.cal ? h("button", { class: "btn small", type: "button", onclick: () => push({ t: "refcal", id: m.cal }) }, icon("book"), "Calibre " + nomCal(m.cal)) : null,
-          m.mod ? h("button", { class: "btn small", type: "button", onclick: () => push({ t: "refmod", id: m.mod }) }, icon("watch"), nomMod(m.mod)) : null) : null)))),
+      h("div", { class: "broc-cands" }, D.priorites.map((m) => carte(m, "prio-" + m.rang)))),
+    D.annees ? h("section", null, secHead("LIP et montres des années 50-60"),
+      h("p", { class: "note", text: D.annees_regle }),
+      h("div", { class: "broc-cands" }, D.annees.map((m) => carte(m, "an-" + m.id)))) : null,
     h("section", null, secHead("Sur place"),
       h("div", { class: "list" }, D.sur_place.map((p, i) => h("div", { class: "row static broc-pt" },
         h("span", { class: "ac-bloc-n", text: String(i + 1) }),
