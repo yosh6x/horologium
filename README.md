@@ -74,3 +74,5 @@ Deux pages dans l'onglet Plus, section « Brocante », utilisables hors ligne (c
 Chaque montre des pages Brocante a un bouton « Ajouter ma photo ». On enregistre une image trouvée sur Google Images (appui long, « Enregistrer l'image »), puis on la choisit dans l'application. Elle est gardée dans le stockage local du téléphone, comme les photos de l'atelier, elle s'affiche hors ligne et part dans l'export de sauvegarde. Rien n'est copié dans ce dépôt ni publié sur le site, parce que ces images ont des droits d'auteur et que le dépôt est public.
 
 Depuis la v2.22, mes photos s'affichent comme les photos libres : en grand, en haut de la fiche (cadran), et à la place du dos pour une photo du dos.
+
+Depuis la v2.23, toutes les photos d'une fiche (cadran, dos, mes photos) sont dans un carrousel qu'on fait défiler du doigt, avec un compteur « 1 / 3 ».

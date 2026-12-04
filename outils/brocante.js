@@ -85,20 +85,31 @@ function brocMaPhoto(p, nom) {
       h("span", null, "Ma photo, gardée sur ce téléphone" + (p.legende ? " · " + p.legende : "") + " · "),
       h("button", { class: "linklike", type: "button", onclick: () => photoSheet(p) }, "Voir ou retirer")));
 }
-/* Bloc photos d'une fiche : photo libre ou mes photos en haut, puis recherche et ajout, puis le dos. */
+/* Bloc photos d'une fiche : toutes les photos (cadran, dos, autres ; libres puis les miennes) dans un carrousel
+   qu'on fait défiler du doigt, puis la recherche Google et l'ajout. */
 function brocPhotos(cle, nom, photo, verso, versoNote, recherche) {
   const ps = photosDe("brocante", cle);
   const face = ps.filter((p) => p.sujet === "montre"), dos = ps.filter((p) => p.sujet === "fond"), autres = ps.filter((p) => p.sujet !== "montre" && p.sujet !== "fond");
+  const tag = (el, t) => { el.prepend(h("span", { class: "broc-car-tag", text: t })); return el; };
+  const vues = [
+    photo ? tag(brocPhoto({ nom, photo }), "Cadran") : null,
+    ...face.map((p) => tag(brocMaPhoto(p, nom), "Cadran")),
+    verso ? tag(brocPhoto({ nom: nom + " (dos)", photo: verso }), "Dos") : null,
+    ...dos.map((p) => tag(brocMaPhoto(p, nom + " (dos)"), "Dos")),
+    ...autres.map((p) => tag(brocMaPhoto(p, nom), PHOTO_SUJETS.label(p.sujet)))
+  ].filter(Boolean);
+  let car = null;
+  if (vues.length) {
+    const piste = h("div", { class: "broc-car-piste" }, vues);
+    const n = vues.length > 1 ? h("span", { class: "broc-car-n", text: `1 / ${vues.length}` }) : null;
+    if (n) piste.addEventListener("scroll", () => { n.textContent = `${Math.round(piste.scrollLeft / Math.max(1, piste.clientWidth)) + 1} / ${vues.length}`; }, { passive: true });
+    car = h("div", { class: "broc-car" }, piste, n);
+  }
   return [
-    photo ? brocPhoto({ nom, photo }) : null,
-    face.map((p) => brocMaPhoto(p, nom)),
-    !photo && !face.length ? brocPhoto({ nom }) : null,
-    brocGoogle(recherche),
-    h("div", { class: "broc-mes" }, brocAjouter(cle, nom)),
-    verso ? brocPhoto({ nom: nom + " (dos)", photo: verso }) : null,
-    dos.map((p) => brocMaPhoto(p, nom + " (dos)")),
+    car || brocPhoto({ nom }),
     !verso && !dos.length && versoNote ? h("p", { class: "note", text: versoNote }) : null,
-    autres.map((p) => brocMaPhoto(p, nom))
+    brocGoogle(recherche),
+    h("div", { class: "broc-mes" }, brocAjouter(cle, nom))
   ];
 }
 
