@@ -76,3 +76,7 @@ Chaque montre des pages Brocante a un bouton « Ajouter ma photo ». On enregist
 Depuis la v2.22, mes photos s'affichent comme les photos libres : en grand, en haut de la fiche (cadran), et à la place du dos pour une photo du dos.
 
 Depuis la v2.23, toutes les photos d'une fiche (cadran, dos, mes photos) sont dans un carrousel qu'on fait défiler du doigt, avec un compteur « 1 / 3 ».
+
+### LIP et montres des années 50-60 (v2.24)
+
+Nouvelle section de « À chercher pour débuter » : LIP mécaniques (R25/R23, Himalaya), LIP T18, LIP électriques à reconnaître pour les laisser, et règles de tri pour les montres suisses génériques. Premiers prix réellement vendus (résultats d'enchères de LIP Himalaya repris par Collector Square), avec la date de vente et l'estimation.

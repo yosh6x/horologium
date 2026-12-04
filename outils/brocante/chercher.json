@@ -130,6 +130,69 @@
    "periode": "révision du 27 avr. 2026",
    "consulte_le": "2026-12-04",
    "licence": "CC BY-SA 4.0"
+  },
+  "ew-lip": {
+   "type": "article",
+   "titre": "Electric Watches : « Lip History » (Nick Downes)",
+   "url": "https://electric-watches.co.uk/?p=2603",
+   "periode": "texte du 16 janv. 2002",
+   "consulte_le": "2026-12-04"
+  },
+  "of-lip": {
+   "type": "forum",
+   "titre": "Omega Forums : « LiP Watches » (page 2)",
+   "url": "https://omegaforums.net/threads/lip-watches.42348/page-2",
+   "periode": "2016 – 2020",
+   "consulte_le": "2026-12-04"
+  },
+  "wrt-r25": {
+   "type": "forum",
+   "titre": "Watch Repair Talk : « Lip r25 »",
+   "url": "https://www.watchrepairtalk.com/topic/27302-lip-r25",
+   "periode": "31 août 2023",
+   "consulte_le": "2026-12-04"
+  },
+  "emmy-r25": {
+   "type": "base",
+   "titre": "EmmyWatch : « Lip R25 Watch Movement »",
+   "url": "https://www.emmywatch.com/db/movement/lip--r25/",
+   "periode": "fiche modifiée le 14 nov. 2025",
+   "consulte_le": "2026-12-04"
+  },
+  "cs-himalaya": {
+   "type": "base",
+   "titre": "Collector Square, LuxPrice-Index : Lip Maurice Herzog-Himalaya (résultats d'enchères)",
+   "url": "https://www.collectorsquare.com/luxprice-index-montres/modele-lip-maurice-herzog-himalaya-fr.html",
+   "periode": "consulté le 4 déc. 2026",
+   "consulte_le": "2026-12-04"
+  },
+  "gd-himalaya": {
+   "type": "base",
+   "titre": "Gazette Drouot : « LIP Himalaya, 1960s »",
+   "url": "https://gazette-drouot.com/en/lots/25684479",
+   "periode": "date de vente non affichée",
+   "consulte_le": "2026-12-04"
+  },
+  "osenat-r25": {
+   "type": "base",
+   "titre": "Interencheres (Osenat) : « LIP R25 Circa: 1960 »",
+   "url": "https://www.interencheres.com/en-US/art-decoration/montres-de-collection-682003/lot-87353524.html",
+   "periode": "date de vente non affichée",
+   "consulte_le": "2026-12-04"
+  },
+  "vermot-tambour": {
+   "type": "base",
+   "titre": "Vermot et Associés, lot 72 : LIP Himalaya « Tambour » electronica",
+   "url": "https://www.vermotetassocies.com/en/lot/129807/19436594?search=&",
+   "periode": "date de vente non affichée",
+   "consulte_le": "2026-12-04"
+  },
+  "wc-generic": {
+   "type": "forum",
+   "titre": "WatchCrunch : « In Praise of Generic Swiss » (Aurelian)",
+   "url": "https://www.watchcrunch.com/Aurelian/posts/in-praise-of-generic-swiss-8801",
+   "periode": "16 mai 2022",
+   "consulte_le": "2026-12-04"
   }
  },
  "criteres": [
@@ -1021,6 +1084,294 @@
     "legende": "Le dos d'une Amphibia : fond gravé tenu par une bague (titre du fichier : « Amfibia PL 03 »)."
    },
    "recherche": "Vostok Amphibia"
+  }
+ ],
+ "annees_regle": "Conseil reçu par Léo : chercher de vieilles LIP et d'autres mécaniques des années 50-60. Voici ce que disent les sources lues, avec ce qu'il faut savoir avant d'acheter. Les cartes sont dans l'ordre de l'application : d'abord ce qui se répare, puis ce qu'il faut savoir reconnaître pour l'éviter.",
+ "annees": [
+  {
+   "id": "lip-meca",
+   "nom": "LIP à remontage manuel (calibres R25 ou R23), dont la Himalaya",
+   "calibre": "LIP R25 (17 rubis, 21 600 alternances/h, remontage manuel, 1960-1965 selon EmmyWatch) ou LIP R23",
+   "cal_note": "Aucune fiche ni notice dans l'application pour les calibres LIP.",
+   "photo": {
+    "fichier": "photos/brocante/lip-ancienne.jpg",
+    "auteur": "Jamin",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Montre_LIP.JPG",
+    "legende": "Une LIP ancienne (titre du fichier : « Montre LIP »). Modèle et calibre non précisés sur Commons : elle montre la signature du cadran, pas forcément une R25."
+   },
+   "recherche": "Lip Himalaya R25 vintage",
+   "reperes": [
+    {
+     "texte": "Dos vissé gravé « Lip » et du blason de Besançon.",
+     "cite": {
+      "s": "gd-himalaya",
+      "x": "back engraved with Lip and the Besançon coat of arms"
+     }
+    },
+    {
+     "texte": "Petite seconde à 6 h sur les R25 relevées aux enchères.",
+     "cite": {
+      "s": "osenat-r25",
+      "x": "cream, baton hour markers and applied Arabic numerals, seconds at 6 o'clock."
+     }
+    },
+    {
+     "texte": "Le mouvement est parfois signé « Lip » ou « Sam ».",
+     "cite": {
+      "s": "ew-lip",
+      "x": "Lip or Sam were sometimes stamped on the movement"
+     }
+    }
+   ],
+   "cites": [
+    {
+     "s": "of-lip",
+     "qui": "François Pépin",
+     "x": "old Lip with in house movements are most often a very good stuff at a decent price.",
+     "quand": "message de 2016"
+    },
+    {
+     "s": "ew-lip",
+     "x": "The Himalaya series of watches (1954-1973) has a reputation for being rugged, and used mainly the R25 and R23 movements."
+    },
+    {
+     "s": "ew-lip",
+     "x": "Russia produced the Poljot between 1965 and 1973, and virtually all its parts are interchangeable with the Lip R25.",
+     "texte": "Utile pour trouver des pièces."
+    }
+   ],
+   "prudence": [
+    {
+     "s": "ew-lip",
+     "x": "Spare parts for Lip movements are getting difficult to find.",
+     "texte": "Texte de 2002."
+    },
+    {
+     "s": "wrt-r25",
+     "qui": "Murks",
+     "le": "2023-08-31",
+     "x": "want to find lyre spring for lip r25 the original spring a can't seem to find it anywhere",
+     "texte": "Le ressort de cliquet (« lyre ») du R25 est difficile à trouver."
+    },
+    {
+     "s": "of-lip",
+     "qui": "François Pépin",
+     "x": "Most often, Dauphine watches do not have a Lip caliber, but they can be very nice though!",
+     "texte": "Une montre « Dauphine » n'a souvent pas de calibre LIP.",
+     "quand": "message de 2016"
+    }
+   ],
+   "prix": [
+    {
+     "type": "vendu",
+     "devise": "EUR",
+     "valeur": 80,
+     "source": "cs-himalaya",
+     "le": "2021-11-09",
+     "date_type": "vente du",
+     "etat": "Himalaya plaqué or et acier, 33 mm, mécanique « à réviser », date à 6 h (Gros & Delettrez)",
+     "note": "Estimation avant la vente : 50 – 100 €. Résultat d'enchères repris par Collector Square. La page ne dit pas si les frais acheteur sont inclus."
+    },
+    {
+     "type": "vendu",
+     "devise": "EUR",
+     "valeur": 150,
+     "source": "cs-himalaya",
+     "le": "2015-06-22",
+     "date_type": "vente du",
+     "etat": "Himalaya acier, cadran crème, 35 mm, mécanique (Gros & Delettrez)",
+     "note": "Estimation avant la vente : 100 – 150 €. Résultat d'enchères repris par Collector Square. La page ne dit pas si les frais acheteur sont inclus."
+    },
+    {
+     "type": "vendu",
+     "devise": "EUR",
+     "valeur": 77,
+     "source": "cs-himalaya",
+     "le": "2010-03-31",
+     "date_type": "vente du",
+     "etat": "Himalaya acier « vers 1950 », petite seconde, 35 mm, mécanique (Artcurial)",
+     "note": "Estimation avant la vente : 60 – 80 €. Résultat d'enchères repris par Collector Square. La page ne dit pas si les frais acheteur sont inclus."
+    },
+    {
+     "type": "vendu",
+     "devise": "EUR",
+     "valeur": 124,
+     "source": "cs-himalaya",
+     "le": "2007-12-10",
+     "date_type": "vente du",
+     "etat": "Himalaya acier « vers 1950 », seconde au centre, mécanique (Artcurial)",
+     "note": "Estimation avant la vente : 150 – 200 €. Résultat d'enchères repris par Collector Square. La page ne dit pas si les frais acheteur sont inclus."
+    },
+    {
+     "type": "estimation",
+     "devise": "EUR",
+     "bas": 50,
+     "haut": 100,
+     "source": "osenat-r25",
+     "le": "2026-12-04",
+     "date_type": "page consultée le",
+     "etat": "LIP R25 « Circa: 1960 », acier, 34 mm (Osenat)",
+     "note": "Résultat de la vente non affiché."
+    }
+   ]
+  },
+  {
+   "id": "lip-t18",
+   "nom": "LIP à calibre T18",
+   "calibre": "LIP T18 (remontage manuel)",
+   "cal_note": "Aucune fiche ni notice dans l'application pour ce calibre.",
+   "recherche": "Lip T18 vintage",
+   "reperes": [
+    {
+     "texte": "L'aiguille de petite seconde est très proche du centre du cadran.",
+     "cite": {
+      "s": "ew-lip",
+      "x": "the T18-based watches can easily identified by the closeness of the seconds hand to the cannon pinion."
+     }
+    }
+   ],
+   "cites": [
+    {
+     "s": "ew-lip",
+     "x": "Of the 40 or so movements Lip designed and produced, the T18 is the most famous and the most collectable"
+    }
+   ],
+   "prudence": [
+    {
+     "s": "ew-lip",
+     "x": "T18 parts are scare, though you can apparently still find parts for R148 and R184 electronic watches.",
+     "texte": "Pièces rares : belle trouvaille, mais pas idéale pour s'entraîner."
+    }
+   ],
+   "prix": [
+    {
+     "type": "cite",
+     "devise": "USD",
+     "valeur": 250,
+     "source": "ew-lip",
+     "le": "2002-01-16",
+     "date_type": "texte du",
+     "etat": "« a chromed T18 for $250 »",
+     "note": "Prix vu par l'auteur en 2002, sans dire s'il était demandé ou payé. Trop ancien pour servir de repère aujourd'hui."
+    }
+   ]
+  },
+  {
+   "id": "lip-elec",
+   "nom": "LIP électriques et électroniques (R27, R148, R184…) : à reconnaître pour les laisser",
+   "calibre": "Électro-mécanique, à pile : pas une montre mécanique",
+   "cal_note": "Ce n'est pas le bon point de départ pour apprendre la mécanique.",
+   "recherche": "Lip electronic R148 R184 vintage",
+   "reperes": [
+    {
+     "texte": "Le nom « Himalaya » ne suffit pas : il existe des Himalaya électroniques, à pile.",
+     "cite": {
+      "s": "vermot-tambour",
+      "x": "Movement: electronic battery operated"
+     }
+    },
+    {
+     "texte": "Les Nautic-Ski avaient souvent un R184 électro-mécanique avec date.",
+     "cite": {
+      "s": "ew-lip",
+      "x": "were often equipped with an R184 electro-mechanical movement with date."
+     }
+    },
+    {
+     "texte": "Le R148 est électro-mécanique, comme le R184 : si tu lis l'un de ces numéros sur le mouvement, c'est une électrique.",
+     "cite": {
+      "s": "ew-lip",
+      "x": "The R148 was Lip's second electro-mechanical movement"
+     }
+    }
+   ],
+   "cites": [],
+   "prudence": [
+    {
+     "s": "of-lip",
+     "qui": "un membre",
+     "x": "the 'electronic' models have always scared me.",
+     "quand": "message de 2020"
+    },
+    {
+     "s": "of-lip",
+     "qui": "un membre",
+     "x": "correct voltage can also damage the movement",
+     "texte": "Mise en garde sur la pile.",
+     "quand": "message de 2020"
+    }
+   ],
+   "prix": [
+    {
+     "type": "vendu",
+     "devise": "EUR",
+     "valeur": 60,
+     "source": "vermot-tambour",
+     "le": "2026-12-04",
+     "date_type": "page consultée le",
+     "etat": "Himalaya « Tambour » electronica plaqué or, 40 mm, ne fonctionnait pas",
+     "note": "« Result without fees » : sans les frais acheteur. Estimation : 100 – 200 €. Date de vente non affichée."
+    }
+   ]
+  },
+  {
+   "id": "suisse-5060",
+   "nom": "Montre suisse « générique » des années 50-60",
+   "calibre": "Calibres suisses à remontage manuel, très variés (marque du cadran souvent peu connue)",
+   "cal_note": "Voir aussi la piste « Montre suisse mécanique courante, sans date (ETA, AS, FE) » plus bas.",
+   "recherche": "vintage swiss 17 jewels manual wind 1960s watch",
+   "reperes": [
+    {
+     "texte": "Au moins 15 rubis : en dessous, passer son chemin.",
+     "cite": {
+      "s": "wc-generic",
+      "qui": "fancy_man",
+      "x": "Anything less than 15J, walk.",
+      "quand": "commentaire sous le billet du 16 mai 2022"
+     }
+    },
+    {
+     "texte": "Pas d'échappement à goupilles (« pin pallet »), pas de montre faite de pièces disparates.",
+     "cite": {
+      "s": "wc-generic",
+      "qui": "Aurelian",
+      "le": "2022-05-16",
+      "x": "avoid Frankenwatches, no pin pallets, and jewel count matters (if you see \"One Jewel\" run away quickly)."
+     }
+    },
+    {
+     "texte": "Ouvrir le fond, ou demander une photo du mouvement.",
+     "cite": {
+      "s": "wc-generic",
+      "qui": "fancy_man",
+      "x": "Always pop the back, or check photos of the movements where possible.",
+      "quand": "commentaire sous le billet du 16 mai 2022"
+     }
+    }
+   ],
+   "cites": [],
+   "prudence": [
+    {
+     "s": "wc-generic",
+     "qui": "ChronoGuy",
+     "x": "You often find the redials on classic 1950s/1960s Suisse Chronographe",
+     "texte": "Cadrans refaits fréquents.",
+     "quand": "commentaire sous le billet du 16 mai 2022"
+    }
+   ],
+   "prix": [
+    {
+     "type": "cite",
+     "devise": "USD",
+     "valeur": 10,
+     "source": "wc-generic",
+     "le": "2022-05-16",
+     "date_type": "article du",
+     "etat": "« I will roll the dice with a $10.00 Altair. » (achat de l'auteur, montre suisse inconnue)",
+     "note": "Un seul exemple, pas une cote."
+    }
+   ]
   }
  ]
 }
