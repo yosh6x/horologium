@@ -505,9 +505,13 @@ function viewRefSources() {
 function refCalibrePourMontre(m) {
   if (REF.etat !== "ok") return [];
   const ref = faitRetenu(m, "calibre_reference"), fab = faitRetenu(m, "calibre_fabricant");
-  if (!ref || !ref.valeur) return [];
+  return refCalibresPour(ref && ref.valeur, fab && fab.valeur);
+}
+/* Calibres du référentiel qui portent cette référence (et ce fabricant s'il est donné). */
+function refCalibresPour(refValeur, fabValeur) {
+  if (REF.etat !== "ok" || !refValeur) return [];
   const simple = (s) => String(s || "").toLowerCase().replace(/^(cal\.?|calibre|caliber)\s*/, "").replace(/[\s.\-]/g, "");
-  const r = simple(ref.valeur), f = fab && fab.valeur ? String(fab.valeur).toLowerCase() : "";
+  const r = simple(refValeur), f = fabValeur ? String(fabValeur).toLowerCase() : "";
   return Object.entries(REF.data.calibres).filter(([, c]) => {
     const noms = [c.nom, ...(c.alias || []).map((a) => a.replace(/^\S+\s/, ""))].map(simple);
     if (!noms.some((n) => n === r || n.split("(")[0] === r)) return false;

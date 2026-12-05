@@ -1796,7 +1796,7 @@ function viewFinances() {
 const SPACES = {
   documentation: { t: "Documentation", ic: "book", phase: "Phase 3", intro: "Bibliothèque de manuels, vues éclatées et procédures, toujours avec leur source.", items: ["Fiches calibre", "Procédures en étapes cochables", "Source, édition et date de chaque document", "Procédure constructeur, source tierce ou conseil générique clairement distingués"] },
 };
-const HOROLOGIUM_VERSION = "2.30.0";
+const HOROLOGIUM_VERSION = "2.31.0";
 /* ---------- Identifier : relevé guidé des indices, analyse par l'appli Claude, propositions à valider ---------- */
 const IDF_STATUTS = L([["en_cours", "En cours"], ["rattachee", "Rattachée à une fiche"], ["non_identifiee", "Non identifiée"], ["abandonnee", "Abandonnée"]]);
 const IDF_STATUT_CLASS = { en_cours: "accent", rattachee: "ok", non_identifiee: "warn", abandonnee: "bad" };
@@ -1807,7 +1807,7 @@ const DECISIONS = L([["confirmee", "Retenue"], ["corrigee", "Corrigée"], ["reje
 const DECISION_CLASS = { confirmee: "ok", corrigee: "ok", rejetee: "bad" };
 const CHAMPS_IDF = [...CHAMPS_MONTRE, ...CHAMPS_MOUVEMENT];
 const champIdf = (k) => CHAMPS_IDF.find((c) => c.k === k);
-const CONSIGNE_VERSION = "idf-4";
+const CONSIGNE_VERSION = "idf-5";
 
 /* Où regarder : conseils génériques d'observation, pas des données sur un modèle précis. */
 const ZONES_IDF = [
@@ -1970,6 +1970,109 @@ async function idfUpload(idf, file, sujet, legende) {
   return uploadPhoto(file, { ...cible, identification_id: idf.id, sujet, phase: "reception", legende });
 }
 
+
+/* ---------- Modèles candidats (2 fiches au plus) ---------- */
+function modelesEnAttente(x) { return (x.modeles || []).filter((m) => !m.decision).sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1)).slice(0, 2); }
+function modeleChoisi(x) { return (x.modeles || []).find((m) => m.decision === "choisi") || null; }
+/* Ce qu'on a déjà sur ce modèle : fiches du référentiel (modèle, calibre) et fiches de montre de l'utilisateur. */
+function liensModele(m) {
+  const v = m.valeurs, out = { calibres: [], modeles: [], montres: [] };
+  const marque = idfSimple(v.marque);
+  const memeMarque = (nom) => !marque || !nom ? !marque : (idfSimple(nom).includes(marque) || marque.includes(idfSimple(nom)));
+  if (REF.etat === "ok") {
+    out.calibres = refCalibresPour(v.calibre_reference, v.calibre_fabricant);
+    const fam = idfSimple(v.famille), ref = idfSimple(v.reference);
+    const score = ([id, rm]) => {
+      if (!memeMarque(refMarque(rm.marque))) return 0;
+      const nom = idfSimple(rm.nom);
+      if (ref.length >= 4 && nom.includes(ref)) return 3;
+      if (fam && nom === fam) return 2;
+      if (fam.length >= 4 && (nom.startsWith(fam) || fam.startsWith(nom))) return 1;
+      return 0;
+    };
+    const trouves = Object.entries(REF.data.modeles).map((e) => [e[0], score(e)]).filter((e) => e[1] > 0).sort((a, b) => b[1] - a[1]);
+    out.modeles = trouves.filter((e) => e[1] === trouves[0][1]).slice(0, 3).map((e) => e[0]);
+    if (!out.calibres.length) for (const id of out.modeles) {
+      const mv = refMouvementDe(id);
+      if (mv.cas === "direct" || mv.cas === "famille") for (const l of mv.liens) if (!out.calibres.includes(l.vers)) out.calibres.push(l.vers);
+    }
+  }
+  const fam = idfSimple(v.famille);
+  if (fam) out.montres = (S.data.montres || []).filter((mo) => !mo.archive_le && idfSimple((faitRetenu(mo, "famille") || {}).valeur) === fam && memeMarque((faitRetenu(mo, "marque") || {}).valeur));
+  return out;
+}
+function liensModeleListe(m) {
+  refCharger();
+  const l = liensModele(m), v = m.valeurs;
+  const rows = [
+    ...l.calibres.map((id) => rowBtn({ onclick: () => { closeSheet(); push({ t: "refcal", id }); }, lead: h("span", { class: "thumb-ph" }, icon("wrench")), title: "Fiche mouvement : " + refCalNom(id), sub: refResume(REF.data.calibres[id]) + " · vue 3D, montage et démontage" })),
+    ...l.modeles.map((id) => rowBtn({ onclick: () => { closeSheet(); push({ t: "refmod", id }); }, lead: refVignette(REF.data.modeles[id]), title: "Fiche modèle : " + refModNom(id), sub: refMouvementResume(id) })),
+    ...l.montres.map((mo) => rowBtn({ onclick: () => { closeSheet(); push({ t: "montre", id: mo.id }); }, lead: photoThumb(mo), title: `Ta fiche ${mo.code} · ${montreLabel(mo)}`, sub: montreSousTitre(mo) }))
+  ];
+  const manque = [];
+  if (v.calibre_reference && !l.calibres.length) manque.push(`Calibre ${[v.calibre_fabricant, v.calibre_reference].filter(Boolean).join(" ")} : pas encore de fiche mouvement dans le référentiel.`);
+  if (!l.modeles.length && !l.montres.length) manque.push("Ce modèle n'est ni dans le référentiel ni dans tes fiches.");
+  return h("div", null,
+    REF.etat === "chargement" || REF.etat === "vide" ? h("p", { class: "note", text: "Recherche dans le référentiel…" }) : null,
+    rows.length ? h("div", { class: "list" }, rows) : null,
+    manque.map((t) => h("p", { class: "note", style: "margin-top:6px", text: t })));
+}
+function modeleRow(x, m) {
+  refCharger();
+  const l = liensModele(m), connu = l.calibres.length || l.modeles.length || l.montres.length;
+  return h("button", { class: "fact", type: "button", onclick: () => modeleSheet(x, m) },
+    h("span", { class: "k", text: m.decision === "choisi" ? "Modèle retenu" : `Modèle n° ${m.rang || 1}` }),
+    h("span", { class: "v", text: modeleNom(m) }),
+    h("span", { class: "c" }, m.decision === "choisi" ? pill("Retenu", "ok") : pillConfiance(m)),
+    modeleSous(m) ? h("span", { class: "s", text: modeleSous(m) }) : null,
+    connu ? h("span", { class: "s", style: "color:var(--accent)", text: [l.calibres.length ? "fiche mouvement" : null, l.modeles.length ? "fiche modèle" : null, l.montres.length ? "ta fiche" : null].filter(Boolean).join(", ") + " disponible" + (l.calibres.length + l.modeles.length + l.montres.length > 1 ? "s" : "") }) : null,
+    m.conseil && !m.decision ? h("span", { class: "s", style: "color:var(--ink)", text: "Pour le reconnaître : " + m.conseil }) : null);
+}
+function modeleSheet(x, m) {
+  const v = m.valeurs;
+  const ph = m.photo_id ? byId("photos", m.photo_id) : null;
+  openSheet(modeleNom(m),
+    h("dl", { class: "dl" },
+      CHAMPS_MODELE.filter((k) => v[k]).map((k) => [h("dt", { text: champIdf(k).l }), h("dd", { text: v[k] })]),
+      h("dt", { text: "Confiance" }), h("dd", null, pillConfiance(m), m.pct != null ? h("span", { class: "note", text: " estimée par l'IA" }) : null),
+      m.conseil ? [h("dt", { text: "Pour le reconnaître" }), h("dd", { text: m.conseil })] : null,
+      h("dt", { text: "Origine" }), h("dd", { text: origineTxt(m) + " · " + fmtDate(m.propose_le) }),
+      h("dt", { text: "Indices" }), h("dd", { class: "textblock", text: m.indices || "Aucun indice cité" })),
+    h("h3", { class: "small", style: "margin:4px 0 0", text: "Ce qu'on a déjà sur ce modèle" }),
+    liensModeleListe(m),
+    ph ? h("img", { class: "big-photo", src: blobUrl(ph.asset_id), alt: "" }) : null,
+    m.decision ? h("p", { class: "note", text: m.decision === "choisi" ? `Retenu le ${fmtDate(m.decide_le)}.` : "Écarté." }) :
+      h("div", { class: "btns" },
+        h("button", { class: "btn primary", type: "button", onclick: async () => { closeSheet(); try { toast(await choisirModele(x, m)); } catch (e) { toast(e.message); } } }, "Choisir ce modèle"),
+        h("button", { class: "btn danger", type: "button", onclick: async () => { closeSheet(); try { await majModele(x, m.id, { decision: "ecarte", decide_le: nowISO() }); toast("Modèle écarté"); } catch (e) { toast(e.message); } } }, "Écarter")));
+}
+async function majModele(x, id, upd) {
+  const cur = clone((byId("identifications", x.id) || x).modeles || []);
+  const i = cur.findIndex((m) => m.id === id);
+  if (i < 0) throw new Error("Modèle introuvable.");
+  cur[i] = { ...cur[i], ...upd };
+  await patch("identifications", x.id, { modeles: cur });
+}
+/* Choisir un modèle : chacun de ses champs devient une proposition retenue (même chemin que « Retenir »),
+   avec l'origine, le pourcentage et les indices ; l'autre modèle est écarté. */
+async function choisirModele(x, m) {
+  const x0 = byId("identifications", x.id) || x;
+  const quand = nowISO();
+  const modeles = clone(x0.modeles || []).map((o) => o.id === m.id ? { ...o, decision: "choisi", decide_le: quand } : o.decision ? o : { ...o, decision: "ecarte", decide_le: quand });
+  const props = clone(x0.propositions || []);
+  for (const k of CHAMPS_MODELE) {
+    if (!m.valeurs[k]) continue;
+    for (const p of props) if (p.champ === k && !p.decision) Object.assign(p, { decision: "rejetee", decide_le: quand, motif: "Remplacée par le modèle choisi" });
+    props.push({ id: uid(), champ: k, valeur: m.valeurs[k], confiance: m.confiance, pct: m.pct ?? null, conseil: m.conseil || null, indices: m.indices, origine: "ia", ia: m.ia, analyse_id: m.analyse_id, photo_id: m.photo_id || null, modele_id: m.id, propose_le: m.propose_le, decision: null });
+  }
+  const upd = { modeles, propositions: props };
+  if (x0.intitule_auto !== false) upd.intitule = modeleNom(m);
+  await patch("identifications", x.id, upd);
+  const ids = props.filter((p) => p.modele_id === m.id && !p.decision);
+  await retenir(byId("identifications", x.id), ids);
+  return x0.montre_id ? "Modèle retenu et inscrit sur la fiche" : "Modèle retenu : " + modeleNom(m);
+}
+
 /* ---------- Dossier ---------- */
 function viewIdentification(id) {
   const x = byId("identifications", id);
@@ -1978,7 +2081,9 @@ function viewIdentification(id) {
   const ps = idfPhotos(x);
   const props = x.propositions || [];
   const ordreChamp = (k) => { const i = CHAMPS_IDF.findIndex((c) => c.k === k); return i < 0 ? 99 : i; };
-  const attente = props.filter((p) => !p.decision).sort((a, b) => ordreChamp(a.champ) - ordreChamp(b.champ) || (a.rang || 0) - (b.rang || 0));
+  const avecModeles = (x.modeles || []).length > 0;
+  const enAttenteModeles = modelesEnAttente(x), choisi = modeleChoisi(x);
+  const attente = props.filter((p) => !p.decision && !(avecModeles && CHAMPS_MODELE.includes(p.champ))).sort((a, b) => ordreChamp(a.champ) - ordreChamp(b.champ) || (a.rang || 0) - (b.rang || 0));
   const meilleures = meilleuresPropositions(attente);
   const decidees = props.filter((p) => p.decision);
   const zonesVues = new Set([...ps.map((p) => p.sujet), ...(x.indices || []).map((i) => i.zone)]);
@@ -1989,7 +2094,7 @@ function viewIdentification(id) {
     h("section", null,
       h("p", { class: "eyebrow mono", text: x.code }),
       h("h1", { text: x.intitule }),
-      h("div", { class: "chips" }, pill(IDF_STATUTS.label(x.statut), IDF_STATUT_CLASS[x.statut]), attente.length ? pill(`${attente.length} à décider`, "warn") : null),
+      h("div", { class: "chips" }, pill(IDF_STATUTS.label(x.statut), IDF_STATUT_CLASS[x.statut]), enAttenteModeles.length && !choisi ? pill(`${enAttenteModeles.length} modèle(s) à choisir`, "warn") : attente.length ? pill(`${attente.length} à décider`, "warn") : null),
       m ? h("div", { class: "list", style: "margin-top:10px" }, rowBtn({ onclick: () => push({ t: "montre", id: m.id }), lead: photoThumb(m), title: `${m.code} · ${montreLabel(m)}`, sub: montreSousTitre(m) })) : null,
       x.statut === "non_identifiee" ? h("p", { class: "banner warn", style: "margin-top:10px", text: "Non identifiée" + (x.motif_non_identifiee ? " : " + x.motif_non_identifiee : ".") }) : null),
     h("section", null,
@@ -2016,11 +2121,23 @@ function viewIdentification(id) {
         : h("div", { class: "btns" },
           h("button", { class: "btn primary", type: "button", onclick: () => sheetClaude(x) }, icon("scan"), "Analyser avec Claude"),
           h("button", { class: "btn", type: "button", onclick: () => collerReponse(x) }, "Coller la réponse"))) : null,
-    attente.length ? h("section", null,
+    choisi ? h("section", null, secHead("Modèle retenu"),
+      h("div", { class: "list" }, modeleRow(x, choisi)),
+      h("div", { style: "margin-top:10px" }, liensModeleListe(choisi))) : null,
+    !choisi && enAttenteModeles.length ? h("section", null, secHead(enAttenteModeles.length > 1 ? "Les 2 modèles les plus probables" : "Modèle le plus probable"),
+      h("div", { class: "list" }, enAttenteModeles.map((mo) => modeleRow(x, mo))),
+      h("p", { class: "note", text: "Touche un modèle pour voir sa fiche mouvement, ce qu'on sait déjà sur lui, et le choisir." })) : null,
+    attente.length && avecModeles ? h("details", { class: "how" },
+      h("summary", { text: `Autres détails proposés (${attente.length})` }),
+      h("div", { style: "margin-top:8px" },
+        meilleures.length > 1 ? h("div", { class: "btns", style: "margin-bottom:8px" }, h("button", { class: "btn small", type: "button", onclick: () => toutRetenir(x) }, `Tout retenir (${meilleures.length})`)) : null,
+        h("div", { class: "list" }, attente.map((p) => propRow(x, p))))) : null,
+    attente.length && !avecModeles ? h("section", null,
       secHead("À valider", meilleures.length > 1 ? h("button", { class: "btn small primary", type: "button", onclick: () => toutRetenir(x) }, meilleures.length === attente.length ? `Tout retenir (${attente.length})` : `Retenir les meilleures (${meilleures.length})`) : null),
       h("div", { class: "list" }, attente.map((p) => propRow(x, p))),
       h("p", { class: "note", text: "Touche une proposition pour la retenir, la corriger ou la rejeter." })) : null,
-    decidees.length ? h("section", null, secHead("Décisions"), h("div", { class: "list" }, decidees.map((p) => propRow(x, p)))) : null,
+    decidees.length && !avecModeles ? h("section", null, secHead("Décisions"), h("div", { class: "list" }, decidees.map((p) => propRow(x, p)))) : null,
+    decidees.length && avecModeles ? h("details", { class: "how" }, h("summary", { text: `Détail des décisions (${decidees.length})` }), h("div", { class: "list", style: "margin-top:8px" }, decidees.map((p) => propRow(x, p)))) : null,
     h("details", { class: "how", open: (x.indices || []).length ? true : null },
       h("summary", { text: "Plus d'options : relevé manuel, issue du dossier" }),
       h("div", { style: "display:flex;flex-direction:column;gap:18px;margin-top:10px" },
@@ -2282,11 +2399,12 @@ function consigneClaude(x, ps) {
     `Photos jointes, dans l'ordre : ${ps.map((p, n) => `${n + 1} = ${PHOTO_SUJETS.label(p.sujet).toLowerCase()}${p.legende ? " (" + p.legende + ")" : ""}`).join(" ; ")}.`,
     indices.length ? "Indices déjà relevés à la main :\n" + indices.join("\n") : "Aucun indice relevé à la main pour l'instant.",
     "",
-    "Ce que j'attends en priorité : la marque, puis le MODÈLE (nom commercial ou famille, champ famille), la RÉFÉRENCE du modèle (champ reference) et le calibre ou numéro de MODULE (champ calibre_reference ; pour une montre à quartz ou numérique, Casio, Seiko, Citizen…, le numéro de module à 4 chiffres gravé au dos va ici).",
+    "Ce que j'attends en priorité : les 2 MODÈLES de montre les plus probables au maximum, dans le tableau modeles. Chaque modèle est une fiche complète et cohérente : marque, famille (nom commercial ou famille du modèle), reference (référence du modèle), calibre_fabricant et calibre_reference (calibre ou numéro de MODULE ; pour une montre à quartz ou numérique, Casio, Seiko, Citizen…, le numéro de module à 4 chiffres gravé au dos va ici).",
     "",
     "Règles :",
     "- Lis d'abord tout le texte visible (cadran, lunette, fond, mouvement) et recopie-le dans les indices tel qu'il est écrit.",
-    "- Pour famille, reference, calibre_fabricant et calibre_reference, propose toujours tes meilleurs candidats, même incertains : jusqu'à 3 par champ, classés du plus au moins probable (rang 1, 2, 3), en t'appuyant sur ta connaissance des catalogues (disposition des affichages, forme du boîtier, inscriptions, couleurs ; pour un calibre : forme des ponts et de la platine, position du balancier, rotor, nombre de rubis, fonctions affichées, calibres utilisés par la marque à cette époque). Un candidat reconnu à l'œil sans inscription lisible a confiance \"suppose\".",
+    "- Recoupe tout avant de répondre : un même modèle n'apparaît qu'une fois, les champs d'un modèle doivent aller ensemble (le calibre doit être celui monté dans ce modèle). Ne propose un second modèle que s'il est vraiment plausible. Appuie-toi sur ta connaissance des catalogues (disposition des affichages, forme du boîtier, inscriptions, couleurs ; pour un calibre : forme des ponts, position du balancier, rotor, nombre de rubis, fonctions).",
+    "- Laisse vide (\"\") un champ d'un modèle que tu ne peux pas estimer, plutôt que d'inventer.",
     "- confiance = \"probable\" seulement si le texte qui donne la valeur est lisible sur une photo (marque imprimée, référence ou module gravé). Jamais \"confirme\".",
     "- Pour chaque proposition, indique dans indices ce qui la justifie (texte lu, détail visuel, emplacement) et le numéro de la photo. Si deux candidats se ressemblent, dis ce qui permet de les départager.",
     "- N'invente jamais un texte que tu ne lis pas : un numéro illisible reste absent, même si tu proposes un candidat de modèle.",
@@ -2295,11 +2413,12 @@ function consigneClaude(x, ps) {
     "Champs autorisés :",
     ...champs,
     "",
-    "- pourcentage : ta probabilité estimée que la valeur soit juste, de 0 à 100. Les pourcentages des candidats d'un même champ ne dépassent pas 100 au total. Au-dessus de 90 seulement si le texte qui la donne est lisible et net.",
-    "- conseil : pour chaque candidat de modèle, de référence, de fabricant de calibre ou de calibre (module), le détail concret qui permet de le reconnaître face aux autres candidats, et où le regarder. Pour la montre : inscription, position d'un bouton, forme d'un affichage, couleur. Pour un calibre : référence gravée et son emplacement (sous le balancier, sur un pont, sous le rotor, au dos pour un module quartz), forme d'un pont, nombre de rubis, position de la date, fréquence, présence d'un stop-seconde ou d'un remontage manuel.",
+    "- modeles[].pourcentage : ta probabilité estimée que ce modèle soit le bon, de 0 à 100. Les deux pourcentages ne dépassent pas 100 au total. Au-dessus de 90 seulement si le nom ou la référence est lisible et net.",
+    "- modeles[].conseil : le détail concret qui permet de reconnaître ce modèle face à l'autre, et où le regarder (inscription, position d'un bouton, forme d'un affichage, couleur, référence ou numéro de calibre gravé et son emplacement : sous le balancier, sur un pont, sous le rotor, au dos pour un module quartz).",
+    "- propositions : seulement les autres champs (technologie, diamètre, rubis, fonctions…), une valeur par champ, sans doublon.",
     "",
     "Réponds uniquement avec ce JSON, sans texte autour :",
-    '{"propositions":[{"champ":"famille","valeur":"…","rang":1,"pourcentage":60,"confiance":"suppose","indices":"…","conseil":"…","photo":1}],"photos_a_ajouter":["…"],"remarques":"…"}',
+    '{"modeles":[{"rang":1,"pourcentage":60,"marque":"…","famille":"…","reference":"…","calibre_fabricant":"…","calibre_reference":"…","confiance":"suppose","indices":"…","conseil":"…","photo":1}],"propositions":[{"champ":"technologie","valeur":"…","confiance":"suppose","indices":"…","photo":1}],"photos_a_ajouter":["…"],"remarques":"…"}',
     "",
     `(${CONSIGNE_VERSION})`
   ].join("\n");
@@ -2375,21 +2494,85 @@ function lireReponseClaude(txt) {
     const conseil = typeof r.conseil === "string" ? r.conseil.trim().slice(0, 400) : "";
     props.push({ champ: def.k, valeur, confiance, rang, pct, conseil, indices: indices || "Aucun indice cité par l'IA", photo: Number.isInteger(r.photo) ? r.photo : null, demandee: r.confiance });
   }
+  const modeles = lireModeles(data, props, ecartees);
   const aAjouter = (Array.isArray(data.photos_a_ajouter) ? data.photos_a_ajouter : []).map((v) => String(v).trim()).filter(Boolean).slice(0, 8);
-  return { props, ecartees, photos_a_ajouter: aAjouter, remarques: typeof data.remarques === "string" ? data.remarques.trim().slice(0, 400) : "" };
+  return { props, modeles, ecartees, photos_a_ajouter: aAjouter, remarques: typeof data.remarques === "string" ? data.remarques.trim().slice(0, 400) : "" };
+}
+/* Modèles candidats : au plus 2 fiches cohérentes (marque, modèle, référence, calibre), dédoublonnées et classées
+   par pourcentage. Une réponse à l'ancienne consigne (candidats champ par champ) est regroupée par rang.
+   Les propositions de ces champs sont retirées de props pour ne pas apparaître deux fois. */
+function lireModeles(data, props, ecartees) {
+  const bruts = Array.isArray(data.modeles) ? data.modeles.slice() : [];
+  if (!bruts.length) {
+    const rangs = [...new Set(props.filter((p) => CHAMPS_MODELE.includes(p.champ)).map((p) => p.rang || 1))].sort().slice(0, 2);
+    for (const r of rangs) {
+      const m = { rang: r, conseil: [], indices: [] };
+      for (const k of CHAMPS_MODELE) {
+        const p = props.find((q) => q.champ === k && (q.rang || 1) === r) || props.find((q) => q.champ === k && !q.rang);
+        if (!p) continue;
+        m[k] = p.valeur;
+        if (k === "famille" || m.pourcentage == null) m.pourcentage = p.pct;
+        if (p.confiance === "probable" && k !== "marque") m.confiance = "probable";
+        if (p.conseil) m.conseil.push(p.conseil);
+        if (p.indices && !m.indices.includes(p.indices)) m.indices.push(p.indices);
+        if (m.photo == null) m.photo = p.photo;
+      }
+      m.conseil = m.conseil.join(" ; "); m.indices = m.indices.join(" ; ");
+      bruts.push(m);
+    }
+  }
+  for (let i = props.length - 1; i >= 0; i--) if (CHAMPS_MODELE.includes(props[i].champ)) props.splice(i, 1);
+  const out = [];
+  for (const b of bruts) {
+    if (!b || typeof b !== "object") continue;
+    const valeurs = {};
+    for (const k of CHAMPS_MODELE) { const v = normaliserValeur(champIdf(k), b[k]); if (v != null) valeurs[k] = v; }
+    if (!valeurs.famille && !valeurs.reference && !valeurs.calibre_reference) { ecartees.push("modèle sans nom, référence ni calibre"); continue; }
+    const indices = String(b.indices || "").trim().slice(0, 600);
+    const confiance = b.confiance === "probable" && indices ? "probable" : "suppose";
+    const n = Number(b.pourcentage);
+    const pct = b.pourcentage != null && b.pourcentage !== "" && Number.isFinite(n) ? Math.max(0, Math.min(confiance === "probable" ? 95 : 85, Math.round(n))) : null;
+    const cle = modeleCle(valeurs);
+    const deja = out.find((o) => o.cle === cle);
+    if (deja) { if ((pct || 0) > (deja.pct || 0)) deja.pct = pct; continue; }
+    out.push({ cle, valeurs, pct, confiance, conseil: String(b.conseil || "").trim().slice(0, 500), indices: indices || "Aucun indice cité par l'IA", photo: Number.isInteger(b.photo) ? b.photo : null });
+  }
+  return out.sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1)).slice(0, 2).map((m, i) => ({ ...m, rang: i + 1 }));
+}
+const CHAMPS_MODELE = ["marque", "famille", "reference", "calibre_fabricant", "calibre_reference"];
+const idfSimple = (v) => String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\(.*?\)/g, "").replace(/[^a-z0-9]+/g, "");
+const modeleCle = (v) => [v.marque, v.famille, v.reference].map(idfSimple).join("|");
+function modeleNom(m) { return [m.valeurs.marque, m.valeurs.famille].filter(Boolean).join(" ") || m.valeurs.reference || "Modèle sans nom"; }
+function modeleSous(m) {
+  const v = m.valeurs;
+  return [v.reference && v.famille ? "Réf. " + v.reference : null, v.calibre_reference ? "Calibre " + [v.calibre_fabricant, v.calibre_reference].filter(Boolean).join(" ") : null].filter(Boolean).join(" · ");
 }
 async function enregistrerReponse(x, texte, outil) {
   const r = lireReponseClaude(texte);
   const ps = idfPhotos(x);
   const aid = uid(), quand = nowISO();
-  const cur = clone((byId("identifications", x.id) || x).propositions || []);
+  const x0 = byId("identifications", x.id) || x;
+  const ia = /^Gemini/.test(outil || "") ? "Gemini" : "Claude";
+  /* Une nouvelle analyse remplace les propositions et les modèles encore en attente : pas de doublons d'une analyse à l'autre. */
+  const cur = clone(x0.propositions || []).filter((p) => p.decision || p.origine !== "ia");
+  const choisi = (x0.modeles || []).some((m) => m.decision === "choisi");
+  const modeles = clone(x0.modeles || []).filter((m) => m.decision);
+  if (!choisi) for (const m of r.modeles) {
+    const ph = m.photo && ps[m.photo - 1];
+    modeles.push({ id: uid(), rang: m.rang, valeurs: m.valeurs, pct: m.pct, confiance: m.confiance, conseil: m.conseil || null, indices: m.indices, origine: "ia", ia, analyse_id: aid, photo_id: ph ? ph.id : null, propose_le: quand, decision: null });
+  }
+  const vus = new Set(cur.filter((p) => p.decision).map((p) => p.champ + "|" + idfSimple(p.valeur)));
   for (const p of r.props) {
+    const k = p.champ + "|" + idfSimple(p.valeur);
+    if (vus.has(k) || cur.some((c) => !c.decision && c.champ === p.champ)) continue;
+    vus.add(k);
     const ph = p.photo && ps[p.photo - 1];
     cur.push({ id: uid(), champ: p.champ, valeur: p.valeur, confiance: p.confiance, rang: p.rang || null, pct: p.pct ?? null, conseil: p.conseil || null, indices: p.indices + (p.demandee === "confirme" ? " (l'IA avait indiqué « confirmé », ramené à « supposé »)" : ""), origine: "ia", ia: /^Gemini/.test(outil || "") ? "Gemini" : "Claude", analyse_id: aid, photo_id: ph ? ph.id : null, propose_le: quand, decision: null });
   }
   const analyses = clone((byId("identifications", x.id) || x).analyses || []);
-  analyses.push({ id: aid, outil: outil || "Claude (appli), réponse collée", consigne_version: CONSIGNE_VERSION, recu_le: quand, photos_ids: ps.map((p) => p.id), texte_brut: texte.slice(0, 20000), nb_propositions: r.props.length, ecartees: r.ecartees, photos_a_ajouter: r.photos_a_ajouter, remarques: r.remarques });
-  await patch("identifications", x.id, { propositions: cur, analyses });
+  analyses.push({ id: aid, outil: outil || "Claude (appli), réponse collée", consigne_version: CONSIGNE_VERSION, recu_le: quand, photos_ids: ps.map((p) => p.id), texte_brut: texte.slice(0, 20000), nb_propositions: r.props.length, nb_modeles: r.modeles.length, ecartees: r.ecartees, photos_a_ajouter: r.photos_a_ajouter, remarques: r.remarques });
+  await patch("identifications", x.id, { propositions: cur, modeles, analyses });
+  if (r.modeles.length && !choisi) return `${r.modeles.length} modèle(s) proposé(s)${r.props.length ? ` · ${r.props.length} autre(s) détail(s)` : ""}`;
   return r.props.length ? `${r.props.length} proposition(s) à valider${r.ecartees.length ? ` · ${r.ecartees.length} écartée(s)` : ""}` : "Aucune proposition : Claude n'a pas pu conclure";
 }
 function formReponseClaude(x, erreur) {
@@ -3164,9 +3347,13 @@ function viewRefSources() {
 function refCalibrePourMontre(m) {
   if (REF.etat !== "ok") return [];
   const ref = faitRetenu(m, "calibre_reference"), fab = faitRetenu(m, "calibre_fabricant");
-  if (!ref || !ref.valeur) return [];
+  return refCalibresPour(ref && ref.valeur, fab && fab.valeur);
+}
+/* Calibres du référentiel qui portent cette référence (et ce fabricant s'il est donné). */
+function refCalibresPour(refValeur, fabValeur) {
+  if (REF.etat !== "ok" || !refValeur) return [];
   const simple = (s) => String(s || "").toLowerCase().replace(/^(cal\.?|calibre|caliber)\s*/, "").replace(/[\s.\-]/g, "");
-  const r = simple(ref.valeur), f = fab && fab.valeur ? String(fab.valeur).toLowerCase() : "";
+  const r = simple(refValeur), f = fabValeur ? String(fabValeur).toLowerCase() : "";
   return Object.entries(REF.data.calibres).filter(([, c]) => {
     const noms = [c.nom, ...(c.alias || []).map((a) => a.replace(/^\S+\s/, ""))].map(simple);
     if (!noms.some((n) => n === r || n.split("(")[0] === r)) return false;
