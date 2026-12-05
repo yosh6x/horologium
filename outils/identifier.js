@@ -778,11 +778,13 @@ function formGemini(apres) {
 }
 
 /* ---------- Recherche visuelle complémentaire : Google Lens ----------
-   Google Lens n'a pas d'API publique : on ouvre Lens avec la photo (envoi du fichier à lens.google.com
-   dans un nouvel onglet), ou on la partage vers l'appli Google. Les résultats restent dans Lens ;
-   ce que Léo en retient revient ici comme proposition « relevée », confiance « supposé » par défaut. */
-const LENS_UPLOAD = "https://lens.google.com/v3/upload";
-async function ouvrirLens(p) {
+   Google Lens n'a pas d'API publique. L'envoi direct du fichier à lens.google.com depuis la page
+   est refusé par Google (erreur 403 : il n'accepte que ses propres pages et le navigateur Chrome).
+   On passe donc par le partage Android (appli Google / Lens), ou on enregistre la photo puis on
+   ouvre Lens pour la choisir. Les résultats restent dans Lens ; ce que Léo en retient revient ici
+   comme proposition « relevée », confiance « supposé » par défaut. */
+const LENS_PAGE = "https://lens.google.com/";
+async function fichierLens(p) {
   const b = await localStore.assets.get(p.asset_id);
   if (!b) throw new Error("Photo illisible depuis le stockage local.");
   let jpg = b;
@@ -792,17 +794,20 @@ async function ouvrirLens(p) {
     c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
     jpg = (await new Promise((res) => c.toBlob(res, "image/jpeg", 0.88))) || b;
   } catch {}
-  const f = new File([jpg], "montre.jpg", { type: "image/jpeg" });
-  const dt = new DataTransfer(); dt.items.add(f);
-  const inp = h("input", { type: "file", name: "encoded_image" }); inp.files = dt.files;
-  const form = h("form", { method: "POST", action: LENS_UPLOAD + "?ep=ccm&s=&st=" + Date.now(), enctype: "multipart/form-data", target: "_blank", style: "display:none" }, inp);
-  document.body.append(form); form.submit(); setTimeout(() => form.remove(), 2000);
+  return new File([jpg], "montre-" + new Date().toISOString().slice(0, 10) + ".jpg", { type: "image/jpeg" });
 }
 async function partagerLens(p) {
-  const b = await localStore.assets.get(p.asset_id);
-  const f = b && new File([b], "montre." + ((b.type || "image/jpeg").split("/")[1].replace("jpeg", "jpg")), { type: b.type || "image/jpeg" });
-  if (!f || !navigator.canShare || !navigator.canShare({ files: [f] })) throw new Error("Partage de photo impossible dans ce navigateur.");
+  const f = await fichierLens(p);
+  if (!navigator.canShare || !navigator.canShare({ files: [f] })) throw new Error("Partage de photo impossible dans ce navigateur : utilise « Enregistrer la photo ».");
   await navigator.share({ files: [f] });
+}
+async function enregistrerPourLens(p) {
+  const f = await fichierLens(p);
+  const url = URL.createObjectURL(f);
+  const a = h("a", { href: url, download: f.name, style: "display:none" });
+  document.body.append(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 4000);
+  toast("Photo enregistrée dans Téléchargements");
 }
 function sheetLens(x) {
   const ps = idfPhotos(x);
@@ -816,9 +821,14 @@ function sheetLens(x) {
   openSheet("Recherche visuelle (Google Lens)",
     h("p", { class: "small", text: "Google Lens cherche sur le web des images qui ressemblent à ta photo : modèle, cadran, annonces. C'est un complément : une ressemblance n'est pas une identification." }),
     vignettes ? [h("p", { class: "note", text: "Choisis la photo à chercher (le cadran donne en général les meilleurs résultats) :" }), vignettes] : null,
+    typeof navigator.share === "function" ? [
+      h("div", { class: "btns" },
+        h("button", { class: "btn primary", type: "button", onclick: async () => { try { await partagerLens(choisie); } catch (e) { if (!e || e.name !== "AbortError") toast(e.message); } } }, icon("search"), "Partager vers Google Lens")),
+      h("p", { class: "note", text: "Dans la liste de partage, choisis « Google » ou « Lens » (parfois « Rechercher l'image »). Lens s'ouvre avec la photo." })] : null,
+    h("p", { class: "note", text: "Autre façon : enregistre la photo, ouvre Google Lens, touche l'icône image et choisis-la (elle est dans Téléchargements)." }),
     h("div", { class: "btns" },
-      h("button", { class: "btn primary", type: "button", onclick: async () => { try { await ouvrirLens(choisie); } catch (e) { toast(e.message); } } }, icon("search"), "Ouvrir dans Google Lens"),
-      typeof navigator.share === "function" ? h("button", { class: "btn", type: "button", onclick: async () => { try { await partagerLens(choisie); } catch (e) { if (!e || e.name !== "AbortError") toast(e.message); } } }, "Partager vers l'appli Google") : null),
-    h("p", { class: "note", text: "La photo est envoyée à Google, qui peut la conserver. Si l'ouverture directe ne marche pas, « Partager » puis l'appli Google (ou « Rechercher avec Google Lens »)." }),
+      h("button", { class: "btn", type: "button", onclick: async () => { try { await enregistrerPourLens(choisie); } catch (e) { toast(e.message); } } }, "1. Enregistrer la photo"),
+      h("a", { class: "btn", href: LENS_PAGE, target: "_blank", rel: "noopener", style: "color:inherit;text-decoration:none" }, "2. Ouvrir Google Lens")),
+    h("p", { class: "note", text: "La photo est envoyée à Google, qui peut la conserver." }),
     h("button", { class: "btn", type: "button", onclick: () => { closeSheet(); formProposition(x, null, `Google Lens (recherche visuelle), photo ${n()} : `); } }, "Noter ce que Lens a trouvé"));
 }
