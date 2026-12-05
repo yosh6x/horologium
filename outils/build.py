@@ -14,6 +14,15 @@ rep('''return (e && e.message) || "Erreur inconnue.";''', '''if (code === "quota
   return (e && e.message) || "Erreur inconnue.";''')
 rep('"Le stockage n\'est pas disponible dans cette vue : rien ne peut être enregistré. Ouvre l\'application depuis son lien claude.ai en étant connecté."', '"Ce navigateur ne donne pas accès au stockage local (navigation privée ?) : rien ne peut être enregistré."')
 # ---------- Espace Identifier (outils/identifier.js) ----------
+rep("  scan: '", """  trash: '<path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6.5 7l1 12a1.5 1.5 0 0 0 1.5 1.4h6a1.5 1.5 0 0 0 1.5-1.4l1-12M10 11v6M14 11v6"/>',
+  scan: '""")
+rep('.thumb-ph svg { width: 22px; height: 22px; }', """.thumb-ph svg { width: 22px; height: 22px; }
+.idf-selbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.idf-selbar .small { flex: 1; min-width: 8em; color: var(--muted); }
+.idf-selbar .btn { flex-shrink: 0; min-width: max-content; padding: 0 14px; }
+.idf-selbar .btn svg { width: 16px; height: 16px; }
+.idf-check { width: 22px; height: 22px; flex-shrink: 0; accent-color: var(--accent); pointer-events: none; margin: 0; }
+.row.sel { background: var(--surface-2); }""")
 identifier = (base / 'identifier.js').read_text()
 rep('const COLS = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos"];', 'const COLS = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos", "identifications"];')
 rep('["facture", "Facture"], ["autre", "Autre"]]);', '["facture", "Facture"], ["ia", "Analyse IA (proposition)"], ["autre", "Autre"]]);')
