@@ -21,6 +21,7 @@ function viewPlus() {
         h("p", { class: "note", style: "margin-top:8px", text: "Une fois installée, l'application s'ouvre sans barre de navigateur et fonctionne hors ligne." }))),
     h("section", null, secHead("Réglages"),
       h("div", { class: "list" },
+        rowBtn({ onclick: () => formGemini(), title: "Analyse automatique des photos", sub: geminiCle() ? `Gemini activé (${geminiModele()}), clé gardée sur ce téléphone` : "Désactivée : passage par l'appli Claude", end: null }),
         rowBtn({ onclick: () => push({ t: "taux" }), title: "Taux horaire", sub: t ? `${fmtMoney(t.montant_centimes)}/h ${t.base || ""} depuis le ${fmtDate(t.applicable_depuis)}` : "Aucun taux défini", end: null }))),
     h("section", null, secHead("Sauvegarde"),
       h("div", { class: "card", style: "display:flex;flex-direction:column;gap:10px" },
