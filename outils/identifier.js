@@ -1,4 +1,4 @@
-const HOROLOGIUM_VERSION = "2.29.0";
+const HOROLOGIUM_VERSION = "2.30.0";
 /* ---------- Identifier : relevé guidé des indices, analyse par l'appli Claude, propositions à valider ---------- */
 const IDF_STATUTS = L([["en_cours", "En cours"], ["rattachee", "Rattachée à une fiche"], ["non_identifiee", "Non identifiée"], ["abandonnee", "Abandonnée"]]);
 const IDF_STATUT_CLASS = { en_cours: "accent", rattachee: "ok", non_identifiee: "warn", abandonnee: "bad" };
@@ -9,7 +9,7 @@ const DECISIONS = L([["confirmee", "Retenue"], ["corrigee", "Corrigée"], ["reje
 const DECISION_CLASS = { confirmee: "ok", corrigee: "ok", rejetee: "bad" };
 const CHAMPS_IDF = [...CHAMPS_MONTRE, ...CHAMPS_MOUVEMENT];
 const champIdf = (k) => CHAMPS_IDF.find((c) => c.k === k);
-const CONSIGNE_VERSION = "idf-1";
+const CONSIGNE_VERSION = "idf-2";
 
 /* Où regarder : conseils génériques d'observation, pas des données sur un modèle précis. */
 const ZONES_IDF = [
@@ -179,7 +179,9 @@ function viewIdentification(id) {
   const m = x.montre_id ? byId("montres", x.montre_id) : null;
   const ps = idfPhotos(x);
   const props = x.propositions || [];
-  const attente = props.filter((p) => !p.decision);
+  const ordreChamp = (k) => { const i = CHAMPS_IDF.findIndex((c) => c.k === k); return i < 0 ? 99 : i; };
+  const attente = props.filter((p) => !p.decision).sort((a, b) => ordreChamp(a.champ) - ordreChamp(b.champ) || (a.rang || 0) - (b.rang || 0));
+  const meilleures = meilleuresPropositions(attente);
   const decidees = props.filter((p) => p.decision);
   const zonesVues = new Set([...ps.map((p) => p.sujet), ...(x.indices || []).map((i) => i.zone)]);
   const manquantes = ZONES_IDF.filter((z) => z.k !== "piece" && !zonesVues.has(z.k));
@@ -217,7 +219,7 @@ function viewIdentification(id) {
           h("button", { class: "btn primary", type: "button", onclick: () => sheetClaude(x) }, icon("scan"), "Analyser avec Claude"),
           h("button", { class: "btn", type: "button", onclick: () => collerReponse(x) }, "Coller la réponse"))) : null,
     attente.length ? h("section", null,
-      secHead("À valider", attente.length > 1 ? h("button", { class: "btn small primary", type: "button", onclick: () => toutRetenir(x) }, `Tout retenir (${attente.length})`) : null),
+      secHead("À valider", meilleures.length > 1 ? h("button", { class: "btn small primary", type: "button", onclick: () => toutRetenir(x) }, meilleures.length === attente.length ? `Tout retenir (${attente.length})` : `Retenir les meilleures (${meilleures.length})`) : null),
       h("div", { class: "list" }, attente.map((p) => propRow(x, p))),
       h("p", { class: "note", text: "Touche une proposition pour la retenir, la corriger ou la rejeter." })) : null,
     decidees.length ? h("section", null, secHead("Décisions"), h("div", { class: "list" }, decidees.map((p) => propRow(x, p)))) : null,
@@ -289,7 +291,7 @@ function propRow(x, p) {
   const final = p.decision === "corrigee" ? p.valeur_retenue : p.valeur;
   const sub = [origineTxt(p), `proposé le ${fmtDate(p.propose_le)}`, p.decision ? `${DECISIONS.label(p.decision).toLowerCase()} le ${fmtDate(p.decide_le)}` : null, p.decision && p.decision !== "rejetee" ? (p.inscrite_le ? "inscrite sur la fiche" : "à inscrire au rattachement") : null].filter(Boolean).join(" · ");
   return h("button", { class: "fact" + (p.decision === "rejetee" ? " struck" : ""), type: "button", onclick: () => propSheet(x, p) },
-    h("span", { class: "k", text: def ? def.l : p.champ }),
+    h("span", { class: "k", text: (def ? def.l : p.champ) + (p.rang ? ` · candidat n° ${p.rang}` : "") }),
     h("span", { class: "v", style: p.decision === "rejetee" ? "text-decoration:line-through;color:var(--muted)" : null, text: idfValeurTxt(def, final) }),
     h("span", { class: "c" }, p.decision ? pill(DECISIONS.label(p.decision), DECISION_CLASS[p.decision]) : pill(CONFIANCE.label(p.confiance), CONF_CLASS[p.confiance])),
     h("span", { class: "s", text: sub }),
@@ -480,18 +482,21 @@ function consigneClaude(x, ps) {
     `Photos jointes, dans l'ordre : ${ps.map((p, n) => `${n + 1} = ${PHOTO_SUJETS.label(p.sujet).toLowerCase()}${p.legende ? " (" + p.legende + ")" : ""}`).join(" ; ")}.`,
     indices.length ? "Indices déjà relevés à la main :\n" + indices.join("\n") : "Aucun indice relevé à la main pour l'instant.",
     "",
-    "Règles strictes :",
-    "- Ne propose une valeur que si un indice visible sur les photos la justifie. Ne devine jamais une référence, un numéro ou une date illisible.",
-    "- Pour chaque proposition, décris l'indice exact (texte lu, logo, forme, emplacement) et le numéro de la photo.",
-    "- confiance = \"probable\" si l'indice est direct et lisible (texte gravé ou imprimé), \"suppose\" si c'est une déduction visuelle (forme des ponts, style). Jamais \"confirme\".",
-    "- Distingue ce que tu lis de ce que tu reconnais. Si rien ne permet de conclure, laisse la liste vide.",
-    "- Indique les photos supplémentaires qui permettraient de conclure.",
+    "Ce que j'attends en priorité : la marque, puis le MODÈLE (nom commercial ou famille, champ famille), la RÉFÉRENCE du modèle (champ reference) et le calibre ou numéro de MODULE (champ calibre_reference ; pour une montre à quartz ou numérique, Casio, Seiko, Citizen…, le numéro de module à 4 chiffres gravé au dos va ici).",
+    "",
+    "Règles :",
+    "- Lis d'abord tout le texte visible (cadran, lunette, fond, mouvement) et recopie-le dans les indices tel qu'il est écrit.",
+    "- Pour famille, reference et calibre_reference, propose toujours tes meilleurs candidats, même incertains : jusqu'à 3 par champ, classés du plus au moins probable (rang 1, 2, 3), en t'appuyant sur ta connaissance des catalogues (disposition des affichages, forme du boîtier, inscriptions, couleurs). Un candidat reconnu à l'œil sans inscription lisible a confiance \"suppose\".",
+    "- confiance = \"probable\" seulement si le texte qui donne la valeur est lisible sur une photo (marque imprimée, référence ou module gravé). Jamais \"confirme\".",
+    "- Pour chaque proposition, indique dans indices ce qui la justifie (texte lu, détail visuel, emplacement) et le numéro de la photo. Si deux candidats se ressemblent, dis ce qui permet de les départager.",
+    "- N'invente jamais un texte que tu ne lis pas : un numéro illisible reste absent, même si tu proposes un candidat de modèle.",
+    "- photos_a_ajouter : dis précisément quelle photo permettrait de confirmer (par exemple « fond de boîtier à plat, bien éclairé, pour lire le numéro de module et la référence », « gros plan du bas du cadran »).",
     "",
     "Champs autorisés :",
     ...champs,
     "",
     "Réponds uniquement avec ce JSON, sans texte autour :",
-    '{"propositions":[{"champ":"marque","valeur":"…","confiance":"probable","indices":"…","photo":1}],"photos_a_ajouter":["…"],"remarques":"…"}',
+    '{"propositions":[{"champ":"famille","valeur":"…","rang":1,"confiance":"suppose","indices":"…","photo":1}],"photos_a_ajouter":["…"],"remarques":"…"}',
     "",
     `(${CONSIGNE_VERSION})`
   ].join("\n");
@@ -562,7 +567,8 @@ function lireReponseClaude(txt) {
     const indices = String(r.indices || "").trim();
     let confiance = r.confiance === "probable" ? "probable" : "suppose";
     if (!indices) confiance = "suppose";
-    props.push({ champ: def.k, valeur, confiance, indices: indices || "Aucun indice cité par Claude", photo: Number.isInteger(r.photo) ? r.photo : null, demandee: r.confiance });
+    const rang = Number.isInteger(r.rang) && r.rang > 0 && r.rang < 10 ? r.rang : null;
+    props.push({ champ: def.k, valeur, confiance, rang, indices: indices || "Aucun indice cité par l'IA", photo: Number.isInteger(r.photo) ? r.photo : null, demandee: r.confiance });
   }
   const aAjouter = (Array.isArray(data.photos_a_ajouter) ? data.photos_a_ajouter : []).map((v) => String(v).trim()).filter(Boolean).slice(0, 8);
   return { props, ecartees, photos_a_ajouter: aAjouter, remarques: typeof data.remarques === "string" ? data.remarques.trim().slice(0, 400) : "" };
@@ -574,7 +580,7 @@ async function enregistrerReponse(x, texte, outil) {
   const cur = clone((byId("identifications", x.id) || x).propositions || []);
   for (const p of r.props) {
     const ph = p.photo && ps[p.photo - 1];
-    cur.push({ id: uid(), champ: p.champ, valeur: p.valeur, confiance: p.confiance, indices: p.indices + (p.demandee === "confirme" ? " (Claude avait indiqué « confirmé », ramené à « supposé »)" : ""), origine: "ia", ia: /^Gemini/.test(outil || "") ? "Gemini" : "Claude", analyse_id: aid, photo_id: ph ? ph.id : null, propose_le: quand, decision: null });
+    cur.push({ id: uid(), champ: p.champ, valeur: p.valeur, confiance: p.confiance, rang: p.rang || null, indices: p.indices + (p.demandee === "confirme" ? " (l'IA avait indiqué « confirmé », ramené à « supposé »)" : ""), origine: "ia", ia: /^Gemini/.test(outil || "") ? "Gemini" : "Claude", analyse_id: aid, photo_id: ph ? ph.id : null, propose_le: quand, decision: null });
   }
   const analyses = clone((byId("identifications", x.id) || x).analyses || []);
   analyses.push({ id: aid, outil: outil || "Claude (appli), réponse collée", consigne_version: CONSIGNE_VERSION, recu_le: quand, photos_ids: ps.map((p) => p.id), texte_brut: texte.slice(0, 20000), nb_propositions: r.props.length, ecartees: r.ecartees, photos_a_ajouter: r.photos_a_ajouter, remarques: r.remarques });
@@ -620,7 +626,7 @@ async function retenir(x, liste) {
   return n > 1 ? `${n} propositions retenues` : "Proposition retenue";
 }
 async function toutRetenir(x) {
-  try { toast(await retenir(x, propsAttente(byId("identifications", x.id) || x))); } catch (e) { toast(e.message); }
+  try { toast(await retenir(x, meilleuresPropositions(propsAttente(byId("identifications", x.id) || x)))); } catch (e) { toast(e.message); }
 }
 function nomDepuisRetenues(x) {
   const ret = (k) => { const p = (x.propositions || []).filter((q) => q.champ === k && (q.decision === "confirmee" || q.decision === "corrigee")).pop(); return p ? p.valeur_retenue : null; };
@@ -821,4 +827,11 @@ function sheetLens(x) {
       typeof navigator.share === "function" ? h("button", { class: "btn", type: "button", onclick: async () => { try { await partagerLens(choisie); } catch (e) { if (!e || e.name !== "AbortError") toast(e.message); } } }, "Partager vers l'appli Google") : null),
     h("p", { class: "note", text: "La photo est envoyée à Google, qui peut la conserver. Si l'ouverture directe ne marche pas, « Partager » puis l'appli Google (ou « Rechercher avec Google Lens »)." }),
     h("button", { class: "btn", type: "button", onclick: () => { closeSheet(); formProposition(x, null, `Google Lens (recherche visuelle), photo ${n()} : `); } }, "Noter ce que Lens a trouvé"));
+}
+
+/* Une seule proposition par champ pour « Retenir les meilleures » : le candidat de rang le plus bas (n° 1) ; les autres restent à décider. */
+function meilleuresPropositions(liste) {
+  const parChamp = new Map();
+  for (const p of liste) { const cur = parChamp.get(p.champ); if (!cur || (p.rang || 99) < (cur.rang || 99)) parChamp.set(p.champ, p); }
+  return liste.filter((p) => parChamp.get(p.champ) === p);
 }
