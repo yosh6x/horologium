@@ -2,7 +2,8 @@
 const IDF_STATUTS = L([["en_cours", "En cours"], ["rattachee", "Rattachée à une fiche"], ["non_identifiee", "Non identifiée"], ["abandonnee", "Abandonnée"]]);
 const IDF_STATUT_CLASS = { en_cours: "accent", rattachee: "ok", non_identifiee: "warn", abandonnee: "bad" };
 const LISIBILITE = L([["nette", "Lecture nette"], ["partielle", "Lecture partielle"], ["illisible", "Illisible"]]);
-const ORIGINES = L([["releve", "Relevé par toi"], ["ia", "Analyse IA (Claude)"]]);
+const origineTxt = (p) => ORIGINES.label(p.origine) + (p.origine === "ia" ? ` (${p.ia || "Claude"})` : "");
+const ORIGINES = L([["releve", "Relevé par toi"], ["ia", "Analyse IA"]]);
 const DECISIONS = L([["confirmee", "Retenue"], ["corrigee", "Corrigée"], ["rejetee", "Rejetée"]]);
 const DECISION_CLASS = { confirmee: "ok", corrigee: "ok", rejetee: "bad" };
 const CHAMPS_IDF = [...CHAMPS_MONTRE, ...CHAMPS_MOUVEMENT];
@@ -84,7 +85,7 @@ function formIdentification(montreId) {
       const doc = { code, intitule, intitule_auto: !m0, montre_id: montreId || null, statut: "en_cours", indices: [], propositions: [], analyses: [], cree_le: nowISO(), modifie_le: nowISO() };
       await put("identifications", id, doc);
       push({ t: "idf", id });
-      if (files) await idfAjouterPhotos({ id, ...doc }, files);
+      if (files) { await idfAjouterPhotos({ id, ...doc }, files); if (geminiCle()) analyserGemini(byId("identifications", id) || { id, ...doc }); }
     } catch (e) { toast(e.message); }
   };
   if (S.assets) choisirPhotos(creer); else creer(null);
@@ -123,13 +124,18 @@ function viewIdentification(id) {
       ps.length && (manquantes.length || demandesIa.length) ? h("div", { style: "margin-top:10px" },
         h("p", { class: "note", text: "Utile en plus (facultatif) :" }),
         h("div", { class: "chips", style: "margin-top:6px" }, manquantes.map((z) => h("button", { class: "chip-btn", type: "button", onclick: () => formIdfPhoto(x, z.k) }, z.l))),
-        demandesIa.length ? h("ul", { class: "small", style: "margin:8px 0 0;padding-left:18px" }, demandesIa.map((d) => h("li", { text: "Demandé par Claude : " + d }))) : null) : null),
+        demandesIa.length ? h("ul", { class: "small", style: "margin:8px 0 0;padding-left:18px" }, demandesIa.map((d) => h("li", { text: "Demandé par l'IA : " + d }))) : null) : null),
     ouvert && ps.length ? h("section", null,
       h("div", { class: "card", style: "display:flex;flex-direction:column;gap:10px" },
-        h("p", { class: "small", text: (x.analyses || []).length ? `${x.analyses.length} analyse(s) reçue(s), la dernière le ${fmtDate(x.analyses[x.analyses.length - 1].recu_le)}.` : "Envoie les photos à ton appli Claude, puis reviens coller sa réponse." }),
-        h("div", { class: "btns" },
+        S.idfAnalyse === x.id ? h("p", { class: "small", role: "status", text: "Analyse en cours par Gemini…" }) :
+          h("p", { class: "small", text: (x.analyses || []).length ? `${x.analyses.length} analyse(s) reçue(s), la dernière le ${fmtDate(x.analyses[x.analyses.length - 1].recu_le)}.` : geminiCle() ? "Gemini analyse les photos et affiche ses propositions ici." : "Envoie les photos à ton appli Claude, puis reviens coller sa réponse." }),
+        geminiCle() ? h("div", { class: "btns" },
+          h("button", { class: "btn primary", type: "button", disabled: S.idfAnalyse === x.id, onclick: () => analyserGemini(x) }, icon("scan"), (x.analyses || []).length ? "Relancer l'analyse" : "Analyser"),
+          h("button", { class: "btn small", type: "button", onclick: () => sheetClaude(x) }, "Via l'appli Claude"))
+        : h("div", { class: "btns" },
           h("button", { class: "btn primary", type: "button", onclick: () => sheetClaude(x) }, icon("scan"), "Analyser avec Claude"),
-          h("button", { class: "btn", type: "button", onclick: () => collerReponse(x) }, "Coller la réponse")))) : null,
+          h("button", { class: "btn", type: "button", onclick: () => collerReponse(x) }, "Coller la réponse")),
+        geminiCle() ? null : h("button", { class: "btn small", type: "button", style: "align-self:flex-start", onclick: () => formGemini() }, "Analyse automatique (Gemini, gratuit)…"))) : null,
     attente.length ? h("section", null,
       secHead("À valider", attente.length > 1 ? h("button", { class: "btn small primary", type: "button", onclick: () => toutRetenir(x) }, `Tout retenir (${attente.length})`) : null),
       h("div", { class: "list" }, attente.map((p) => propRow(x, p))),
@@ -200,7 +206,7 @@ function formIndice(x) {
 function propRow(x, p) {
   const def = champIdf(p.champ);
   const final = p.decision === "corrigee" ? p.valeur_retenue : p.valeur;
-  const sub = [ORIGINES.label(p.origine), `proposé le ${fmtDate(p.propose_le)}`, p.decision ? `${DECISIONS.label(p.decision).toLowerCase()} le ${fmtDate(p.decide_le)}` : null, p.decision && p.decision !== "rejetee" ? (p.inscrite_le ? "inscrite sur la fiche" : "à inscrire au rattachement") : null].filter(Boolean).join(" · ");
+  const sub = [origineTxt(p), `proposé le ${fmtDate(p.propose_le)}`, p.decision ? `${DECISIONS.label(p.decision).toLowerCase()} le ${fmtDate(p.decide_le)}` : null, p.decision && p.decision !== "rejetee" ? (p.inscrite_le ? "inscrite sur la fiche" : "à inscrire au rattachement") : null].filter(Boolean).join(" · ");
   return h("button", { class: "fact" + (p.decision === "rejetee" ? " struck" : ""), type: "button", onclick: () => propSheet(x, p) },
     h("span", { class: "k", text: def ? def.l : p.champ }),
     h("span", { class: "v", style: p.decision === "rejetee" ? "text-decoration:line-through;color:var(--muted)" : null, text: idfValeurTxt(def, final) }),
@@ -255,7 +261,7 @@ function propSheet(x, p) {
   const detail = h("dl", { class: "dl" },
     h("dt", { text: "Valeur proposée" }), h("dd", { text: idfValeurTxt(def, p.valeur) }),
     h("dt", { text: "Confiance" }), h("dd", null, pill(CONFIANCE.label(p.confiance), CONF_CLASS[p.confiance])),
-    h("dt", { text: "Origine" }), h("dd", { text: ORIGINES.label(p.origine) + (p.analyse_id ? " · réponse collée le " + fmtDate(p.propose_le) : "") }),
+    h("dt", { text: "Origine" }), h("dd", { text: origineTxt(p) + (p.analyse_id ? (p.ia === "Gemini" ? " · reçue le " : " · réponse collée le ") + fmtDate(p.propose_le) : "") }),
     h("dt", { text: "Proposée le" }), h("dd", { text: fmtDate(p.propose_le) }),
     h("dt", { text: "Indices" }), h("dd", { class: "textblock", text: p.indices || "Aucun indice cité" }),
     ph ? [h("dt", { text: "Photo" }), h("dd", { text: PHOTO_SUJETS.label(ph.sujet) + (ph.legende ? " · " + ph.legende : "") })] : null,
@@ -286,7 +292,7 @@ function formDecision(x, p, decision) {
   else fields.push({ name: "motif", label: "Pourquoi la rejeter (facultatif)", placeholder: "Le logo ne correspond pas, inscription mal lue…" });
   openForm({
     title: decision === "confirmee" ? "Retenir la proposition" : decision === "corrigee" ? "Corriger la proposition" : "Rejeter la proposition",
-    intro: h("p", { class: "note", text: `${def.l} : ${idfValeurTxt(def, p.valeur)} (${ORIGINES.label(p.origine)})` }),
+    intro: h("p", { class: "note", text: `${def.l} : ${idfValeurTxt(def, p.valeur)} (${origineTxt(p)})` }),
     fields,
     submit: decision === "rejetee" ? "Rejeter" : "Valider",
     danger: decision === "rejetee",
@@ -331,7 +337,7 @@ async function inscrire(x) {
     arr.push({
       id: uid(), valeur: p.valeur_retenue, unite: def.unite || null, confiance: p.confiance_retenue,
       source_type: p.origine === "ia" ? "ia" : "observation",
-      source_ref: `Identification ${x.code} · ${ORIGINES.label(p.origine)}${ph ? " · photo " + PHOTO_SUJETS.label(ph.sujet).toLowerCase() : ""}`,
+      source_ref: `Identification ${x.code} · ${origineTxt(p)}${ph ? " · photo " + PHOTO_SUJETS.label(ph.sujet).toLowerCase() : ""}`,
       constate_le: (p.propose_le || nowISO()).slice(0, 10), note, saisi_le: nowISO(),
       identification_id: x.id, proposition_id: p.id
     });
@@ -480,17 +486,17 @@ function lireReponseClaude(txt) {
   const aAjouter = (Array.isArray(data.photos_a_ajouter) ? data.photos_a_ajouter : []).map((v) => String(v).trim()).filter(Boolean).slice(0, 8);
   return { props, ecartees, photos_a_ajouter: aAjouter, remarques: typeof data.remarques === "string" ? data.remarques.trim().slice(0, 400) : "" };
 }
-async function enregistrerReponse(x, texte) {
+async function enregistrerReponse(x, texte, outil) {
   const r = lireReponseClaude(texte);
   const ps = idfPhotos(x);
   const aid = uid(), quand = nowISO();
   const cur = clone((byId("identifications", x.id) || x).propositions || []);
   for (const p of r.props) {
     const ph = p.photo && ps[p.photo - 1];
-    cur.push({ id: uid(), champ: p.champ, valeur: p.valeur, confiance: p.confiance, indices: p.indices + (p.demandee === "confirme" ? " (Claude avait indiqué « confirmé », ramené à « supposé »)" : ""), origine: "ia", analyse_id: aid, photo_id: ph ? ph.id : null, propose_le: quand, decision: null });
+    cur.push({ id: uid(), champ: p.champ, valeur: p.valeur, confiance: p.confiance, indices: p.indices + (p.demandee === "confirme" ? " (Claude avait indiqué « confirmé », ramené à « supposé »)" : ""), origine: "ia", ia: /^Gemini/.test(outil || "") ? "Gemini" : "Claude", analyse_id: aid, photo_id: ph ? ph.id : null, propose_le: quand, decision: null });
   }
   const analyses = clone((byId("identifications", x.id) || x).analyses || []);
-  analyses.push({ id: aid, outil: "Claude (appli), réponse collée", consigne_version: CONSIGNE_VERSION, recu_le: quand, photos_ids: ps.map((p) => p.id), texte_brut: texte.slice(0, 20000), nb_propositions: r.props.length, ecartees: r.ecartees, photos_a_ajouter: r.photos_a_ajouter, remarques: r.remarques });
+  analyses.push({ id: aid, outil: outil || "Claude (appli), réponse collée", consigne_version: CONSIGNE_VERSION, recu_le: quand, photos_ids: ps.map((p) => p.id), texte_brut: texte.slice(0, 20000), nb_propositions: r.props.length, ecartees: r.ecartees, photos_a_ajouter: r.photos_a_ajouter, remarques: r.remarques });
   await patch("identifications", x.id, { propositions: cur, analyses });
   return r.props.length ? `${r.props.length} proposition(s) à valider${r.ecartees.length ? ` · ${r.ecartees.length} écartée(s)` : ""}` : "Aucune proposition : Claude n'a pas pu conclure";
 }
@@ -555,4 +561,115 @@ async function collerReponse(x) {
     try { toast(await enregistrerReponse(x, txt)); return; } catch (e) { formReponseClaude(x, e.message); return; }
   }
   formReponseClaude(x);
+}
+
+/* ---------- Analyse automatique par Gemini (clé Google AI Studio de l'utilisateur) ----------
+   La clé reste dans le stockage du navigateur (localStorage) : jamais dans le dépôt, jamais dans l'export. */
+const GEMINI_API = "https://generativelanguage.googleapis.com/v1beta";
+const GEMINI_MODELE_DEFAUT = "gemini-2.5-flash";
+function lsGet(k) { try { return localStorage.getItem(k) || ""; } catch { return ""; } }
+function lsSet(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} }
+const geminiCle = () => lsGet("horologium-gemini-cle");
+const geminiModele = () => lsGet("horologium-gemini-modele") || GEMINI_MODELE_DEFAUT;
+async function geminiFetch(chemin, cle, init) {
+  const r = await fetch(`${GEMINI_API}/${chemin}`, { ...(init || {}), headers: { "Content-Type": "application/json", "x-goog-api-key": cle } });
+  let j = null; try { j = await r.json(); } catch {}
+  if (!r.ok) {
+    const msg = (j && j.error && j.error.message) || `Erreur ${r.status}`;
+    const e = new Error(r.status === 429 ? "Quota gratuit de Gemini épuisé pour le moment." : r.status === 400 && /api key/i.test(msg) ? "Clé Google AI Studio refusée." : r.status === 403 ? "Clé sans accès à l'API Gemini." : "Gemini : " + msg);
+    e.status = r.status; throw e;
+  }
+  return j;
+}
+/* Choisit un modèle « flash » disponible pour cette clé, au cas où le modèle par défaut aurait été retiré. */
+async function geminiChoisirModele(cle) {
+  const j = await geminiFetch("models?pageSize=200", cle);
+  const ok = (j.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent")).map((m) => m.name.replace(/^models\//, ""));
+  if (ok.includes(GEMINI_MODELE_DEFAUT)) return GEMINI_MODELE_DEFAUT;
+  const flash = ok.filter((n) => /^gemini-[\d.]+-flash$/.test(n)).sort((a, b) => parseFloat(b.split("-")[1]) - parseFloat(a.split("-")[1]));
+  return flash[0] || ok.find((n) => /flash/.test(n) && !/preview|exp|image|tts|live|lite/.test(n)) || GEMINI_MODELE_DEFAUT;
+}
+async function photoPourIA(blob) {
+  let bmp;
+  try { bmp = await createImageBitmap(blob); } catch { return null; }
+  const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  const b = await new Promise((res) => c.toBlob(res, "image/jpeg", 0.85));
+  const url = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); });
+  return String(url).split(",")[1];
+}
+async function analyserGemini(x) {
+  const cle = geminiCle();
+  if (!cle) { formGemini(); return; }
+  if (lsGet("horologium-gemini-accord") !== "oui") { formGemini(x); return; }
+  x = byId("identifications", x.id) || x;
+  const ps = idfPhotos(x);
+  if (!ps.length) { toast("Ajoute d'abord une photo."); return; }
+  if (!navigator.onLine) { toast("Hors ligne : utilise l'appli Claude ou réessaie plus tard."); return; }
+  S.idfAnalyse = x.id; render(false);
+  try {
+    const parts = [{ text: consigneClaude(x, ps) }];
+    for (const p of ps) {
+      const b = await localStore.assets.get(p.asset_id);
+      const data = b && (await photoPourIA(b));
+      if (data) parts.push({ inline_data: { mime_type: "image/jpeg", data } });
+    }
+    let modele = geminiModele();
+    const corps = JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: { responseMimeType: "application/json", temperature: 0.2 } });
+    let j;
+    try { j = await geminiFetch(`models/${modele}:generateContent`, cle, { method: "POST", body: corps }); }
+    catch (e) {
+      if (e.status !== 404) throw e;
+      modele = await geminiChoisirModele(cle); lsSet("horologium-gemini-modele", modele);
+      j = await geminiFetch(`models/${modele}:generateContent`, cle, { method: "POST", body: corps });
+    }
+    const cand = j && j.candidates && j.candidates[0];
+    const texte = cand && cand.content && (cand.content.parts || []).map((q) => q.text || "").join("");
+    if (!texte) throw new Error("Gemini n'a pas répondu" + (cand && cand.finishReason ? ` (${cand.finishReason})` : (j && j.promptFeedback && j.promptFeedback.blockReason ? ` (${j.promptFeedback.blockReason})` : "")) + ".");
+    toast(await enregistrerReponse(x, texte, `Gemini (${modele}) via Google AI Studio, automatique`));
+  } catch (e) {
+    S.idfAnalyse = null; render(false);
+    openSheet("Analyse impossible",
+      h("p", { class: "banner warn", text: e.message || String(e) }),
+      h("p", { class: "small", text: e.status === 429 ? "Le quota gratuit se recharge au bout d'un moment (par minute et par jour). En attendant, passe par ton appli Claude." : "Tu peux passer par ton appli Claude à la place." }),
+      h("div", { class: "btns" },
+        h("button", { class: "btn primary", type: "button", onclick: () => { closeSheet(); sheetClaude(x); } }, "Envoyer à l'appli Claude"),
+        h("button", { class: "btn", type: "button", onclick: () => { closeSheet(); formGemini(); } }, "Réglages Gemini")));
+    return;
+  }
+  S.idfAnalyse = null; render(false);
+}
+function formGemini(apres) {
+  const cle = geminiCle();
+  openForm({
+    title: "Analyse automatique (Gemini)",
+    intro: [
+      h("p", { class: "small", text: "Avec une clé gratuite Google AI Studio, Horologium envoie lui-même tes photos à Gemini et affiche ses propositions, sans passer par une autre appli." }),
+      h("details", { class: "how", open: cle ? null : true }, h("summary", { text: "Créer la clé (2 minutes)" }),
+        h("ol", { style: "margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px" },
+          h("li", null, "Ouvre ", h("a", { href: "https://aistudio.google.com/apikey", target: "_blank", rel: "noopener" }, "aistudio.google.com/apikey"), " et connecte-toi avec ton compte Google."),
+          h("li", { text: "Touche « Create API key » (Créer une clé API), accepte les conditions." }),
+          h("li", { text: "Copie la clé (elle commence par « AIza ») et colle-la ci-dessous." })),
+        h("p", { class: "note", text: "Aucune carte bancaire n'est demandée pour l'offre gratuite. Elle a un quota limité par minute et par jour ; quand il est épuisé, Horologium te propose l'appli Claude." })),
+      h("p", { class: "banner warn", text: "Sur l'offre gratuite, Google peut conserver et utiliser les photos et textes envoyés pour améliorer ses produits, et des personnes peuvent les relire. N'envoie rien de privé (papiers, visages, adresse)." })
+    ],
+    fields: [
+      { name: "cle", label: "Clé API Google AI Studio", value: cle, placeholder: "AIza…", hint: "Gardée uniquement sur ce téléphone. Elle n'est ni dans le dépôt, ni dans les sauvegardes exportées." },
+      { name: "accord", label: "J'ai compris que Google peut utiliser les photos envoyées", type: "check", value: lsGet("horologium-gemini-accord") === "oui" }
+    ],
+    submit: "Enregistrer",
+    extra: cle ? [{ label: "Supprimer la clé", danger: true, onClick: async () => { lsSet("horologium-gemini-cle", ""); lsSet("horologium-gemini-modele", ""); closeSheet(); render(false); toast("Clé supprimée"); } }] : [],
+    onSubmit: async (v) => {
+      const k = (v.cle || "").replace(/\s/g, "");
+      if (!k) throw new Error("Colle la clé, ou ferme cette fenêtre pour garder l'appli Claude.");
+      if (!v.accord) throw new Error("Coche la case pour confirmer.");
+      if (navigator.onLine) await geminiChoisirModele(k).then((m) => lsSet("horologium-gemini-modele", m));
+      lsSet("horologium-gemini-cle", k); lsSet("horologium-gemini-accord", "oui");
+      render(false);
+      if (apres) setTimeout(() => analyserGemini(apres), 50);
+      return "Clé enregistrée : l'analyse se lance dès tes photos prises";
+    }
+  });
 }
