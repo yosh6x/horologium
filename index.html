@@ -1807,7 +1807,7 @@ const DECISIONS = L([["confirmee", "Retenue"], ["corrigee", "Corrigée"], ["reje
 const DECISION_CLASS = { confirmee: "ok", corrigee: "ok", rejetee: "bad" };
 const CHAMPS_IDF = [...CHAMPS_MONTRE, ...CHAMPS_MOUVEMENT];
 const champIdf = (k) => CHAMPS_IDF.find((c) => c.k === k);
-const CONSIGNE_VERSION = "idf-3";
+const CONSIGNE_VERSION = "idf-4";
 
 /* Où regarder : conseils génériques d'observation, pas des données sur un modèle précis. */
 const ZONES_IDF = [
@@ -2286,7 +2286,7 @@ function consigneClaude(x, ps) {
     "",
     "Règles :",
     "- Lis d'abord tout le texte visible (cadran, lunette, fond, mouvement) et recopie-le dans les indices tel qu'il est écrit.",
-    "- Pour famille, reference et calibre_reference, propose toujours tes meilleurs candidats, même incertains : jusqu'à 3 par champ, classés du plus au moins probable (rang 1, 2, 3), en t'appuyant sur ta connaissance des catalogues (disposition des affichages, forme du boîtier, inscriptions, couleurs). Un candidat reconnu à l'œil sans inscription lisible a confiance \"suppose\".",
+    "- Pour famille, reference, calibre_fabricant et calibre_reference, propose toujours tes meilleurs candidats, même incertains : jusqu'à 3 par champ, classés du plus au moins probable (rang 1, 2, 3), en t'appuyant sur ta connaissance des catalogues (disposition des affichages, forme du boîtier, inscriptions, couleurs ; pour un calibre : forme des ponts et de la platine, position du balancier, rotor, nombre de rubis, fonctions affichées, calibres utilisés par la marque à cette époque). Un candidat reconnu à l'œil sans inscription lisible a confiance \"suppose\".",
     "- confiance = \"probable\" seulement si le texte qui donne la valeur est lisible sur une photo (marque imprimée, référence ou module gravé). Jamais \"confirme\".",
     "- Pour chaque proposition, indique dans indices ce qui la justifie (texte lu, détail visuel, emplacement) et le numéro de la photo. Si deux candidats se ressemblent, dis ce qui permet de les départager.",
     "- N'invente jamais un texte que tu ne lis pas : un numéro illisible reste absent, même si tu proposes un candidat de modèle.",
@@ -2296,7 +2296,7 @@ function consigneClaude(x, ps) {
     ...champs,
     "",
     "- pourcentage : ta probabilité estimée que la valeur soit juste, de 0 à 100. Les pourcentages des candidats d'un même champ ne dépassent pas 100 au total. Au-dessus de 90 seulement si le texte qui la donne est lisible et net.",
-    "- conseil : pour chaque candidat de modèle, de référence ou de module, le détail concret qui permet de le reconnaître face aux autres candidats (inscription, position d'un bouton, forme d'un affichage, couleur, numéro gravé), et où le regarder sur la montre.",
+    "- conseil : pour chaque candidat de modèle, de référence, de fabricant de calibre ou de calibre (module), le détail concret qui permet de le reconnaître face aux autres candidats, et où le regarder. Pour la montre : inscription, position d'un bouton, forme d'un affichage, couleur. Pour un calibre : référence gravée et son emplacement (sous le balancier, sur un pont, sous le rotor, au dos pour un module quartz), forme d'un pont, nombre de rubis, position de la date, fréquence, présence d'un stop-seconde ou d'un remontage manuel.",
     "",
     "Réponds uniquement avec ce JSON, sans texte autour :",
     '{"propositions":[{"champ":"famille","valeur":"…","rang":1,"pourcentage":60,"confiance":"suppose","indices":"…","conseil":"…","photo":1}],"photos_a_ajouter":["…"],"remarques":"…"}',
