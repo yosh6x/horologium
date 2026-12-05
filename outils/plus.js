@@ -36,7 +36,8 @@ function viewPlus() {
         h("li", { text: `Montres : ${S.data.montres.length} · identifications : ${S.data.identifications.length} · sessions timegrapher : ${S.data.mesures.length} · évaluations : ${S.data.academie.length} · restaurations : ${S.data.restaurations.length} · photos : ${S.data.photos.length} · lignes d'argent : ${S.data.depenses.length + S.data.encaissements.length}` }),
         h("li", { text: S.usage ? `Espace utilisé : ${(S.usage.usage / 1048576).toFixed(1).replace(".", ",")} Mo` + (S.usage.quota ? ` sur ${Math.round(S.usage.quota / 1048576)} Mo disponibles` : "") : "Espace utilisé : inconnu" }),
         h("li", { text: S.persisted === true ? "Stockage protégé : le système ne l'effacera pas pour libérer de la place." : S.persisted === false ? "Stockage non protégé : le système peut l'effacer s'il manque de place. Installer l'application réduit ce risque ; garde des exports." : "Protection du stockage : inconnue." }),
-        h("li", { text: "Rien n'est envoyé sur internet : ni fiches, ni photos, ni montants. Seul un partage que tu lances vers ton appli Claude (Identifier) fait sortir des photos." }),
+        h("li", { text: "Version de l'application : " + HOROLOGIUM_VERSION }),
+        h("li", { text: "Rien n'est envoyé sur internet : ni fiches, ni photos, ni montants. Seules les photos d'Identifier sortent, vers Gemini (si tu as mis une clé) ou vers l'appli Claude quand tu la choisis." }),
         h("li", { text: "Les photos sont conservées en original. Une photo HEIC illisible ici est convertie en JPEG, et c'est indiqué sur la photo." }))))
   ]];
 }

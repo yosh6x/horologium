@@ -1,3 +1,4 @@
+const HOROLOGIUM_VERSION = "2.27.0";
 /* ---------- Identifier : relevé guidé des indices, analyse par l'appli Claude, propositions à valider ---------- */
 const IDF_STATUTS = L([["en_cours", "En cours"], ["rattachee", "Rattachée à une fiche"], ["non_identifiee", "Non identifiée"], ["abandonnee", "Abandonnée"]]);
 const IDF_STATUT_CLASS = { en_cours: "accent", rattachee: "ok", non_identifiee: "warn", abandonnee: "bad" };
@@ -127,6 +128,9 @@ function viewIdentification(id) {
         demandesIa.length ? h("ul", { class: "small", style: "margin:8px 0 0;padding-left:18px" }, demandesIa.map((d) => h("li", { text: "Demandé par l'IA : " + d }))) : null) : null),
     ouvert && ps.length ? h("section", null,
       h("div", { class: "card", style: "display:flex;flex-direction:column;gap:10px" },
+        geminiCle() ? h("p", { class: "note", text: "Analyse automatique : Gemini (" + geminiModele() + ")." }) : h("div", { class: "banner" },
+          h("p", { class: "small", style: "margin:0 0 8px", text: "Analyse automatique désactivée sur cet appareil : aucune clé Gemini n'y est enregistrée." }),
+          h("button", { class: "btn small primary", type: "button", onclick: () => formGemini(x) }, "Activer l'analyse automatique"))),
         S.idfAnalyse === x.id ? h("p", { class: "small", role: "status", text: "Analyse en cours par Gemini…" }) :
           h("p", { class: "small", text: (x.analyses || []).length ? `${x.analyses.length} analyse(s) reçue(s), la dernière le ${fmtDate(x.analyses[x.analyses.length - 1].recu_le)}.` : geminiCle() ? "Gemini analyse les photos et affiche ses propositions ici." : "Envoie les photos à ton appli Claude, puis reviens coller sa réponse." }),
         geminiCle() ? h("div", { class: "btns" },
@@ -134,8 +138,7 @@ function viewIdentification(id) {
           h("button", { class: "btn small", type: "button", onclick: () => sheetClaude(x) }, "Via l'appli Claude"))
         : h("div", { class: "btns" },
           h("button", { class: "btn primary", type: "button", onclick: () => sheetClaude(x) }, icon("scan"), "Analyser avec Claude"),
-          h("button", { class: "btn", type: "button", onclick: () => collerReponse(x) }, "Coller la réponse")),
-        geminiCle() ? null : h("button", { class: "btn small", type: "button", style: "align-self:flex-start", onclick: () => formGemini() }, "Analyse automatique (Gemini, gratuit)…"))) : null,
+          h("button", { class: "btn", type: "button", onclick: () => collerReponse(x) }, "Coller la réponse"))) : null,
     attente.length ? h("section", null,
       secHead("À valider", attente.length > 1 ? h("button", { class: "btn small primary", type: "button", onclick: () => toutRetenir(x) }, `Tout retenir (${attente.length})`) : null),
       h("div", { class: "list" }, attente.map((p) => propRow(x, p))),
@@ -665,8 +668,12 @@ function formGemini(apres) {
       const k = (v.cle || "").replace(/\s/g, "");
       if (!k) throw new Error("Colle la clé, ou ferme cette fenêtre pour garder l'appli Claude.");
       if (!v.accord) throw new Error("Coche la case pour confirmer.");
-      if (navigator.onLine) await geminiChoisirModele(k).then((m) => lsSet("horologium-gemini-modele", m));
+      if (navigator.onLine) {
+        try { lsSet("horologium-gemini-modele", await geminiChoisirModele(k)); }
+        catch (e) { if (e.status === 400 || e.status === 401 || e.status === 403) throw e; }
+      }
       lsSet("horologium-gemini-cle", k); lsSet("horologium-gemini-accord", "oui");
+      if (geminiCle() !== k) throw new Error("Ce navigateur refuse d'enregistrer la clé (navigation privée ?).");
       render(false);
       if (apres) setTimeout(() => analyserGemini(apres), 50);
       return "Clé enregistrée : l'analyse se lance dès tes photos prises";
