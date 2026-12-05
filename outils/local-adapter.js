@@ -100,7 +100,11 @@
       const url = URL.createObjectURL(b); blobUrls.set(id, url);
       return { id, url, sizeBytes: b.size, contentType: type };
     },
-    async get(id) { return run("blobs", "readonly", (s) => s.get(id)); }
+    async get(id) { return run("blobs", "readonly", (s) => s.get(id)); },
+    async remove(id) {
+      try { await run("blobs", "readwrite", (s) => s.delete(id)); } catch (e) { throw wrapErr(e); }
+      const url = blobUrls.get(id); if (url) URL.revokeObjectURL(url); blobUrls.delete(id);
+    }
   };
   const downloads = {
     async save({ filename, data }) {

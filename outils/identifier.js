@@ -40,8 +40,7 @@ function viewIdentifier() {
       h("h1", { text: "Identifier une montre" }),
       h("p", { text: "Prends quelques photos, envoie-les à Claude, valide ses propositions. Rien n'arrive sur une fiche sans ton accord." }),
       h("div", { class: "btns" }, h("button", { class: "btn primary", type: "button", onclick: () => formIdentification() }, icon("camera"), "Prendre des photos"))),
-    h("section", null, secHead("Dossiers d'identification"),
-      listOrEmpty(all.map(idfRow), "Aucune identification pour l'instant.")),
+    idfSectionListe(all),
     h("details", { class: "how" }, h("summary", { text: "Comment ça marche" }),
       h("ul", null,
         h("li", { text: "Une proposition n'est jamais une identification certaine. Chacune garde son origine (toi ou Claude), ses indices, sa date et sa confiance." }),
@@ -49,6 +48,83 @@ function viewIdentifier() {
         h("li", { text: "Une proposition de Claude arrive au plus « probable ». « Confirmé » demande une vérification que tu nommes (document, lecture nette)." }),
         h("li", { text: "« Non identifiée » est une issue normale : mieux vaut une fiche incomplète qu'une référence inventée." })))
   ]];
+}
+/* ---------- Sélection et suppression ---------- */
+let idfSel = null; // null : liste normale ; Set d'ids : mode sélection
+function idfSelection(on) { idfSel = on ? new Set() : null; render(false); }
+function idfSectionListe(all) {
+  if (idfSel) for (const id of [...idfSel]) if (!all.some((x) => x.id === id)) idfSel.delete(id);
+  const n = idfSel ? idfSel.size : 0;
+  const tout = idfSel && all.length && n === all.length;
+  const actions = !all.length ? [] : idfSel
+    ? [h("button", { class: "btn small", type: "button", onclick: () => idfSelection(false) }, "Terminer")]
+    : [h("button", { class: "btn small", type: "button", onclick: () => idfSelection(true) }, "Sélectionner")];
+  return h("section", null, secHead("Dossiers d'identification", ...actions),
+    idfSel ? h("div", { class: "idf-selbar" },
+      h("button", { class: "btn small", type: "button", onclick: () => { tout ? idfSel.clear() : all.forEach((x) => idfSel.add(x.id)); render(false); } }, tout ? "Tout désélectionner" : "Tout sélectionner"),
+      h("span", { class: "small", text: n ? `${n} sélectionné${n > 1 ? "s" : ""}` : "Touche les dossiers à supprimer" }),
+      h("button", { class: "btn small danger", type: "button", disabled: !n, onclick: () => formSupprimerIdfs([...idfSel]) }, icon("trash"), "Supprimer")) : null,
+    listOrEmpty(all.map((x) => idfSel ? idfRowSel(x) : idfRow(x)), "Aucune identification pour l'instant."));
+}
+function idfRowSel(x) {
+  const on = idfSel.has(x.id);
+  const ph = idfPhotos(x)[0];
+  const box = h("input", { type: "checkbox", class: "idf-check", tabindex: "-1", "aria-hidden": "true" });
+  box.checked = on;
+  return h("button", { class: "row" + (on ? " sel" : ""), type: "button", role: "checkbox", "aria-checked": on ? "true" : "false",
+    onclick: () => { on ? idfSel.delete(x.id) : idfSel.add(x.id); render(false); } },
+    box,
+    ph ? h("img", { class: "thumb", src: blobUrl(ph.asset_id), alt: "", loading: "lazy" }) : h("span", { class: "thumb-ph" }, icon("scan")),
+    h("span", { class: "grow" }, h("span", { class: "ttl", text: `${x.code} · ${x.intitule}` }), h("span", { class: "sub", text: `${idfPhotos(x).length} photo(s)` })),
+    h("span", { class: "end" }, pill(IDF_STATUTS.label(x.statut), IDF_STATUT_CLASS[x.statut])));
+}
+/* Photos à effacer avec les dossiers : celles déjà passées sur une fiche montre restent sur la fiche. */
+function idfPhotosASupprimer(ids) {
+  const set = new Set(ids);
+  return S.data.photos.filter((p) => set.has(p.identification_id));
+}
+function formSupprimerIdfs(ids) {
+  const idfs = ids.map((id) => byId("identifications", id)).filter(Boolean);
+  if (!idfs.length) return;
+  const ps = idfPhotosASupprimer(ids);
+  const surFiche = ps.filter((p) => p.cible_type === "montre").length;
+  const effacees = ps.length - surFiche;
+  const rattaches = idfs.filter((x) => x.montre_id).length;
+  openForm({
+    title: idfs.length > 1 ? `Supprimer ${idfs.length} dossiers` : "Supprimer le dossier",
+    submit: "Supprimer définitivement", danger: true,
+    fields: [
+      { type: "info", text: (idfs.length > 1 ? `${idfs.map((x) => x.code).join(", ")} : ` : `${idfs[0].code} · ${idfs[0].intitule} : `) + `les dossiers, leurs propositions et analyses${effacees ? `, et ${effacees} photo${effacees > 1 ? "s" : ""}` : ""} seront effacés de ce téléphone.` },
+      rattaches ? { type: "info", text: `${rattaches} dossier(s) sont rattachés à une fiche montre : la fiche garde ses attestations${surFiche ? ` et ses ${surFiche} photo(s)` : ""}.` } : null,
+      { type: "info", text: "On ne peut pas revenir en arrière. Pour garder une trace, fais d'abord une sauvegarde (onglet Plus)." }
+    ],
+    onSubmit: async () => {
+      const n = await supprimerIdentifications(ids);
+      if (idfSel) idfSel = null;
+      const cur = S.stack[S.stack.length - 1];
+      if (cur && cur.t === "idf" && ids.includes(cur.id)) back();
+      return n > 1 ? `${n} dossiers supprimés` : "Dossier supprimé";
+    }
+  });
+}
+async function idfDelete(col, id) {
+  if (!S.db) throw new Error("Le stockage n'est pas disponible dans cette vue.");
+  try { await withQueue(col + "/" + id, () => S.db.collection(col).doc(id).delete()); }
+  catch (e) { throw new Error(errMsg(e)); }
+}
+async function supprimerIdentifications(ids) {
+  const set = new Set(ids);
+  const ps = idfPhotosASupprimer(ids);
+  const gardees = ps.filter((p) => p.cible_type === "montre");
+  const effacees = ps.filter((p) => p.cible_type !== "montre");
+  for (const p of gardees) await patch("photos", p.id, { identification_id: null });
+  for (const p of effacees) await idfDelete("photos", p.id);
+  // Un fichier n'est effacé que si plus aucune photo ne s'en sert.
+  const restants = new Set(S.data.photos.filter((p) => !effacees.some((e) => e.id === p.id)).map((p) => p.asset_id));
+  for (const a of new Set(effacees.map((p) => p.asset_id))) if (a && !restants.has(a) && S.assets && S.assets.remove) { try { await S.assets.remove(a); } catch (e) { console.warn(e); } }
+  let n = 0;
+  for (const id of set) if (byId("identifications", id)) { await idfDelete("identifications", id); n++; }
+  return n;
 }
 function idfRow(x, compact) {
   const m = x.montre_id ? byId("montres", x.montre_id) : null;
@@ -165,7 +241,8 @@ function viewIdentification(id) {
         x.statut !== "rattachee" ? h("button", { class: "btn primary", type: "button", onclick: () => formRattacher(x) }, "Rattacher à une fiche") : null,
         x.statut === "en_cours" ? h("button", { class: "btn", type: "button", onclick: () => formNonIdentifiee(x) }, "Marquer non identifiée") : null,
         x.statut === "non_identifiee" || x.statut === "abandonnee" ? h("button", { class: "btn", type: "button", onclick: async () => { try { await patch("identifications", x.id, { statut: x.montre_id ? "rattachee" : "en_cours" }); toast("Dossier rouvert"); } catch (e) { toast(e.message); } } }, "Rouvrir") : null,
-        x.statut === "en_cours" ? h("button", { class: "btn danger", type: "button", onclick: () => formAbandon(x) }, "Abandonner") : null),
+        x.statut === "en_cours" ? h("button", { class: "btn danger", type: "button", onclick: () => formAbandon(x) }, "Abandonner") : null,
+        h("button", { class: "btn danger", type: "button", onclick: () => formSupprimerIdfs([x.id]) }, icon("trash"), "Supprimer")),
       h("p", { class: "note", text: x.montre_id ? "Les propositions retenues ou corrigées sont inscrites sur la fiche comme attestations, avec leur source. Rien n'est écrasé." : "Tant que le dossier n'est pas rattaché, les décisions restent ici. Elles seront inscrites sur la fiche au rattachement." })))),
     h("p", { class: "note", text: `Créé le ${fmtDate(x.cree_le)} · modifié le ${fmtDate(x.modifie_le)}` })
   ]];
