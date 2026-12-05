@@ -1,4 +1,4 @@
-const HOROLOGIUM_VERSION = "2.27.0";
+const HOROLOGIUM_VERSION = "2.28.0";
 /* ---------- Identifier : relevé guidé des indices, analyse par l'appli Claude, propositions à valider ---------- */
 const IDF_STATUTS = L([["en_cours", "En cours"], ["rattachee", "Rattachée à une fiche"], ["non_identifiee", "Non identifiée"], ["abandonnee", "Abandonnée"]]);
 const IDF_STATUT_CLASS = { en_cours: "accent", rattachee: "ok", non_identifiee: "warn", abandonnee: "bad" };
@@ -569,7 +569,7 @@ async function collerReponse(x) {
 /* ---------- Analyse automatique par Gemini (clé Google AI Studio de l'utilisateur) ----------
    La clé reste dans le stockage du navigateur (localStorage) : jamais dans le dépôt, jamais dans l'export. */
 const GEMINI_API = "https://generativelanguage.googleapis.com/v1beta";
-const GEMINI_MODELE_DEFAUT = "gemini-2.5-flash";
+const GEMINI_MODELE_DEFAUT = "gemini-3.5-flash-lite"; // recommandé par Google le 2026-12-05 (gemini-2.5-flash fermé aux nouveaux comptes)
 function lsGet(k) { try { return localStorage.getItem(k) || ""; } catch { return ""; } }
 function lsSet(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} }
 const geminiCle = () => lsGet("horologium-gemini-cle");
@@ -580,17 +580,30 @@ async function geminiFetch(chemin, cle, init) {
   if (!r.ok) {
     const msg = (j && j.error && j.error.message) || `Erreur ${r.status}`;
     const e = new Error(r.status === 429 ? "Quota gratuit de Gemini épuisé pour le moment." : r.status === 400 && /api key/i.test(msg) ? "Clé Google AI Studio refusée." : r.status === 403 ? "Clé sans accès à l'API Gemini." : "Gemini : " + msg);
-    e.status = r.status; throw e;
+    e.status = r.status; e.brut = msg;
+    // Modèle retiré ou inconnu : l'appelant essaiera un autre modèle (Google nomme souvent le remplaçant).
+    e.modeleRefuse = r.status === 404 || /no longer available|not found|not supported|deprecated|retired/i.test(msg);
+    const sugg = msg.match(/use (?:models\/)?(gemini-[\w.-]+)/i);
+    e.suggestion = sugg ? sugg[1].replace(/[.-]+$/, "") : null;
+    throw e;
   }
   return j;
 }
 /* Choisit un modèle « flash » disponible pour cette clé, au cas où le modèle par défaut aurait été retiré. */
-async function geminiChoisirModele(cle) {
+/* Choisit le modèle « flash » le plus récent disponible pour cette clé, hors modèles déjà refusés. */
+function geminiRefuses() { try { return JSON.parse(lsGet("horologium-gemini-refuses") || "[]"); } catch { return []; } }
+async function geminiChoisirModele(cle, exclus) {
+  const ex = new Set([...(exclus || []), ...geminiRefuses()]);
   const j = await geminiFetch("models?pageSize=200", cle);
-  const ok = (j.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent")).map((m) => m.name.replace(/^models\//, ""));
-  if (ok.includes(GEMINI_MODELE_DEFAUT)) return GEMINI_MODELE_DEFAUT;
-  const flash = ok.filter((n) => /^gemini-[\d.]+-flash$/.test(n)).sort((a, b) => parseFloat(b.split("-")[1]) - parseFloat(a.split("-")[1]));
-  return flash[0] || ok.find((n) => /flash/.test(n) && !/preview|exp|image|tts|live|lite/.test(n)) || GEMINI_MODELE_DEFAUT;
+  const ok = (j.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent")).map((m) => m.name.replace(/^models\//, "")).filter((n) => !ex.has(n));
+  const ver = (n) => parseFloat((n.match(/^gemini-(\d+(?:\.\d+)?)/) || [])[1] || 0);
+  const stables = ok.filter((n) => /^gemini-\d+(\.\d+)?-flash(-lite)?$/.test(n))
+    .sort((a, b) => ver(b) - ver(a) || (/-lite$/.test(a) ? 1 : 0) - (/-lite$/.test(b) ? 1 : 0));
+  if (stables.length) return stables[0];
+  if (!ex.has(GEMINI_MODELE_DEFAUT) && ok.includes(GEMINI_MODELE_DEFAUT)) return GEMINI_MODELE_DEFAUT;
+  const autre = ok.find((n) => /flash/.test(n) && !/image|tts|live|audio|embed/.test(n));
+  if (!autre) throw new Error("Aucun modèle Gemini utilisable avec cette clé.");
+  return autre;
 }
 async function photoPourIA(blob) {
   let bmp;
@@ -622,11 +635,16 @@ async function analyserGemini(x) {
     let modele = geminiModele();
     const corps = JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: { responseMimeType: "application/json", temperature: 0.2 } });
     let j;
-    try { j = await geminiFetch(`models/${modele}:generateContent`, cle, { method: "POST", body: corps }); }
-    catch (e) {
-      if (e.status !== 404) throw e;
-      modele = await geminiChoisirModele(cle); lsSet("horologium-gemini-modele", modele);
-      j = await geminiFetch(`models/${modele}:generateContent`, cle, { method: "POST", body: corps });
+    const refuses = [];
+    for (let essai = 0; ; essai++) {
+      try { j = await geminiFetch(`models/${modele}:generateContent`, cle, { method: "POST", body: corps }); lsSet("horologium-gemini-modele", modele); break; }
+      catch (e) {
+        if (!e.modeleRefuse || essai >= 3) throw e;
+        refuses.push(modele);
+        lsSet("horologium-gemini-refuses", JSON.stringify([...new Set([...geminiRefuses(), modele])]));
+        modele = e.suggestion && !refuses.includes(e.suggestion) ? e.suggestion : await geminiChoisirModele(cle, refuses);
+        toast(`Modèle indisponible, essai avec ${modele}…`);
+      }
     }
     const cand = j && j.candidates && j.candidates[0];
     const texte = cand && cand.content && (cand.content.parts || []).map((q) => q.text || "").join("");
