@@ -9,7 +9,7 @@ const DECISIONS = L([["confirmee", "Retenue"], ["corrigee", "Corrigée"], ["reje
 const DECISION_CLASS = { confirmee: "ok", corrigee: "ok", rejetee: "bad" };
 const CHAMPS_IDF = [...CHAMPS_MONTRE, ...CHAMPS_MOUVEMENT];
 const champIdf = (k) => CHAMPS_IDF.find((c) => c.k === k);
-const CONSIGNE_VERSION = "idf-2";
+const CONSIGNE_VERSION = "idf-3";
 
 /* Où regarder : conseils génériques d'observation, pas des données sur un modèle précis. */
 const ZONES_IDF = [
@@ -293,9 +293,10 @@ function propRow(x, p) {
   return h("button", { class: "fact" + (p.decision === "rejetee" ? " struck" : ""), type: "button", onclick: () => propSheet(x, p) },
     h("span", { class: "k", text: (def ? def.l : p.champ) + (p.rang ? ` · candidat n° ${p.rang}` : "") }),
     h("span", { class: "v", style: p.decision === "rejetee" ? "text-decoration:line-through;color:var(--muted)" : null, text: idfValeurTxt(def, final) }),
-    h("span", { class: "c" }, p.decision ? pill(DECISIONS.label(p.decision), DECISION_CLASS[p.decision]) : pill(CONFIANCE.label(p.confiance), CONF_CLASS[p.confiance])),
+    h("span", { class: "c" }, p.decision ? pill(DECISIONS.label(p.decision), DECISION_CLASS[p.decision]) : pillConfiance(p)),
     h("span", { class: "s", text: sub }),
-    p.indices ? h("span", { class: "s", text: "Indices : " + p.indices }) : null);
+    p.indices ? h("span", { class: "s", text: "Indices : " + p.indices }) : null,
+    p.conseil && !p.decision ? h("span", { class: "s", style: "color:var(--ink)", text: "Pour le reconnaître : " + p.conseil }) : null);
 }
 function champOptions() {
   return [...CHAMPS_MONTRE.map((c) => [c.k, "Montre · " + c.l]), ...CHAMPS_MOUVEMENT.map((c) => [c.k, "Mouvement · " + c.l])];
@@ -343,7 +344,8 @@ function propSheet(x, p) {
   const ph = p.photo_id ? byId("photos", p.photo_id) : null;
   const detail = h("dl", { class: "dl" },
     h("dt", { text: "Valeur proposée" }), h("dd", { text: idfValeurTxt(def, p.valeur) }),
-    h("dt", { text: "Confiance" }), h("dd", null, pill(CONFIANCE.label(p.confiance), CONF_CLASS[p.confiance])),
+    h("dt", { text: "Confiance" }), h("dd", null, pillConfiance(p), p.pct != null ? h("span", { class: "note", text: " estimée par l'IA, " + CONFIANCE.label(p.confiance).toLowerCase() }) : null),
+    p.conseil ? [h("dt", { text: "Pour le reconnaître" }), h("dd", { text: p.conseil })] : null,
     h("dt", { text: "Origine" }), h("dd", { text: origineTxt(p) + (p.analyse_id ? (p.ia === "Gemini" ? " · reçue le " : " · réponse collée le ") + fmtDate(p.propose_le) : "") }),
     h("dt", { text: "Proposée le" }), h("dd", { text: fmtDate(p.propose_le) }),
     h("dt", { text: "Indices" }), h("dd", { class: "textblock", text: p.indices || "Aucun indice cité" }),
@@ -416,7 +418,7 @@ async function inscrire(x) {
     const def = champIdf(p.champ);
     const arr = faits[p.champ] || clone((m.faits && m.faits[p.champ]) || []);
     const ph = p.photo_id ? byId("photos", p.photo_id) : null;
-    const note = [p.indices ? "Indices : " + p.indices : null, p.decision === "corrigee" ? `Corrigé : la proposition était « ${idfValeurTxt(def, p.valeur)} »` : null, p.verification ? "Vérification : " + p.verification : null].filter(Boolean).join("\n");
+    const note = [p.pct != null ? `Confiance estimée par l'IA : ${p.pct} %` : null, p.indices ? "Indices : " + p.indices : null, p.conseil ? "Pour le reconnaître : " + p.conseil : null, p.decision === "corrigee" ? `Corrigé : la proposition était « ${idfValeurTxt(def, p.valeur)} »` : null, p.verification ? "Vérification : " + p.verification : null].filter(Boolean).join("\n");
     arr.push({
       id: uid(), valeur: p.valeur_retenue, unite: def.unite || null, confiance: p.confiance_retenue,
       source_type: p.origine === "ia" ? "ia" : "observation",
@@ -495,8 +497,11 @@ function consigneClaude(x, ps) {
     "Champs autorisés :",
     ...champs,
     "",
+    "- pourcentage : ta probabilité estimée que la valeur soit juste, de 0 à 100. Les pourcentages des candidats d'un même champ ne dépassent pas 100 au total. Au-dessus de 90 seulement si le texte qui la donne est lisible et net.",
+    "- conseil : pour chaque candidat de modèle, de référence ou de module, le détail concret qui permet de le reconnaître face aux autres candidats (inscription, position d'un bouton, forme d'un affichage, couleur, numéro gravé), et où le regarder sur la montre.",
+    "",
     "Réponds uniquement avec ce JSON, sans texte autour :",
-    '{"propositions":[{"champ":"famille","valeur":"…","rang":1,"confiance":"suppose","indices":"…","photo":1}],"photos_a_ajouter":["…"],"remarques":"…"}',
+    '{"propositions":[{"champ":"famille","valeur":"…","rang":1,"pourcentage":60,"confiance":"suppose","indices":"…","conseil":"…","photo":1}],"photos_a_ajouter":["…"],"remarques":"…"}',
     "",
     `(${CONSIGNE_VERSION})`
   ].join("\n");
@@ -568,7 +573,9 @@ function lireReponseClaude(txt) {
     let confiance = r.confiance === "probable" ? "probable" : "suppose";
     if (!indices) confiance = "suppose";
     const rang = Number.isInteger(r.rang) && r.rang > 0 && r.rang < 10 ? r.rang : null;
-    props.push({ champ: def.k, valeur, confiance, rang, indices: indices || "Aucun indice cité par l'IA", photo: Number.isInteger(r.photo) ? r.photo : null, demandee: r.confiance });
+    const pct = Number.isFinite(Number(r.pourcentage)) && r.pourcentage !== "" && r.pourcentage != null ? Math.max(0, Math.min(confiance === "probable" ? 95 : 85, Math.round(Number(r.pourcentage)))) : null;
+    const conseil = typeof r.conseil === "string" ? r.conseil.trim().slice(0, 400) : "";
+    props.push({ champ: def.k, valeur, confiance, rang, pct, conseil, indices: indices || "Aucun indice cité par l'IA", photo: Number.isInteger(r.photo) ? r.photo : null, demandee: r.confiance });
   }
   const aAjouter = (Array.isArray(data.photos_a_ajouter) ? data.photos_a_ajouter : []).map((v) => String(v).trim()).filter(Boolean).slice(0, 8);
   return { props, ecartees, photos_a_ajouter: aAjouter, remarques: typeof data.remarques === "string" ? data.remarques.trim().slice(0, 400) : "" };
@@ -580,7 +587,7 @@ async function enregistrerReponse(x, texte, outil) {
   const cur = clone((byId("identifications", x.id) || x).propositions || []);
   for (const p of r.props) {
     const ph = p.photo && ps[p.photo - 1];
-    cur.push({ id: uid(), champ: p.champ, valeur: p.valeur, confiance: p.confiance, rang: p.rang || null, indices: p.indices + (p.demandee === "confirme" ? " (l'IA avait indiqué « confirmé », ramené à « supposé »)" : ""), origine: "ia", ia: /^Gemini/.test(outil || "") ? "Gemini" : "Claude", analyse_id: aid, photo_id: ph ? ph.id : null, propose_le: quand, decision: null });
+    cur.push({ id: uid(), champ: p.champ, valeur: p.valeur, confiance: p.confiance, rang: p.rang || null, pct: p.pct ?? null, conseil: p.conseil || null, indices: p.indices + (p.demandee === "confirme" ? " (l'IA avait indiqué « confirmé », ramené à « supposé »)" : ""), origine: "ia", ia: /^Gemini/.test(outil || "") ? "Gemini" : "Claude", analyse_id: aid, photo_id: ph ? ph.id : null, propose_le: quand, decision: null });
   }
   const analyses = clone((byId("identifications", x.id) || x).analyses || []);
   analyses.push({ id: aid, outil: outil || "Claude (appli), réponse collée", consigne_version: CONSIGNE_VERSION, recu_le: quand, photos_ids: ps.map((p) => p.id), texte_brut: texte.slice(0, 20000), nb_propositions: r.props.length, ecartees: r.ecartees, photos_a_ajouter: r.photos_a_ajouter, remarques: r.remarques });
@@ -834,4 +841,10 @@ function meilleuresPropositions(liste) {
   const parChamp = new Map();
   for (const p of liste) { const cur = parChamp.get(p.champ); if (!cur || (p.rang || 99) < (cur.rang || 99)) parChamp.set(p.champ, p); }
   return liste.filter((p) => parChamp.get(p.champ) === p);
+}
+
+/* Pourcentage estimé par l'IA quand il existe, sinon le niveau de confiance. Couleur : ≥ 70 % vert-bleu, ≥ 40 % orange, sinon gris. */
+function pillConfiance(p) {
+  if (p.pct == null) return pill(CONFIANCE.label(p.confiance), CONF_CLASS[p.confiance]);
+  return pill(`${p.pct} %`, p.pct >= 70 ? "accent" : p.pct >= 40 ? "warn" : "");
 }
