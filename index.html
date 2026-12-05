@@ -1785,7 +1785,7 @@ function viewFinances() {
 const SPACES = {
   documentation: { t: "Documentation", ic: "book", phase: "Phase 3", intro: "Bibliothèque de manuels, vues éclatées et procédures, toujours avec leur source.", items: ["Fiches calibre", "Procédures en étapes cochables", "Source, édition et date de chaque document", "Procédure constructeur, source tierce ou conseil générique clairement distingués"] },
 };
-const HOROLOGIUM_VERSION = "2.28.0";
+const HOROLOGIUM_VERSION = "2.29.0";
 /* ---------- Identifier : relevé guidé des indices, analyse par l'appli Claude, propositions à valider ---------- */
 const IDF_STATUTS = L([["en_cours", "En cours"], ["rattachee", "Rattachée à une fiche"], ["non_identifiee", "Non identifiée"], ["abandonnee", "Abandonnée"]]);
 const IDF_STATUT_CLASS = { en_cours: "accent", rattachee: "ok", non_identifiee: "warn", abandonnee: "bad" };
@@ -1908,6 +1908,7 @@ function viewIdentification(id) {
       h("div", { class: "photos" },
         ps.map((p) => h("button", { class: "photo", type: "button", onclick: () => photoSheet(p), "aria-label": "Voir la photo" }, h("img", { src: blobUrl(p.asset_id), alt: p.legende || PHOTO_SUJETS.label(p.sujet), loading: "lazy" }), p.sujet && p.sujet !== "autre" ? h("span", { class: "tag", text: PHOTO_SUJETS.label(p.sujet) }) : null)),
         S.assets ? h("button", { class: "photo add", type: "button", onclick: () => formIdfPhoto(x) }, icon("camera"), "Ajouter") : null),
+      ps.length ? h("div", { class: "btns", style: "margin-top:10px" }, h("button", { class: "btn small", type: "button", onclick: () => sheetLens(x) }, icon("search"), "Recherche visuelle Google Lens")) : null,
       ps.length === 0 && S.assets ? h("p", { class: "note", style: "margin-top:8px", text: "Ajoute une ou plusieurs photos : cadran, fond, mouvement si tu peux l'ouvrir." }) : null,
       ps.length && (manquantes.length || demandesIa.length) ? h("div", { style: "margin-top:10px" },
         h("p", { class: "note", text: "Utile en plus (facultatif) :" }),
@@ -2007,15 +2008,15 @@ function propRow(x, p) {
 function champOptions() {
   return [...CHAMPS_MONTRE.map((c) => [c.k, "Montre · " + c.l]), ...CHAMPS_MOUVEMENT.map((c) => [c.k, "Mouvement · " + c.l])];
 }
-function formProposition(x, indice) {
+function formProposition(x, indice, prefill) {
   openForm({
     title: "Proposer une valeur",
-    intro: indice ? h("p", { class: "note", text: `D'après l'indice « ${indice.texte_lu} » (${zoneIdf(indice.zone) ? zoneIdf(indice.zone).l : indice.zone}).` }) : null,
+    intro: prefill ? h("p", { class: "note", text: "Note ce que Google Lens a trouvé : une ressemblance visuelle reste « supposé » tant qu'une inscription ou un document ne la confirme pas." }) : indice ? h("p", { class: "note", text: `D'après l'indice « ${indice.texte_lu} » (${zoneIdf(indice.zone) ? zoneIdf(indice.zone).l : indice.zone}).` }) : null,
     fields: [
       { name: "champ", label: "Champ", type: "select", options: champOptions() },
       { name: "valeur", label: "Valeur", required: true, hint: "Pour la technologie : manuel, automatique, quartz ou autre. Pour un nombre, le chiffre seul." },
-      { name: "confiance", label: "Confiance", type: "select", options: CONFIANCE.list.filter((c) => c[0] !== "inconnu"), value: indice && indice.lisibilite === "nette" ? "probable" : "suppose" },
-      { name: "indices", label: "Indices", type: "textarea", value: indice ? `${zoneIdf(indice.zone) ? zoneIdf(indice.zone).l : indice.zone} : « ${indice.texte_lu} »${indice.note ? " (" + indice.note + ")" : ""}` : "", required: true, hint: "Ce qui justifie la valeur. Sans indice, pas de proposition." }
+      { name: "confiance", label: "Confiance", type: "select", options: CONFIANCE.list.filter((c) => c[0] !== "inconnu"), value: !prefill && indice && indice.lisibilite === "nette" ? "probable" : "suppose" },
+      { name: "indices", label: "Indices", type: "textarea", value: prefill ? prefill : indice ? `${zoneIdf(indice.zone) ? zoneIdf(indice.zone).l : indice.zone} : « ${indice.texte_lu} »${indice.note ? " (" + indice.note + ")" : ""}` : "", required: true, hint: "Ce qui justifie la valeur. Sans indice, pas de proposition." }
     ],
     submit: "Ajouter la proposition",
     onSubmit: async (v) => {
@@ -2484,6 +2485,52 @@ function formGemini(apres) {
       return "Clé enregistrée : l'analyse se lance dès tes photos prises";
     }
   });
+}
+
+/* ---------- Recherche visuelle complémentaire : Google Lens ----------
+   Google Lens n'a pas d'API publique : on ouvre Lens avec la photo (envoi du fichier à lens.google.com
+   dans un nouvel onglet), ou on la partage vers l'appli Google. Les résultats restent dans Lens ;
+   ce que Léo en retient revient ici comme proposition « relevée », confiance « supposé » par défaut. */
+const LENS_UPLOAD = "https://lens.google.com/v3/upload";
+async function ouvrirLens(p) {
+  const b = await localStore.assets.get(p.asset_id);
+  if (!b) throw new Error("Photo illisible depuis le stockage local.");
+  let jpg = b;
+  try {
+    const bmp = await createImageBitmap(b), k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    jpg = (await new Promise((res) => c.toBlob(res, "image/jpeg", 0.88))) || b;
+  } catch {}
+  const f = new File([jpg], "montre.jpg", { type: "image/jpeg" });
+  const dt = new DataTransfer(); dt.items.add(f);
+  const inp = h("input", { type: "file", name: "encoded_image" }); inp.files = dt.files;
+  const form = h("form", { method: "POST", action: LENS_UPLOAD + "?ep=ccm&s=&st=" + Date.now(), enctype: "multipart/form-data", target: "_blank", style: "display:none" }, inp);
+  document.body.append(form); form.submit(); setTimeout(() => form.remove(), 2000);
+}
+async function partagerLens(p) {
+  const b = await localStore.assets.get(p.asset_id);
+  const f = b && new File([b], "montre." + ((b.type || "image/jpeg").split("/")[1].replace("jpeg", "jpg")), { type: b.type || "image/jpeg" });
+  if (!f || !navigator.canShare || !navigator.canShare({ files: [f] })) throw new Error("Partage de photo impossible dans ce navigateur.");
+  await navigator.share({ files: [f] });
+}
+function sheetLens(x) {
+  const ps = idfPhotos(x);
+  let choisie = ps[0];
+  const vignettes = ps.length > 1 ? h("div", { class: "photos" }, ps.map((p, n) => {
+    const bt = h("button", { class: "photo", type: "button", "aria-pressed": n === 0 ? "true" : "false", style: n === 0 ? "outline:3px solid var(--accent)" : null, "aria-label": "Photo " + (n + 1) }, h("img", { src: blobUrl(p.asset_id), alt: "" }));
+    bt.addEventListener("click", () => { choisie = p; vignettes.querySelectorAll(".photo").forEach((el) => { el.style.outline = ""; el.setAttribute("aria-pressed", "false"); }); bt.style.outline = "3px solid var(--accent)"; bt.setAttribute("aria-pressed", "true"); });
+    return bt;
+  })) : null;
+  const n = () => ps.indexOf(choisie) + 1;
+  openSheet("Recherche visuelle (Google Lens)",
+    h("p", { class: "small", text: "Google Lens cherche sur le web des images qui ressemblent à ta photo : modèle, cadran, annonces. C'est un complément : une ressemblance n'est pas une identification." }),
+    vignettes ? [h("p", { class: "note", text: "Choisis la photo à chercher (le cadran donne en général les meilleurs résultats) :" }), vignettes] : null,
+    h("div", { class: "btns" },
+      h("button", { class: "btn primary", type: "button", onclick: async () => { try { await ouvrirLens(choisie); } catch (e) { toast(e.message); } } }, icon("search"), "Ouvrir dans Google Lens"),
+      typeof navigator.share === "function" ? h("button", { class: "btn", type: "button", onclick: async () => { try { await partagerLens(choisie); } catch (e) { if (!e || e.name !== "AbortError") toast(e.message); } } }, "Partager vers l'appli Google") : null),
+    h("p", { class: "note", text: "La photo est envoyée à Google, qui peut la conserver. Si l'ouverture directe ne marche pas, « Partager » puis l'appli Google (ou « Rechercher avec Google Lens »)." }),
+    h("button", { class: "btn", type: "button", onclick: () => { closeSheet(); formProposition(x, null, `Google Lens (recherche visuelle), photo ${n()} : `); } }, "Noter ce que Lens a trouvé"));
 }
 
 /* ---------- Référentiel : calibres, modèles de montre et liens (lecture seule) ----------
