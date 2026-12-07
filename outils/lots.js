@@ -167,15 +167,20 @@ async function lotsRecevoirPartage() {
   if (!meta.n && !meta.url && !meta.text && !meta.title) return;
   S.tab = "plus"; S.stack = [{ t: "lots" }]; render(true);
   const texte = [meta.title, meta.text].filter(Boolean).join("\n");
-  if (files.length) {
-    const url = meta.url || lotDepuisTexte(texte);
-    const lot = await lotCreer({ titre: meta.title || "", url, description: (meta.text || "").replace(url, "").trim() }, files);
-    toast(`Lot ${lot.code} créé avec ${files.length} image(s)`);
-  } else {
-    const url = meta.url || lotDepuisTexte(texte);
-    const lot = await lotCreer({ titre: meta.title || "", url, description: texte.replace(url, "").trim() }, []);
-    toast(`Lot ${lot.code} créé : ajoute maintenant les captures de l'annonce`);
+  const url = meta.url || lotDepuisTexte(texte);
+  // Annonce déjà partagée : on rouvre son lot au lieu d'en créer un second.
+  const deja = url && lotsTous().find((l) => l.url === url);
+  // Captures partagées juste après le lien : elles complètent le lot encore sans image.
+  const attente = !url && files.length && lotsTous().find((l) => !lotPhotos(l).length && Date.now() - Date.parse(l.cree_le) < 60 * 60 * 1000);
+  const cible = deja || attente;
+  if (cible) {
+    push({ t: "lot", id: cible.id });
+    if (files.length) { await lotAjouterPhotos(cible, files); const l = byId("lots", cible.id) || cible; if (geminiCle()) analyserLot(l); }
+    else toast(`Annonce déjà enregistrée : lot ${cible.code}`);
+    return;
   }
+  const lot = await lotCreer({ titre: meta.title || "", url, description: (meta.text || "").replace(url, "").trim() }, files);
+  toast(files.length ? `Lot ${lot.code} créé avec ${files.length} image(s)` : `Lot ${lot.code} créé : partage maintenant tes captures de l'annonce vers Horologium`);
 }
 if (new URLSearchParams(location.search).has("partage")) {
   const t0 = Date.now();
@@ -207,6 +212,11 @@ function viewLot(id) {
         ps.map((p, n) => h("button", { class: "photo", type: "button", onclick: () => photoSheet(p), "aria-label": "Voir l'image " + (n + 1) },
           h("img", { src: blobUrl(p.asset_id), alt: "", loading: "lazy" }), h("span", { class: "tag", text: String(n + 1) }))),
         S.assets ? h("button", { class: "photo add", type: "button", onclick: () => choisirPhotos((fs) => lotAjouterPhotos(lot, fs)) }, icon("camera"), "Ajouter") : null),
+      !ps.length ? h("div", { class: "banner", style: "margin-top:8px" },
+        h("p", { class: "small", style: "margin:0 0 6px", text: "Étape suivante : Gemini a besoin de voir les montres. Il ne peut pas ouvrir l'annonce lui-même (Leboncoin bloque les robots)." }),
+        h("ol", { class: "small", style: "margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px" },
+          h("li", { text: "Ouvre l'annonce, mets chaque photo en plein écran (zoome si les montres sont petites) et fais des captures." }),
+          h("li", { text: "Dans ta galerie, sélectionne les captures, puis Partager → Horologium : elles s'ajoutent à ce lot et l'analyse démarre. Ou touche « Ajouter » ci-dessus." }))) : null,
       lot.description ? h("details", { class: "how", style: "margin-top:8px" }, h("summary", { text: "Description collée" }), h("p", { class: "small", style: "white-space:pre-wrap", text: lot.description })) : null),
     h("section", null, secHead("Analyse"),
       h("div", { class: "card", style: "display:flex;flex-direction:column;gap:10px" },
@@ -318,6 +328,7 @@ function consigneLot(lot, ps) {
     "Tu aides un horloger amateur DÉBUTANT, en France, à juger un LOT de montres mis en vente sur Leboncoin. Il veut savoir si le lot vaut le coup pour apprendre à restaurer et s'il contient une pépite.",
     "",
     "Annonce :",
+    lot.url ? `- lien : ${lot.url} (pour mémoire, inutile de l'ouvrir)` : null,
     `- titre saisi : ${lot.titre || "(non saisi, lis-le sur les captures)"}`,
     `- prix demandé saisi : ${lot.prix_centimes != null ? (lot.prix_centimes / 100).toFixed(2) + " €" : "(non saisi, lis-le sur les captures)"}`,
     `- description collée : ${lot.description ? "« " + lot.description.slice(0, 4000) + " »" : "(aucune, lis-la sur les captures s'il y en a)"}`,
@@ -349,7 +360,7 @@ function consigneLot(lot, ps) {
     '{"titre_lu":"…","prix_lu":null,"nb_montres":0,"montres":[{"photos":[1],"position":"…","texte_lu":"…","marque":"…","modele":"…","reference":"…","calibre_fabricant":"…","calibre_reference":"…","box":[100,120,260,300],"pourcentage":40,"mouvement":"inconnu","etat":"…","repere":"","interet":"inconnue","pourquoi":"…"}],"verdict":"a_voir","raison":"…","points_forts":["…"],"points_faibles":["…"],"questions_vendeur":["…"],"photos_a_demander":["…"],"qualite":"moyenne","conseil_photos":"…"}',
     "",
     `(${LOT_CONSIGNE})`
-  ].join("\n");
+  ].filter((x) => x != null).join("\n");
 }
 /* Cadre [ymin, xmin, ymax, xmax] sur 0-1000 (format de détection de Gemini), ou null s'il est incohérent. */
 function lotBox(b) {
