@@ -1,0 +1,64 @@
+{
+ "maj": "2026-12-07",
+ "avertissement": "Repères de prix pour des montres qu'on croise dans les lots. Prix demandés (annonces) ou prix vendus (enchères), relevés à la main avec leur source et leur date. Aucune source ne donne un prix « après restauration » : l'état des montres n'est pas détaillé. Rien n'est converti ni calculé.",
+ "sources": {
+  "wp-lip": { "titre": "WatchPatrol : page Lip", "url": "https://www.watchpatrol.net/discover/brands/lip/", "consulte_le": "2026-12-07", "methode": "Prix demandés dans les annonces de forums et places de marché indexés (premier chiffre puis fourchette affichée sans libellé). Jamais des ventes." },
+  "wp-yema": { "titre": "WatchPatrol : page Yema", "url": "https://www.watchpatrol.net/discover/brands/yema/", "consulte_le": "2026-12-07", "methode": "Prix demandés (annonces), premier chiffre puis fourchette affichée sans libellé." },
+  "wp-omega": { "titre": "WatchPatrol : page Omega", "url": "https://www.watchpatrol.net/discover/brands/omega/", "consulte_le": "2026-12-07", "methode": "Prix demandés (annonces), premier chiffre puis fourchette affichée sans libellé. Le relevé ne distingue pas les montres anciennes des récentes du même nom." },
+  "wp-tissot": { "titre": "WatchPatrol : page Tissot", "url": "https://www.watchpatrol.net/discover/brands/tissot/", "consulte_le": "2026-12-07", "methode": "Prix demandés (annonces), premier chiffre puis fourchette affichée sans libellé. Le relevé ne distingue pas les montres anciennes des rééditions." },
+  "wp-longines": { "titre": "WatchPatrol : page Longines", "url": "https://www.watchpatrol.net/discover/brands/longines/", "consulte_le": "2026-12-07", "methode": "Prix demandés (annonces), premier chiffre puis fourchette affichée sans libellé. Le relevé ne distingue pas les montres anciennes des récentes du même nom." },
+  "wp-zenith": { "titre": "WatchPatrol : page Zenith", "url": "https://www.watchpatrol.net/discover/brands/zenith/", "consulte_le": "2026-12-07", "methode": "Prix demandés (annonces), premier chiffre puis fourchette affichée sans libellé." },
+  "wp-vostok": { "titre": "WatchPatrol : page Vostok", "url": "https://www.watchpatrol.net/discover/brands/vostok/", "consulte_le": "2026-12-07", "methode": "Prix demandés (annonces), premier chiffre puis fourchette affichée sans libellé." },
+  "cs-himalaya": { "titre": "Collector Square, LuxPrice Index : Lip Maurice Herzog-Himalaya", "url": "https://www.collectorsquare.com/luxprice-index-montres/modele-lip-maurice-herzog-himalaya-fr.html", "consulte_le": "2026-12-07", "methode": "Résultats d'enchères (maison, date, lot, estimation, prix vendu). La page ne dit pas si les frais acheteur sont inclus." },
+  "cs-lip": { "titre": "Collector Square, LuxPrice Index : montres Lip", "url": "https://www.collectorsquare.com/luxprice-index-montres/lip.html", "consulte_le": "2026-12-07", "methode": "Résultats d'enchères visibles sans compte (790 résultats annoncés, la plupart masqués). La page ne dit pas si les frais acheteur sont inclus." }
+ },
+ "cotes": [
+  { "id": "lip-himalaya", "marque": "Lip", "nom": "Lip Himalaya", "mots": ["himalaya", "herzog"], "prix": [
+    { "type": "vendu", "devise": "EUR", "valeur": 80, "source": "cs-himalaya", "le": "2021-11-09", "date_type": "vendue le", "note": "Gros Delettrez, Paris, lot 7 (estimation 50-100 €)" },
+    { "type": "vendu", "devise": "EUR", "valeur": 169, "source": "cs-himalaya", "le": "2020-12-10", "date_type": "vendue le", "note": "Aguttes, Neuilly, lot 172 (estimation 150-250 €)" },
+    { "type": "vendu", "devise": "EUR", "valeur": 364, "source": "cs-himalaya", "le": "2019-03-15", "date_type": "vendue le", "note": "Aguttes, Neuilly, lot 115 (estimation 200-400 €)" },
+    { "type": "demande", "devise": "USD", "mediane": 134, "bas": 114, "haut": 169, "annonces": 6, "fourchette": "fourchette affichée sans libellé", "source": "wp-lip", "le": "2026-12-07", "date_type": "consulté le" } ] },
+  { "id": "lip-churchill", "marque": "Lip", "nom": "Lip Churchill", "mots": ["churchill"], "prix": [
+    { "type": "demande", "devise": "USD", "mediane": 146, "bas": 129, "haut": 193, "annonces": 10, "fourchette": "fourchette affichée sans libellé", "source": "wp-lip", "le": "2026-12-07", "date_type": "consulté le" } ] },
+  { "id": "lip-nautic", "marque": "Lip", "nom": "Lip Nautic et Nautic-Ski", "mots": ["nautic"], "prix": [
+    { "type": "demande", "devise": "USD", "mediane": 597, "bas": 551, "haut": 646, "annonces": 7, "fourchette": "fourchette affichée sans libellé", "source": "wp-lip", "le": "2026-12-07", "date_type": "consulté le", "note": "Nautic-Ski" },
+    { "type": "demande", "devise": "USD", "mediane": 614, "bas": 556, "haut": 697, "annonces": 6, "fourchette": "fourchette affichée sans libellé", "source": "wp-lip", "le": "2026-12-07", "date_type": "consulté le", "note": "Nautic" } ] },
+  { "id": "lip-autres", "marque": "Lip", "nom": "Lip, autres modèles", "mots": [], "prix": [
+    { "type": "vendu", "devise": "EUR", "valeur": 80, "source": "cs-lip", "le": "2024-11-05", "date_type": "vendue le", "note": "Gros Delettrez, Paris, lot 44 (estimation 40-60 €), modèle non précisé" },
+    { "type": "vendu", "devise": "EUR", "valeur": 105, "source": "cs-lip", "le": "2023-04-15", "date_type": "vendue le", "note": "Artcurial en ligne, lot 103 (estimation 80-120 €), modèle non précisé" },
+    { "type": "vendu", "devise": "EUR", "valeur": 394, "source": "cs-lip", "le": "2023-04-15", "date_type": "vendue le", "note": "Artcurial en ligne, lot 49 (estimation 300-500 €), modèle non précisé" },
+    { "type": "demande", "devise": "USD", "mediane": 213, "bas": 128, "haut": 500, "annonces": 57, "fourchette": "fourchette affichée sans libellé", "source": "wp-lip", "le": "2026-12-07", "date_type": "consulté le", "note": "toutes les Lip (médiane de la marque)" } ] },
+  { "id": "yema-superman", "marque": "Yema", "nom": "Yema Superman", "mots": ["superman"], "prix": [
+    { "type": "demande", "devise": "USD", "mediane": 866, "bas": 704, "haut": 969, "annonces": 112, "fourchette": "fourchette affichée sans libellé", "source": "wp-yema", "le": "2026-12-07", "date_type": "consulté le" } ] },
+  { "id": "yema-sous-marine", "marque": "Yema", "nom": "Yema Sous Marine", "mots": ["sous marine", "sousmarine"], "prix": [
+    { "type": "demande", "devise": "USD", "mediane": 438, "bas": 214, "haut": 498, "annonces": 17, "fourchette": "fourchette affichée sans libellé", "source": "wp-yema", "le": "2026-12-07", "date_type": "consulté le" } ] },
+  { "id": "yema-rallygraf", "marque": "Yema", "nom": "Yema Rallygraf", "mots": ["rallygraf"], "prix": [
+    { "type": "demande", "devise": "USD", "mediane": 351, "bas": 299, "haut": 441, "annonces": 17, "fourchette": "fourchette affichée sans libellé", "source": "wp-yema", "le": "2026-12-07", "date_type": "consulté le" } ] },
+  { "id": "yema-flygraf", "marque": "Yema", "nom": "Yema Flygraf", "mots": ["flygraf"], "prix": [
+    { "type": "demande", "devise": "USD", "mediane": 486, "bas": 385, "haut": 532, "annonces": 16, "fourchette": "fourchette affichée sans libellé", "source": "wp-yema", "le": "2026-12-07", "date_type": "consulté le" } ] },
+  { "id": "yema-navygraf", "marque": "Yema", "nom": "Yema Navygraf", "mots": ["navygraf"], "prix": [
+    { "type": "demande", "devise": "USD", "mediane": 666, "bas": 599, "haut": 714, "annonces": 26, "fourchette": "fourchette affichée sans libellé", "source": "wp-yema", "le": "2026-12-07", "date_type": "consulté le" } ] },
+  { "id": "yema-autres", "marque": "Yema", "nom": "Yema, autres modèles", "mots": [], "prix": [
+    { "type": "demande", "devise": "USD", "mediane": 596, "bas": 317, "haut": 875, "annonces": 372, "fourchette": "fourchette affichée sans libellé", "source": "wp-yema", "le": "2026-12-07", "date_type": "consulté le", "note": "toutes les Yema (médiane de la marque)" } ] },
+  { "id": "omega-seamaster", "marque": "Omega", "nom": "Omega Seamaster (sans précision)", "mots": ["seamaster"], "prix": [
+    { "type": "demande", "devise": "USD", "mediane": 990, "bas": 717, "haut": 1850, "annonces": 406, "fourchette": "fourchette affichée sans libellé", "source": "wp-omega", "le": "2026-12-07", "date_type": "consulté le", "url": "https://www.watchpatrol.net/discover/brands/omega/seamaster/" } ] },
+  { "id": "omega-geneve", "marque": "Omega", "nom": "Omega Genève", "mots": ["geneve"], "prix": [
+    { "type": "demande", "devise": "USD", "mediane": 695, "bas": 531, "haut": 811, "annonces": 256, "fourchette": "fourchette affichée sans libellé", "source": "wp-omega", "le": "2026-12-07", "date_type": "consulté le", "url": "https://www.watchpatrol.net/discover/brands/omega/geneve/" } ] },
+  { "id": "omega-constellation-piepan", "marque": "Omega", "nom": "Omega Constellation « Pie Pan »", "mots": ["pie pan", "piepan"], "prix": [
+    { "type": "demande", "devise": "USD", "mediane": 2500, "bas": 2000, "haut": 2750, "annonces": 193, "fourchette": "fourchette affichée sans libellé", "source": "wp-omega", "le": "2026-12-07", "date_type": "consulté le", "url": "https://www.watchpatrol.net/discover/brands/omega/constellation-pie-pan/" } ] },
+  { "id": "tissot-seastar", "marque": "Tissot", "nom": "Tissot Seastar", "mots": ["seastar"], "prix": [
+    { "type": "demande", "devise": "USD", "mediane": 340, "bas": 223, "haut": 399, "annonces": 77, "fourchette": "fourchette affichée sans libellé", "source": "wp-tissot", "le": "2026-12-07", "date_type": "consulté le" } ] },
+  { "id": "tissot-visodate", "marque": "Tissot", "nom": "Tissot Visodate", "mots": ["visodate"], "prix": [
+    { "type": "demande", "devise": "USD", "mediane": 298, "bas": 185, "haut": 400, "annonces": 41, "fourchette": "fourchette affichée sans libellé", "source": "wp-tissot", "le": "2026-12-07", "date_type": "consulté le" } ] },
+  { "id": "tissot-sideral", "marque": "Tissot", "nom": "Tissot Sideral", "mots": ["sideral"], "prix": [
+    { "type": "demande", "devise": "USD", "mediane": 440, "bas": 430, "haut": 625, "annonces": 35, "fourchette": "fourchette affichée sans libellé", "source": "wp-tissot", "le": "2026-12-07", "date_type": "consulté le" } ] },
+  { "id": "tissot-pr516", "marque": "Tissot", "nom": "Tissot PR 516", "mots": ["pr 516", "pr516"], "prix": [
+    { "type": "demande", "devise": "USD", "mediane": 426, "bas": 299, "haut": 534, "annonces": 56, "fourchette": "fourchette affichée sans libellé", "source": "wp-tissot", "le": "2026-12-07", "date_type": "consulté le" } ] },
+  { "id": "longines-admiral", "marque": "Longines", "nom": "Longines Admiral", "mots": ["admiral"], "prix": [
+    { "type": "demande", "devise": "USD", "mediane": 604, "bas": 498, "haut": 693, "annonces": 70, "fourchette": "fourchette affichée sans libellé", "source": "wp-longines", "le": "2026-12-07", "date_type": "consulté le", "note": "relevé « Admiral 42mm » : peut mêler anciennes et récentes" } ] },
+  { "id": "zenith-defy-vintage", "marque": "Zenith", "nom": "Zenith Defy (ancienne)", "mots": ["defy"], "prix": [
+    { "type": "demande", "devise": "USD", "mediane": 1234, "bas": 702, "haut": 1381, "annonces": 23, "fourchette": "fourchette affichée sans libellé", "source": "wp-zenith", "le": "2026-12-07", "date_type": "consulté le", "note": "relevé « Defy Vintage »" } ] },
+  { "id": "vostok-komandirskie", "marque": "Vostok", "nom": "Vostok Komandirskie", "mots": ["komandirskie", "командирские"], "prix": [
+    { "type": "demande", "devise": "USD", "mediane": 90, "bas": 70, "haut": 111, "annonces": 51, "fourchette": "fourchette affichée sans libellé", "source": "wp-vostok", "le": "2026-12-07", "date_type": "consulté le" } ] }
+ ]
+}
