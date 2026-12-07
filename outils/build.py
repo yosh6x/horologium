@@ -417,7 +417,13 @@ rep('.mic-prog {', """.lot-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .lot-ul { margin: 4px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
 .lot-repere { background: var(--surface-2); border-radius: var(--r); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
 .lot-repere .btn { align-self: flex-start; margin-top: 4px; }
+.lot-retour { position: sticky; top: 0; z-index: 5; background: var(--accent-soft); border-radius: var(--r); padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
 .lot-crop { width: 100%; max-height: 280px; object-fit: contain; background: var(--surface-2); border-radius: var(--r); display: block; }
+.lot-vues { display: grid; gap: 6px; }
+.lot-vues.multi { grid-template-columns: 1fr 1fr; }
+.lot-vues figure { margin: 0; }
+.lot-vues.multi .lot-crop { height: 150px; }
+.lot-vues figcaption { font-size: .72rem; color: var(--muted); margin-top: 2px; }
 .lot-plan { margin: 0 0 12px; }
 .lot-plan-img { position: relative; line-height: 0; }
 .lot-plan-img img { width: 100%; border-radius: var(--r); display: block; }

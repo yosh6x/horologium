@@ -4,7 +4,8 @@
    il ouvre la recherche dans le navigateur ou l'appli Leboncoin, puis Léo lui donne une annonce
    (partage du lien, captures d'écran, photos, description collée). Gemini analyse ces éléments,
    et Horologium croise sa réponse avec les listes Brocante (prix sourcés) et le référentiel. */
-const LOT_CONSIGNE = "lot-2";
+const LOT_CONSIGNE = "lot-3";
+const LOT_DETECTION = "lot-det-1";
 const LBC_RECHERCHE_DEFAUT = "lot de montres anciennes";
 const LBC_SUGGESTIONS = ["lot de montres anciennes", "lot montres mécaniques", "lot montres à réparer", "lot montres anciennes pour pièces"];
 const lbcRecherche = () => lsGet("horologium-lbc-recherche") || LBC_RECHERCHE_DEFAUT;
@@ -25,7 +26,7 @@ const LOT_INTERETS = {
 };
 const LOT_MOUVEMENTS = { mecanique_manuel: "Mécanique, remontage manuel", automatique: "Mécanique automatique", quartz: "Quartz", electrique: "Électrique ou électronique ancienne", numerique: "Numérique", inconnu: "Mouvement inconnu" };
 const LOT_AVIS = { interesse: ["Ça m'intéresse", "ok"], passe: ["Je passe", "bad"] };
-const LOTS = { analyse: null, partageVu: false };
+const LOTS = { analyse: null, etape: "", partageVu: false };
 
 const lotPhotos = (lot) => photosDe("lot", lot.id);
 const lotsTous = () => (S.data.lots || []).slice().sort((a, b) => (b.cree_le || "").localeCompare(a.cree_le || ""));
@@ -53,8 +54,13 @@ function viewLots() {
   const q = lbcRecherche();
   const lots = lotsTous();
   const champ = h("input", { class: "search", type: "search", value: q, "aria-label": "Recherche Leboncoin", autocomplete: "off" });
-  const ouvrir = () => { const v = champ.value.trim() || LBC_RECHERCHE_DEFAUT; lsSet("horologium-lbc-recherche", v === LBC_RECHERCHE_DEFAUT ? "" : v); window.open(lbcUrl(v), "_blank", "noopener"); };
+  const ouvrir = () => { const v = champ.value.trim() || LBC_RECHERCHE_DEFAUT; lsSet("horologium-lbc-recherche", v === LBC_RECHERCHE_DEFAUT ? "" : v); lsSet("horologium-lbc-ouvert", String(Date.now())); window.open(lbcUrl(v), "_blank", "noopener"); };
   return ["Lots Leboncoin", [
+    lbcRetourRecent() ? h("div", { class: "lot-retour" },
+      h("p", { class: "small", style: "margin:0", text: "De retour de Leboncoin ? Choisis les captures de l'annonce : si tu as copié son lien (Partager → Copier le lien), il est ajouté tout seul." }),
+      h("div", { class: "btns" },
+        h("button", { class: "btn primary", type: "button", onclick: analyserAnnonce }, icon("scan"), "Analyser l'annonce"),
+        h("button", { class: "btn small", type: "button", onclick: () => { lsSet("horologium-lbc-ouvert", ""); render(false); } }, "Masquer"))) : null,
     h("section", null,
       h("h1", { text: "Lots de montres" }),
       h("p", { text: "Ouvre la recherche sur Leboncoin, puis donne à Horologium une annonce qui te tente : il repère chaque montre du lot et te dit s'il y a une pépite." })),
@@ -107,6 +113,32 @@ async function lotCreer(vals, files) {
   if (geminiCle() && lotPhotos(lot).length) analyserLot(lot);
   return lot;
 }
+/* Retour de Leboncoin ouvert depuis Horologium (dans les 3 dernières heures). Horologium ne peut pas lire
+   la page Leboncoin : le bouton prend les captures choisies et, s'il est dans le presse-papier, le lien de l'annonce. */
+function lbcRetourRecent() { const t = Number(lsGet("horologium-lbc-ouvert")); return t > 0 && Date.now() - t < 3 * 3600 * 1000; }
+async function lienCopie() {
+  try { const t = navigator.clipboard && navigator.clipboard.readText ? await navigator.clipboard.readText() : ""; const u = lotDepuisTexte(t); return /leboncoin\.fr\//i.test(u) ? u : ""; }
+  catch { return ""; }
+}
+function analyserAnnonce() {
+  if (!S.assets) { toast("L'ajout d'images n'est pas disponible dans cette vue."); return; }
+  choisirPhotos(async (fs) => {
+    try {
+      const url = await lienCopie();
+      const deja = url && lotsTous().find((l) => l.url === url);
+      if (deja) {
+        push({ t: "lot", id: deja.id });
+        await lotAjouterPhotos(deja, fs);
+        const l = byId("lots", deja.id) || deja;
+        if (geminiCle()) analyserLot(l);
+        return;
+      }
+      const lot = await lotCreer({ url }, fs);
+      if (url) toast(`Lot ${lot.code} créé avec le lien copié`);
+    } catch (e) { toast(e.message); }
+  });
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && lbcRetourRecent()) scheduleRender(); });
 /* Comme Identifier : les captures d'abord, sans formulaire. Lien, prix et description se complètent ensuite si besoin. */
 function nouveauLot() {
   if (!S.assets) { toast("L'ajout d'images n'est pas disponible dans cette vue."); return; }
@@ -220,7 +252,7 @@ function viewLot(id) {
       lot.description ? h("details", { class: "how", style: "margin-top:8px" }, h("summary", { text: "Description collée" }), h("p", { class: "small", style: "white-space:pre-wrap", text: lot.description })) : null),
     h("section", null, secHead("Analyse"),
       h("div", { class: "card", style: "display:flex;flex-direction:column;gap:10px" },
-        enCours ? h("p", { class: "small", role: "status", text: "Analyse en cours par Gemini… (jusqu'à une minute pour un gros lot)" })
+        enCours ? h("p", { class: "small", role: "status", text: (LOTS.etape || "Analyse en cours par Gemini…") + " Garde l'écran allumé." })
           : a ? h("p", { class: "note", text: `Analyse du ${fmtDate(a.recu_le)} par ${a.outil}.` }) : h("p", { class: "small", text: ps.length ? "Pas encore analysé." : "Ajoute d'abord les captures de l'annonce." }),
         h("div", { class: "btns" },
           geminiCle() ? h("button", { class: "btn primary", type: "button", disabled: enCours || !ps.length, onclick: () => analyserLot(lot) }, icon("scan"), r ? "Relancer l'analyse" : "Analyser le lot")
@@ -257,7 +289,7 @@ function lotResultat(lot, r) {
     r.qualite || r.conseil_photos ? h("section", null, h("div", { class: "banner" + (r.qualite === "mauvaise" ? " warn" : "") },
       h("p", { class: "small", style: "margin:0", text: [r.qualite ? `Qualité des images selon Gemini : ${r.qualite}.` : null, r.conseil_photos || null].filter(Boolean).join(" ") }),
       r.qualite && r.qualite !== "bonne" ? h("p", { class: "note", style: "margin:6px 0 0", text: "Astuce : dans l'annonce, zoome sur un groupe de montres, fais une capture, ajoute-la ici puis relance l'analyse." }) : null)) : null,
-    montres.some((m) => m.box) ? h("section", null, secHead("Plan du lot"), lotPhotos(lot).map((p, i) => lotPlan(p, i + 1, montres))) : null,
+    montres.some((m) => lotVues(m).length) ? h("section", null, secHead("Plan du lot"), lotPhotos(lot).map((p, i) => lotPlan(p, i + 1, montres))) : null,
     h("section", null, secHead(`Montres repérées (${montres.length})`),
       montres.length ? h("div", { class: "broc-cands" }, montres.map((m) => lotMontreCarte(lot, m))) : h("p", { class: "empty", text: "Aucune montre repérée sur les captures." })),
     r.questions_vendeur.length ? h("section", null, secHead("Questions à poser au vendeur"),
@@ -267,6 +299,8 @@ function lotResultat(lot, r) {
       h("div", { class: "card" }, h("ul", { class: "small lot-ul" }, r.photos_a_demander.map((t) => h("li", { text: t }))))) : null
   ];
 }
+/* Vues d'une montre (analyses lot-3) ; les analyses plus anciennes n'avaient qu'un cadre. */
+const lotVues = (m) => m.vues && m.vues.length ? m.vues : m.box && m.photos && m.photos[0] ? [{ photo: m.photos[0], box: m.box }] : [];
 function lotMontreNom(m) { return [m.marque, m.modele].filter(Boolean).join(" ") || m.reference || "Montre non identifiée"; }
 function lotMontreCarte(lot, m) {
   const rep = m.repere && lotRepere(m.repere);
@@ -274,10 +308,10 @@ function lotMontreCarte(lot, m) {
   const valeurs = { marque: m.marque, famille: m.modele, reference: m.reference, calibre_fabricant: m.calibre_fabricant, calibre_reference: m.calibre_reference };
   const l = REF.etat === "ok" ? liensModele({ valeurs }) : { calibres: [], modeles: [], montres: [] };
   const ps = lotPhotos(lot);
-  const p0 = m.box && ps[m.photos[0] - 1];
+  const vues = lotVues(m).filter((v) => ps[v.photo - 1]);
   return h("article", { class: "card broc-cand", id: "lot-m" + m.n },
     h("div", { class: "broc-prio-h" }, h("span", { class: "broc-prio-n", text: String(m.n) }), h("h3", { text: lotMontreNom(m) })),
-    p0 ? lotCropImg(p0, m.box) : null,
+    vues.length ? h("div", { class: "lot-vues" + (vues.length > 1 ? " multi" : "") }, vues.slice(0, 4).map((v) => h("figure", null, lotCropImg(ps[v.photo - 1], v.box), h("figcaption", { text: "image " + v.photo })))) : null,
     h("div", { class: "broc-regles" },
       pill(int[0], int[1]),
       m.pct != null ? pill(`${m.pct} % (estimé par l'IA)`, m.pct >= 70 ? "accent" : "") : null,
@@ -303,10 +337,11 @@ async function lotVersIdentifier(lot, m, ps) {
     const doc = { code, intitule: `${lotMontreNom(m)} (lot ${lot.code}, n° ${m.n})`, intitule_auto: true, montre_id: null, statut: "en_cours", indices: [], propositions: [], analyses: [], lot_id: lot.id, cree_le: nowISO(), modifie_le: nowISO() };
     await put("identifications", id, doc);
     let n = 0;
-    const p0 = m.box && ps[m.photos[0] - 1];
-    if (p0) {
-      const crop = await lotCrop(p0, m.box, 0.25);
-      await uploadPhoto(new File([crop], `lot-${lot.code}-montre-${m.n}.jpg`, { type: "image/jpeg" }), { cible_type: "identification", cible_id: id, identification_id: id, sujet: "montre", phase: "reception", legende: `Gros plan découpé dans la capture ${m.photos[0]} du lot ${lot.code}` });
+    for (const [k, v] of lotVues(m).entries()) {
+      const p0 = ps[v.photo - 1];
+      if (!p0) continue;
+      const crop = await lotCrop(p0, v.box, 0.25);
+      await uploadPhoto(new File([crop], `lot-${lot.code}-montre-${m.n}-${k + 1}.jpg`, { type: "image/jpeg" }), { cible_type: "identification", cible_id: id, identification_id: id, sujet: "montre", phase: "reception", legende: `Gros plan découpé dans la capture ${v.photo} du lot ${lot.code}` });
       n++;
     }
     for (const num of m.photos) {
@@ -322,7 +357,7 @@ async function lotVersIdentifier(lot, m, ps) {
 }
 
 /* ---------- Analyse par Gemini (ou par l'appli Claude en repli) ---------- */
-function consigneLot(lot, ps) {
+function consigneLot(lot, ps, vues) {
   const reps = lotReperes().map((r) => `- ${r.id} : ${r.nom}${r.detail ? " (" + r.detail.slice(0, 120) + ")" : ""}`);
   return [
     "Tu aides un horloger amateur DÉBUTANT, en France, à juger un LOT de montres mis en vente sur Leboncoin. Il veut savoir si le lot vaut le coup pour apprendre à restaurer et s'il contient une pépite.",
@@ -332,16 +367,19 @@ function consigneLot(lot, ps) {
     `- titre saisi : ${lot.titre || "(non saisi, lis-le sur les captures)"}`,
     `- prix demandé saisi : ${lot.prix_centimes != null ? (lot.prix_centimes / 100).toFixed(2) + " €" : "(non saisi, lis-le sur les captures)"}`,
     `- description collée : ${lot.description ? "« " + lot.description.slice(0, 4000) + " »" : "(aucune, lis-la sur les captures s'il y en a)"}`,
-    `- ${ps.length} image(s), numérotées de 1 à ${ps.length} : captures d'écran de l'annonce (photos du lot, texte) ou photos. Chaque image est envoyée entière, puis souvent découpée en 4 zones agrandies qui se chevauchent (haut gauche, haut droite, bas gauche, bas droite) : sers-toi des zones pour lire les petits détails, mais rapporte tout à l'image entière (numéro et cadre).`,
+    `- ${ps.length} image(s), numérotées de 1 à ${ps.length} : captures d'écran de l'annonce (photos du lot, texte) ou photos. Toutes montrent le MÊME lot : une même montre peut apparaître sur plusieurs images, sous d'autres angles (face, dos, mouvement). Appuie-toi sur toutes les images pour chaque montre.`,
+    vues && vues.length ? `- Horologium a déjà repéré ${vues.length} vue(s) de montres et t'envoie, après les images entières, un gros plan de chacune, nommé v1, v2… avec son image d'origine : ${vues.map((v) => `${v.id} (image ${v.photo})`).join(", ")}.` : null,
     "- Les photos de lots sont souvent floues, sombres, petites, avec beaucoup de montres en vrac qui se chevauchent. C'est normal : fais au mieux sans rien inventer.",
     "",
     "Repères d'Horologium (montres qu'il cherche, modèles recherchés avec prix relevés, montres à éviter pour débuter) :",
     ...reps,
     "",
     "Règles :",
-    "- Compte les montres visibles (nb_montres), y compris celles à peine visibles. Détaille chaque montre distincte dans montres, au plus 40, les plus intéressantes d'abord. Une même montre vue sur plusieurs images n'apparaît qu'une fois, avec tous les numéros d'images.",
+    vues && vues.length
+      ? "- Chaque montre distincte du lot est une entrée de montres, au plus 40, les plus intéressantes d'abord. vues : la liste des gros plans qui la montrent. Si deux gros plans montrent la même montre (même boîtier, même cadran, ou face et dos du même modèle), mets-les dans la même entrée. Chaque gros plan va dans une seule entrée ; un gros plan qui n'est pas une montre (bracelet seul, boîte, objet) va dans pas_montre. Une montre visible sur une image mais sans gros plan va dans montres avec vues vide et sa position."
+      : "- Compte les montres visibles (nb_montres), y compris celles à peine visibles. Détaille chaque montre distincte dans montres, au plus 40, les plus intéressantes d'abord. Une même montre vue sur plusieurs images n'apparaît qu'une fois, avec tous les numéros d'images.",
     "- Une montre floue n'est pas écartée : décris ce qui se voit (forme du boîtier, couleur du cadran, chiffres, bracelet, couronne, trotteuse, guichet de date) avec interet inconnue et un pourcentage bas.",
-    "- box : le cadre de la montre sur la PREMIÈRE image de sa liste photos, au format [ymin, xmin, ymax, xmax] avec des nombres de 0 à 1000 relatifs à l'image entière. Cadre serré autour du boîtier.",
+    vues && vues.length ? null : "- box : le cadre de la montre sur la PREMIÈRE image de sa liste photos, au format [ymin, xmin, ymax, xmax] avec des nombres de 0 à 1000 relatifs à l'image entière. Cadre serré autour du boîtier.",
     "- position : où la trouver sur l'image (« image 2, en haut à gauche, cadran blanc »), pour que l'utilisateur la retrouve.",
     "- texte_lu : recopie exactement le texte lisible sur la montre (cadran, fond, mouvement). N'invente jamais un texte que tu ne lis pas.",
     "- marque, modele, reference, calibre_fabricant, calibre_reference : laisse \"\" ce que tu ne peux pas estimer. Une marque non lisible n'est proposée que si le style est très caractéristique, et le pourcentage reste bas.",
@@ -360,7 +398,7 @@ function consigneLot(lot, ps) {
     '{"titre_lu":"…","prix_lu":null,"nb_montres":0,"montres":[{"photos":[1],"position":"…","texte_lu":"…","marque":"…","modele":"…","reference":"…","calibre_fabricant":"…","calibre_reference":"…","box":[100,120,260,300],"pourcentage":40,"mouvement":"inconnu","etat":"…","repere":"","interet":"inconnue","pourquoi":"…"}],"verdict":"a_voir","raison":"…","points_forts":["…"],"points_faibles":["…"],"questions_vendeur":["…"],"photos_a_demander":["…"],"qualite":"moyenne","conseil_photos":"…"}',
     "",
     `(${LOT_CONSIGNE})`
-  ].filter((x) => x != null).join("\n");
+  ].filter((x) => x != null).join("\n").replace('"montres":[{"photos":[1],', vues && vues.length ? '"pas_montre":[],"montres":[{"vues":["v1"],"photos":[1],' : '"montres":[{"photos":[1],');
 }
 /* Cadre [ymin, xmin, ymax, xmax] sur 0-1000 (format de détection de Gemini), ou null s'il est incohérent. */
 function lotBox(b) {
@@ -372,7 +410,10 @@ function lotBox(b) {
 }
 const lotTxt = (v, n) => String(v == null ? "" : v).trim().slice(0, n || 400);
 const lotListe = (v, max) => (Array.isArray(v) ? v : []).map((t) => lotTxt(t, 300)).filter(Boolean).slice(0, max);
-function lireReponseLot(txt, nbPhotos) {
+function lireReponseLot(txt, nbPhotos, vues) {
+  vues = vues || [];
+  const vueDe = new Map(vues.map((v) => [v.id, v]));
+  const utilisees = new Set();
   let s = String(txt || "").trim();
   const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
   if (fence) s = fence[1].trim();
@@ -385,20 +426,28 @@ function lireReponseLot(txt, nbPhotos) {
   const montres = (Array.isArray(d.montres) ? d.montres : []).slice(0, 40).map((m, i) => {
     m = m || {};
     const lisible = !!lotTxt(m.texte_lu);
+    const mv = (Array.isArray(m.vues) ? m.vues : []).map((x) => vueDe.get(String(x).trim().toLowerCase())).filter((v) => v && !utilisees.has(v.id));
+    mv.forEach((v) => utilisees.add(v.id));
     let pct = Number(m.pourcentage);
     pct = Number.isFinite(pct) ? Math.max(0, Math.min(lisible ? 95 : 85, Math.round(pct))) : null;
     return {
       n: i + 1,
-      photos: [...new Set((Array.isArray(m.photos) ? m.photos : [m.photos]).map(Number).filter((x) => Number.isInteger(x) && x >= 1 && x <= nbPhotos))],
+      photos: [...new Set([...mv.map((v) => v.photo), ...(Array.isArray(m.photos) ? m.photos : [m.photos]).map(Number)].filter((x) => Number.isInteger(x) && x >= 1 && x <= nbPhotos))],
+      vues: mv.map((v) => ({ photo: v.photo, box: v.box })),
       position: lotTxt(m.position, 200), texte_lu: lotTxt(m.texte_lu, 300),
       marque: lotTxt(m.marque, 60), modele: lotTxt(m.modele, 80), reference: lotTxt(m.reference, 60),
       calibre_fabricant: lotTxt(m.calibre_fabricant, 60), calibre_reference: lotTxt(m.calibre_reference, 60),
       pct, mouvement: LOT_MOUVEMENTS[m.mouvement] ? m.mouvement : "inconnu",
       etat: lotTxt(m.etat, 300), repere: ids.has(m.repere) ? m.repere : "",
       interet: LOT_INTERETS[m.interet] ? m.interet : "inconnue", pourquoi: lotTxt(m.pourquoi, 400),
-      box: lotBox(m.box)
+      box: mv.length ? null : lotBox(m.box)
     };
   });
+  // Toutes les montres repérées sont gardées : un gros plan que l'IA n'a rangé nulle part devient une montre à décrire.
+  const pasMontre = new Set((Array.isArray(d.pas_montre) ? d.pas_montre : []).map((x) => String(x).trim().toLowerCase()));
+  for (const v of vues) if (!utilisees.has(v.id) && !pasMontre.has(v.id) && montres.length < 60)
+    montres.push({ n: montres.length + 1, photos: [v.photo], vues: [{ photo: v.photo, box: v.box }], position: "", texte_lu: "", marque: "", modele: "", reference: "", calibre_fabricant: "", calibre_reference: "", pct: null, mouvement: "inconnu", etat: "", repere: "", interet: "inconnue", pourquoi: "Repérée sur l'image mais non décrite par l'IA.", box: null });
+  for (const m of montres) if (!m.vues.length && m.box && m.photos[0]) m.vues = [{ photo: m.photos[0], box: m.box }];
   // Recoupement côté Horologium : un modèle reconnu dans le référentiel qui figure dans les listes Brocante.
   if (REF.etat === "ok") for (const m of montres) if (!m.repere) {
     const l = liensModele({ valeurs: { marque: m.marque, famille: m.modele, reference: m.reference, calibre_fabricant: m.calibre_fabricant, calibre_reference: m.calibre_reference } });
@@ -409,18 +458,18 @@ function lireReponseLot(txt, nbPhotos) {
   const prix = Number(d.prix_lu);
   return {
     titre_lu: lotTxt(d.titre_lu, 200), prix_lu: d.prix_lu != null && Number.isFinite(prix) && prix > 0 ? prix : null,
-    nb_montres: Number.isInteger(nb) && nb >= 0 ? nb : montres.length, montres,
+    nb_montres: Math.max(Number.isInteger(nb) && nb >= 0 ? nb : 0, montres.length), montres,
     verdict: LOT_VERDICTS[d.verdict] ? d.verdict : "non_concluant", raison: lotTxt(d.raison, 800),
     points_forts: lotListe(d.points_forts, 6), points_faibles: lotListe(d.points_faibles, 6),
     questions_vendeur: lotListe(d.questions_vendeur, 5), photos_a_demander: lotListe(d.photos_a_demander, 4),
     qualite: ["bonne", "moyenne", "mauvaise"].includes(d.qualite) ? d.qualite : null, conseil_photos: lotTxt(d.conseil_photos, 300)
   };
 }
-async function enregistrerAnalyseLot(lot, texte, outil) {
+async function enregistrerAnalyseLot(lot, texte, outil, vues) {
   lot = byId("lots", lot.id) || lot;
-  const res = lireReponseLot(texte, lotPhotos(lot).length);
+  const res = lireReponseLot(texte, lotPhotos(lot).length, vues);
   const aid = uid();
-  const analyses = [...(lot.analyses || []), { id: aid, recu_le: nowISO(), outil, consigne: LOT_CONSIGNE, brut: String(texte).slice(0, 60000) }].slice(-5);
+  const analyses = [...(lot.analyses || []), { id: aid, recu_le: nowISO(), outil, consigne: LOT_CONSIGNE, detection: vues && vues.length ? { consigne: LOT_DETECTION, vues: vues.length } : null, brut: String(texte).slice(0, 60000) }].slice(-5);
   const upd = { analyses, resultat: { ...res, analyse_id: aid } };
   if (!lot.titre && res.titre_lu) upd.titre = res.titre_lu;
   if (lot.prix_centimes == null && res.prix_lu != null) upd.prix_centimes = Math.round(res.prix_lu * 100);
@@ -428,8 +477,10 @@ async function enregistrerAnalyseLot(lot, texte, outil) {
   const v = LOT_VERDICTS[res.verdict];
   return `${v[0]} · ${res.montres.length} montre(s) repérée(s)`;
 }
-/* Images pour Gemini : chaque image entière en bonne définition, puis 4 zones agrandies qui se chevauchent,
-   pour que les petites montres d'un lot en vrac soient lisibles. Taille totale bornée (la requête est limitée à 20 Mo). */
+/* Analyse en deux temps, parce qu'un seul appel place mal les cadres quand il doit aussi tout identifier :
+   1. repérage : chaque image seule, Gemini ne rend que les cadres des montres (box_2d, 0-1000) ;
+   2. identification : toutes les images entières + un gros plan de chaque montre repérée, en un seul appel,
+      pour que chaque montre soit jugée sur toutes les photos de l'annonce (face, dos, mouvement). */
 async function lotJpeg(bmp, sx, sy, sw, sh, max, q) {
   const k = Math.min(1, max / Math.max(sw, sh));
   const c = document.createElement("canvas");
@@ -439,31 +490,59 @@ async function lotJpeg(bmp, sx, sy, sw, sh, max, q) {
   const url = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); });
   return String(url).split(",")[1];
 }
-const LOT_ZONES = [["haut gauche", 0, 0], ["haut droite", 1, 0], ["bas gauche", 0, 1], ["bas droite", 1, 1]];
-async function lotPartsImages(ps) {
-  const parts = [], budget = 14 * 1024 * 1024;
-  let total = 0;
-  const liste = ps.slice(0, 16);
-  for (const [i, p] of liste.entries()) {
-    const b = await localStore.assets.get(p.asset_id);
-    let bmp; try { bmp = b && (await createImageBitmap(b)); } catch { bmp = null; }
-    if (!bmp) continue;
-    const W = bmp.width, H = bmp.height;
-    const plein = await lotJpeg(bmp, 0, 0, W, H, 2048, 0.88);
-    parts.push({ text: `Image ${i + 1} entière :` }, { inline_data: { mime_type: "image/jpeg", data: plein } });
-    total += plein.length;
-    // Zones : 60 % de la largeur et de la hauteur, donc 20 % de chevauchement au centre.
-    if (Math.min(W, H) >= 500 && liste.length <= 10) {
-      const zw = Math.round(W * 0.6), zh = Math.round(H * 0.6);
-      for (const [nom, cx, cy] of LOT_ZONES) {
-        if (total > budget) break;
-        const z = await lotJpeg(bmp, cx ? W - zw : 0, cy ? H - zh : 0, zw, zh, 1536, 0.85);
-        parts.push({ text: `Image ${i + 1}, zone ${nom} agrandie :` }, { inline_data: { mime_type: "image/jpeg", data: z } });
-        total += z.length;
-      }
+const lotAttendre = (ms) => new Promise((res) => setTimeout(res, ms));
+/* Appel Gemini qui patiente quand le quota par minute est atteint (offre gratuite). */
+async function lotGemini(parts) {
+  for (let essai = 0; ; essai++) {
+    try { return await geminiGenerer(parts); }
+    catch (e) {
+      if (e.status !== 429 || essai >= 3) throw e;
+      for (let t = 20; t > 0; t--) { LOTS.etape = `Quota par minute atteint, nouvel essai dans ${t} s…`; render(false); await lotAttendre(1000); }
     }
-    bmp.close && bmp.close();
-    if (total > budget) break;
+  }
+}
+function lotSurface(b) { return Math.max(0, b[2] - b[0]) * Math.max(0, b[3] - b[1]); }
+function lotRecouvrement(a, b) {
+  const i = lotSurface([Math.max(a[0], b[0]), Math.max(a[1], b[1]), Math.min(a[2], b[2]), Math.min(a[3], b[3])]);
+  return i / Math.min(lotSurface(a), lotSurface(b));
+}
+function lireDetection(txt) {
+  let s = String(txt || "").trim();
+  const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fence) s = fence[1].trim();
+  let d; try { d = JSON.parse(s); } catch { const a = s.indexOf("["), b = s.lastIndexOf("]"); try { d = JSON.parse(s.slice(a, b + 1)); } catch { return []; } }
+  const liste = Array.isArray(d) ? d : Array.isArray(d && d.montres) ? d.montres : [];
+  const boxes = liste.map((x) => lotBox(x && (x.box_2d || x.box))).filter(Boolean).filter((b) => lotSurface(b) < 980000);
+  // Doublons : un cadre presque entièrement contenu dans un plus grand est écarté.
+  boxes.sort((a, b) => lotSurface(b) - lotSurface(a));
+  const out = [];
+  for (const b of boxes) if (!out.some((o) => lotRecouvrement(o, b) > 0.7)) out.push(b);
+  return out.sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 30);
+}
+const CONSIGNE_DETECTION = "Repère chaque montre visible sur cette image : montre-bracelet, montre de poche, boîtier seul, mouvement nu, même floue, petite ou partiellement cachée. Une montre vue de dos compte. Ignore les bracelets seuls, boîtes, papiers et le texte de la page. Donne pour chacune un cadre serré autour du boîtier (sans le bracelet) au format box_2d [ymin, xmin, ymax, xmax], coordonnées normalisées de 0 à 1000. Si l'image ne montre aucune montre (capture de texte), réponds []. Réponds uniquement avec un tableau JSON : [{\"box_2d\":[ymin,xmin,ymax,xmax],\"label\":\"montre\"}]";
+async function lotDetecter(ps, bmps) {
+  const vues = [];
+  for (const [i, bmp] of bmps.entries()) {
+    if (!bmp) continue;
+    LOTS.etape = `Repérage des montres : image ${i + 1} sur ${ps.length}…`; render(false);
+    const data = await lotJpeg(bmp, 0, 0, bmp.width, bmp.height, 2048, 0.9);
+    let boxes = [];
+    try { const { texte } = await lotGemini([{ text: CONSIGNE_DETECTION }, { inline_data: { mime_type: "image/jpeg", data } }]); boxes = lireDetection(texte); }
+    catch (e) { if (e.status === 429 || e.status === 400 || e.status === 403) throw e; }
+    for (const box of boxes) vues.push({ id: "v" + (vues.length + 1), photo: i + 1, box });
+  }
+  return vues;
+}
+async function lotPartsIdentification(ps, bmps, vues) {
+  const parts = [];
+  for (const [i, bmp] of bmps.entries()) if (bmp) parts.push({ text: `Image ${i + 1} entière :` }, { inline_data: { mime_type: "image/jpeg", data: await lotJpeg(bmp, 0, 0, bmp.width, bmp.height, 1280, 0.85) } });
+  for (const v of vues.slice(0, 48)) {
+    const bmp = bmps[v.photo - 1];
+    const W = bmp.width, H = bmp.height, m = 0.12;
+    let [y0, x0, y1, x1] = v.box.map((x) => x / 1000);
+    const dy = (y1 - y0) * m, dx = (x1 - x0) * m;
+    y0 = Math.max(0, y0 - dy); x0 = Math.max(0, x0 - dx); y1 = Math.min(1, y1 + dy); x1 = Math.min(1, x1 + dx);
+    parts.push({ text: `Gros plan ${v.id} (image ${v.photo}) :` }, { inline_data: { mime_type: "image/jpeg", data: await lotJpeg(bmp, x0 * W, y0 * H, (x1 - x0) * W, (y1 - y0) * H, 768, 0.88) } });
   }
   return parts;
 }
@@ -495,14 +574,15 @@ function lotCropImg(p, box) {
 }
 /* Plan d'une image : les cadres numérotés de chaque montre repérée. */
 function lotPlan(p, n, montres) {
-  const ici = montres.filter((m) => m.box && m.photos[0] === n);
+  const ici = [];
+  for (const m of montres) for (const v of lotVues(m)) if (v.photo === n) ici.push({ m, box: v.box });
   if (!ici.length) return null;
   return h("figure", { class: "lot-plan" },
     h("div", { class: "lot-plan-img" },
       h("img", { src: blobUrl(p.asset_id), alt: "Image " + n, loading: "lazy" }),
-      ici.map((m) => { const [y0, x0, y1, x1] = m.box; const int = LOT_INTERETS[m.interet] || LOT_INTERETS.inconnue;
+      ici.map(({ m, box }) => { const [y0, x0, y1, x1] = box; const int = LOT_INTERETS[m.interet] || LOT_INTERETS.inconnue;
         return h("a", { class: "lot-cadre " + (int[1] || "neutre"), href: "#lot-m" + m.n, style: `top:${y0 / 10}%;left:${x0 / 10}%;height:${(y1 - y0) / 10}%;width:${(x1 - x0) / 10}%`, onclick: (e) => { e.preventDefault(); const el = document.getElementById("lot-m" + m.n); el && el.scrollIntoView({ behavior: "smooth", block: "start" }); } }, h("span", { text: String(m.n) })); })),
-    h("figcaption", { class: "note", text: `Image ${n} : ${ici.length} montre(s) repérée(s). Touche un numéro pour voir sa fiche.` }));
+    h("figcaption", { class: "note", text: `Image ${n} : ${new Set(ici.map((x) => x.m.n)).size} montre(s) repérée(s). Touche un numéro pour voir sa fiche.` }));
 }
 async function analyserLot(lot) {
   if (!geminiCle()) { formGemini(); return; }
@@ -514,9 +594,16 @@ async function analyserLot(lot) {
   refCharger();
   LOTS.analyse = lot.id; render(false);
   try {
-    const parts = [{ text: consigneLot(lot, ps) }, ...(await lotPartsImages(ps))];
-    const { texte, modele } = await geminiGenerer(parts);
-    toast(await enregistrerAnalyseLot(lot, texte, `Gemini (${modele}) via Google AI Studio`));
+    const liste = ps.slice(0, 20);
+    const bmps = [];
+    for (const p of liste) { const b = await localStore.assets.get(p.asset_id); try { bmps.push(b ? await createImageBitmap(b) : null); } catch { bmps.push(null); } }
+    try {
+      const vues = await lotDetecter(liste, bmps);
+      LOTS.etape = `Identification de ${vues.length} vue(s) de montres sur ${liste.length} image(s)…`; render(false);
+      const parts = [{ text: consigneLot(lot, liste, vues) }, ...(await lotPartsIdentification(liste, bmps, vues))];
+      const { texte, modele } = await lotGemini(parts);
+      toast(await enregistrerAnalyseLot(lot, texte, `Gemini (${modele}) via Google AI Studio, repérage puis identification`, vues));
+    } finally { bmps.forEach((b) => b && b.close && b.close()); LOTS.etape = ""; }
   } catch (e) {
     LOTS.analyse = null; render(false);
     openSheet("Analyse impossible",
