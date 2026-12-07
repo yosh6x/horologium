@@ -403,6 +403,21 @@ a.btn { text-decoration: none; }
 .broc-srcs { margin: 0 0 8px; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: .86rem; }
 .broc-srcs a { color: var(--accent); }
 .mic-prog {""")
+# ---------- Lots de montres Leboncoin (outils/lots.js) ----------
+rep('const COLS = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos", "identifications", "mesures", "academie"];', 'const COLS = ["montres", "restaurations", "depenses", "encaissements", "taux", "photos", "identifications", "mesures", "academie", "lots"];')
+rep('      else if (cur.t === "broccotes") [title, content] = viewBrocCotes();',
+    '      else if (cur.t === "broccotes") [title, content] = viewBrocCotes();\n'
+    '      else if (cur.t === "lots") [title, content] = viewLots();\n'
+    '      else if (cur.t === "lot") [title, content] = viewLot(cur.id);')
+rep('function viewSpace(k) {', (base / 'lots.js').read_text() + '\nfunction viewSpace(k) {')
+rep('.mic-prog {', """.lot-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.lot-verdict { display: flex; flex-direction: column; gap: 10px; }
+.lot-verdict-l { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pill.big { font-size: 1rem; padding: 6px 14px; font-weight: 700; }
+.lot-ul { margin: 4px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.lot-repere { background: var(--surface-2); border-radius: var(--r); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.lot-repere .btn { align-self: flex-start; margin-top: 4px; }
+.mic-prog {""")
 # boot extras
 rep('boot();\n</script>', '''window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); S.installEvt = e; scheduleRender(); });
 try { S.lastExport = localStorage.getItem("horologium-dernier-export"); } catch {}
