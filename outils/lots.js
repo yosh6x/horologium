@@ -49,6 +49,80 @@ function lotReperes() {
 const LOT_GROUPES = { prio: ["Dans ta liste prioritaire", "ok"], annee: ["Années 50-60 à chercher", "ok"], piste: ["Piste pour débuter", "ok"], ancien: ["Ancien recherché, prix relevé", "accent"], classement: ["Modèle très recherché", "accent"], eviter: ["À éviter pour débuter", "bad"] };
 const lotRepere = (id) => lotReperes().find((r) => r.id === id) || null;
 
+/* ---------- Prix de revente : repères sourcés (outils/brocante/cotes.json), liens de ventes, prix notés ---------- */
+function lotCotes(m) {
+  const mq = idfSimple(m.marque);
+  if (!mq) return [];
+  const txt = idfSimple([m.modele, m.reference, m.texte_lu].join(" "));
+  const deMarque = LOT_COTES.cotes.filter((c) => idfSimple(c.marque) === mq);
+  const precis = deMarque.filter((c) => c.mots.some((w) => txt.includes(idfSimple(w))));
+  return precis.length ? precis : deMarque.filter((c) => !c.mots.length);
+}
+function lotPrixDe(m) {
+  const rep = m.repere && lotRepere(m.repere);
+  return [...(rep && rep.prix.length ? [{ nom: rep.nom, prix: rep.prix, sources: rep.sources }] : []), ...lotCotes(m).map((c) => ({ nom: c.nom, prix: c.prix, sources: LOT_COTES.sources }))];
+}
+function lotPrixCourt(liste) {
+  const vendus = liste.filter((p) => p.type === "vendu" && p.valeur != null);
+  if (vendus.length) {
+    const dev = vendus[0].devise, v = vendus.filter((p) => p.devise === dev).map((p) => p.valeur);
+    return `${vendus.length > 1 ? brocMoney(Math.min(...v), dev) + " à " + brocMoney(Math.max(...v), dev) : brocMoney(v[0], dev)} (vendu${vendus.length > 1 ? "es" : "e"} aux enchères)`;
+  }
+  const d = liste.find((p) => p.mediane != null);
+  if (d) return `${brocMoney(d.mediane, d.devise)} (prix demandé, médiane)`;
+  const a = liste[0];
+  return a ? `${brocMoney(a.bas ?? a.valeur, a.devise)}${a.haut ? " – " + brocMoney(a.haut, a.devise) : a.plus ? " et plus" : ""} (${(BROC_TYPES[a.type] || [a.type])[0].toLowerCase()})` : "";
+}
+const lotRequete = (m) => [m.marque, m.modele, m.reference].filter(Boolean).join(" ");
+function lotLiensVentes(m) {
+  const q = lotRequete(m);
+  if (!q) return null;
+  const e = encodeURIComponent(q);
+  return h("div", { class: "btns" },
+    h("a", { class: "btn small", href: `https://www.ebay.fr/sch/i.html?_nkw=${e}&LH_Sold=1&LH_Complete=1`, target: "_blank", rel: "noopener" }, "Ventes réussies eBay"),
+    h("a", { class: "btn small", href: `https://www.catawiki.com/fr/s?q=${e}`, target: "_blank", rel: "noopener" }, "Catawiki"),
+    h("a", { class: "btn small", href: `https://www.chrono24.fr/search/index.htm?query=${e}`, target: "_blank", rel: "noopener" }, "Chrono24"));
+}
+const LOT_ETATS_PRIX = L([["restauree", "Restaurée ou révisée"], ["marche", "Fonctionne, non révisée"], ["a_reviser", "À réviser ou en panne"], ["inconnu", "État non précisé"]]);
+const lotCleNote = (lot, m) => `${(lot.resultat && lot.resultat.analyse_id) || "x"}:${m.n}`;
+function formPrixVu(lot, m) {
+  openForm({
+    title: "Noter un prix vu",
+    intro: h("p", { class: "note", text: `Pour ${lotMontreNom(m)} : un prix que tu as vu toi-même (vente terminée, annonce), avec son lien.` }),
+    fields: [
+      { name: "montant", label: "Montant", type: "decimal", required: true, half: true },
+      { name: "devise", label: "Devise", type: "select", options: [["EUR", "€"], ["USD", "$US"], ["GBP", "£"], ["CHF", "CHF"]], half: true },
+      { name: "type", label: "Type", type: "select", options: [["vendu", "Prix vendu (vente terminée)"], ["demande", "Prix demandé (annonce)"]] },
+      { name: "etat", label: "État de la montre vendue", type: "select", options: LOT_ETATS_PRIX.list },
+      { name: "url", label: "Lien", placeholder: "https://…" },
+      { name: "le", label: "Date de la vente ou de l'annonce", type: "date", value: today() }
+    ],
+    onSubmit: async (v) => {
+      if (v.montant == null || v.montant <= 0) throw new Error("Montant invalide.");
+      const cle = lotCleNote(lot, m), notes = { ...(lot.prix_notes || {}) };
+      notes[cle] = [...(notes[cle] || []), { id: uid(), valeur: v.montant, devise: v.devise, type: v.type, etat: v.etat, url: v.url, le: v.le, note_le: nowISO() }];
+      await patch("lots", lot.id, { prix_notes: notes });
+      return "Prix noté";
+    }
+  });
+}
+function lotBlocPrix(lot, m) {
+  const refs = lotPrixDe(m);
+  const notes = ((lot.prix_notes || {})[lotCleNote(lot, m)]) || [];
+  return h("div", { class: "lot-repere" },
+    h("span", { class: "ac-h", text: "Prix de revente : repères" }),
+    refs.length ? refs.map((x) => h("div", null, h("p", { class: "small", style: "margin:4px 0 0;font-weight:600", text: x.nom }), x.prix.map((p) => brocPrix(p, x.sources))))
+      : h("p", { class: "note", style: "margin:0", text: lotRequete(m) ? "Aucun prix relevé dans Horologium pour ce modèle." : "Montre non identifiée : pas de prix à chercher." }),
+    notes.map((n) => h("div", { class: "broc-prix" },
+      h("div", { class: "broc-prix-l" }, h("span", { class: "broc-montant", text: brocMoney(n.valeur, n.devise) }), pill(n.type === "vendu" ? "Prix vendu" : "Prix demandé", n.type === "vendu" ? "ok" : "warn"), pill("Relevé par toi", "accent")),
+      h("span", { class: "sub", text: [LOT_ETATS_PRIX.label(n.etat), n.le ? "le " + fmtDate(n.le) : null].filter(Boolean).join(" · ") }),
+      n.url ? h("span", { class: "sub" }, "Source : ", brocLien(n.url, (() => { try { return new URL(n.url).hostname.replace(/^www\./, ""); } catch { return "lien"; } })())) : null)),
+    refs.length || notes.length ? h("p", { class: "note", style: "margin:0", text: "Aucune source ne donne de prix « après restauration » : regarde l'état indiqué. Rien n'est converti." }) : null,
+    lotLiensVentes(m),
+    lotRequete(m) ? h("p", { class: "note", style: "margin:0", text: "Sur eBay, les ventes réussies montrent ce que les acheteurs ont vraiment payé : ouvre-les, puis note ici un prix et son lien." }) : null,
+    h("div", { class: "btns" }, h("button", { class: "btn small", type: "button", onclick: () => formPrixVu(lot, m) }, icon("plus"), "Noter un prix vu")));
+}
+
 /* ---------- Liste et recherche ---------- */
 function viewLots() {
   const q = lbcRecherche();
@@ -283,9 +357,13 @@ function lotResultat(lot, r) {
         h("div", { class: "lot-verdict-l" }, pill(v[0], v[1] + " big"), r.nb_montres ? h("span", { class: "small muted", text: `${r.nb_montres} montre(s) dans le lot${montres.length < r.nb_montres ? `, ${montres.length} détaillée(s)` : ""}` }) : null),
         r.raison ? h("p", { style: "margin:0", text: r.raison }) : null,
         h("p", { class: "small", style: "margin:0", text: "Selon tes listes Brocante : " + (resume.length ? resume.join(", ") + "." : "aucune montre de tes listes n'a été reconnue.") }),
+        (() => { const av = montres.map((m) => [m, lotPrixDe(m)]).filter((x) => x[1].length);
+          return h("div", null, h("span", { class: "ac-h", text: `Prix de revente repères (${av.length} montre${av.length > 1 ? "s" : ""} sur ${montres.length})` }),
+            av.length ? h("ul", { class: "small lot-ul" }, av.map(([m, l]) => h("li", null, h("a", { href: "#lot-m" + m.n, onclick: (e) => { e.preventDefault(); const el = document.getElementById("lot-m" + m.n); el && el.scrollIntoView({ behavior: "smooth" }); } }, `n° ${m.n} ${lotMontreNom(m)}`), " : " + lotPrixCourt(l[0].prix))))
+              : h("p", { class: "note", style: "margin:0", text: "Aucune montre identifiée n'a de prix relevé dans Horologium. Ouvre une montre et utilise « Ventes réussies eBay »." })); })(),
         r.points_forts.length ? h("div", null, h("span", { class: "ac-h", text: "Points forts" }), h("ul", { class: "small lot-ul" }, r.points_forts.map((t) => h("li", { text: t })))) : null,
         r.points_faibles.length ? h("div", null, h("span", { class: "ac-h", text: "Points faibles" }), h("ul", { class: "small lot-ul" }, r.points_faibles.map((t) => h("li", { text: t })))) : null,
-        h("p", { class: "note", style: "margin:0", text: "Avis de l'IA, non vérifié : il s'appuie sur les captures et sur ses connaissances générales. Les seuls prix affichés sont ceux relevés dans les pages Brocante, avec leur source. Une identification reste « supposée » tant que tu n'as pas vu la montre." }))),
+        h("p", { class: "note", style: "margin:0", text: "Avis de l'IA, non vérifié : il s'appuie sur les captures et sur ses connaissances générales. Les seuls prix affichés sont ceux relevés par Horologium ou par toi, avec leur source, leur type et leur date. Une identification reste « supposée » tant que tu n'as pas vu la montre." }))),
     r.qualite || r.conseil_photos ? h("section", null, h("div", { class: "banner" + (r.qualite === "mauvaise" ? " warn" : "") },
       h("p", { class: "small", style: "margin:0", text: [r.qualite ? `Qualité des images selon Gemini : ${r.qualite}.` : null, r.conseil_photos || null].filter(Boolean).join(" ") }),
       r.qualite && r.qualite !== "bonne" ? h("p", { class: "note", style: "margin:6px 0 0", text: "Astuce : dans l'annonce, zoome sur un groupe de montres, fais une capture, ajoute-la ici puis relance l'analyse." }) : null)) : null,
@@ -316,15 +394,13 @@ function lotMontreCarte(lot, m) {
       pill(int[0], int[1]),
       m.pct != null ? pill(`${m.pct} % (estimé par l'IA)`, m.pct >= 70 ? "accent" : "") : null,
       rep ? pill(LOT_GROUPES[rep.groupe][0], LOT_GROUPES[rep.groupe][1]) : null),
-    h("p", { class: "small muted", text: [m.position ? `Où : ${m.position}` : null, m.photos.length && !/^images?\s/i.test(m.position) ? `image${m.photos.length > 1 ? "s" : ""} ${m.photos.join(", ")}` : null].filter(Boolean).join(" · ") }),
+    h("p", { class: "small muted", text: [m.position ? `Où : ${m.position}` : null, m.photos.length && !vues.length && !/^images?\s/i.test(m.position) ? `image${m.photos.length > 1 ? "s" : ""} ${m.photos.join(", ")}` : null].filter(Boolean).join(" · ") }),
     h("p", { class: "small", text: [LOT_MOUVEMENTS[m.mouvement] || LOT_MOUVEMENTS.inconnu, [m.calibre_fabricant, m.calibre_reference].filter(Boolean).join(" ") ? "calibre " + [m.calibre_fabricant, m.calibre_reference].filter(Boolean).join(" ") : null].filter(Boolean).join(" · ") }),
     m.texte_lu ? h("p", { class: "small", text: `Texte lu : « ${m.texte_lu} »` }) : null,
     m.etat ? h("p", { class: "small", text: "État visible : " + m.etat }) : null,
     m.pourquoi ? h("p", { class: "small", text: m.pourquoi }) : null,
-    rep ? h("div", { class: "lot-repere" },
-      h("span", { class: "ac-h", text: "Dans Horologium : " + rep.nom }),
-      rep.prix.length ? rep.prix.map((p) => brocPrix(p, rep.sources)) : h("p", { class: "note", style: "margin:0", text: "Aucun prix relevé pour ce repère." }),
-      h("button", { class: "btn small", type: "button", onclick: () => push(rep.vers) }, "Voir la page Brocante")) : null,
+    rep ? h("p", { class: "small" }, "Dans Horologium : ", h("button", { class: "linklike", type: "button", onclick: () => push(rep.vers) }, rep.nom)) : null,
+    lotBlocPrix(lot, m),
     l.calibres.length || l.modeles.length ? h("div", { class: "list" },
       l.modeles.slice(0, 1).map((id) => rowBtn({ onclick: () => push({ t: "refmod", id }), lead: refVignette(REF.data.modeles[id]), title: "Fiche modèle : " + refModNom(id), sub: refMouvementResume(id) })),
       l.calibres.slice(0, 1).map((id) => rowBtn({ onclick: () => push({ t: "refcal", id }), lead: h("span", { class: "thumb-ph" }, icon("wrench")), title: "Fiche mouvement : " + refCalNom(id), sub: refResume(REF.data.calibres[id]) }))) : null,

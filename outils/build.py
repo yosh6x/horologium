@@ -409,7 +409,7 @@ rep('      else if (cur.t === "broccotes") [title, content] = viewBrocCotes();',
     '      else if (cur.t === "broccotes") [title, content] = viewBrocCotes();\n'
     '      else if (cur.t === "lots") [title, content] = viewLots();\n'
     '      else if (cur.t === "lot") [title, content] = viewLot(cur.id);')
-rep('function viewSpace(k) {', (base / 'lots.js').read_text() + '\nfunction viewSpace(k) {')
+rep('function viewSpace(k) {', 'const LOT_COTES = ' + _json.dumps(_json.loads((base / 'brocante' / 'cotes.json').read_text()), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n' + (base / 'lots.js').read_text() + '\nfunction viewSpace(k) {')
 rep('.mic-prog {', """.lot-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .lot-verdict { display: flex; flex-direction: column; gap: 10px; }
 .lot-verdict-l { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -420,6 +420,7 @@ rep('.mic-prog {', """.lot-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .lot-retour { position: sticky; top: 0; z-index: 5; background: var(--accent-soft); border-radius: var(--r); padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
 .lot-crop { width: 100%; max-height: 280px; object-fit: contain; background: var(--surface-2); border-radius: var(--r); display: block; }
 .lot-vues { display: grid; gap: 6px; }
+.linklike { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
 .lot-vues.multi { grid-template-columns: 1fr 1fr; }
 .lot-vues figure { margin: 0; }
 .lot-vues.multi .lot-crop { height: 150px; }
