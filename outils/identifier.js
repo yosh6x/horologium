@@ -1,4 +1,4 @@
-const HOROLOGIUM_VERSION = "2.31.0";
+const HOROLOGIUM_VERSION = "2.32.0";
 /* ---------- Identifier : relevé guidé des indices, analyse par l'appli Claude, propositions à valider ---------- */
 const IDF_STATUTS = L([["en_cours", "En cours"], ["rattachee", "Rattachée à une fiche"], ["non_identifiee", "Non identifiée"], ["abandonnee", "Abandonnée"]]);
 const IDF_STATUT_CLASS = { en_cours: "accent", rattachee: "ok", non_identifiee: "warn", abandonnee: "bad" };
@@ -890,6 +890,28 @@ async function photoPourIA(blob) {
   const url = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); });
   return String(url).split(",")[1];
 }
+/* Appel à Gemini avec repli automatique quand le modèle n'est plus servi. Renvoie le texte et le modèle utilisé. */
+async function geminiGenerer(parts) {
+  const cle = geminiCle();
+  let modele = geminiModele();
+  const corps = JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: { responseMimeType: "application/json", temperature: 0.2 } });
+  let j;
+  const refuses = [];
+  for (let essai = 0; ; essai++) {
+    try { j = await geminiFetch(`models/${modele}:generateContent`, cle, { method: "POST", body: corps }); lsSet("horologium-gemini-modele", modele); break; }
+    catch (e) {
+      if (!e.modeleRefuse || essai >= 3) throw e;
+      refuses.push(modele);
+      lsSet("horologium-gemini-refuses", JSON.stringify([...new Set([...geminiRefuses(), modele])]));
+      modele = e.suggestion && !refuses.includes(e.suggestion) ? e.suggestion : await geminiChoisirModele(cle, refuses);
+      toast(`Modèle indisponible, essai avec ${modele}…`);
+    }
+  }
+  const cand = j && j.candidates && j.candidates[0];
+  const texte = cand && cand.content && (cand.content.parts || []).map((q) => q.text || "").join("");
+  if (!texte) throw new Error("Gemini n'a pas répondu" + (cand && cand.finishReason ? ` (${cand.finishReason})` : (j && j.promptFeedback && j.promptFeedback.blockReason ? ` (${j.promptFeedback.blockReason})` : "")) + ".");
+  return { texte, modele };
+}
 async function analyserGemini(x) {
   const cle = geminiCle();
   if (!cle) { formGemini(); return; }
@@ -906,23 +928,7 @@ async function analyserGemini(x) {
       const data = b && (await photoPourIA(b));
       if (data) parts.push({ inline_data: { mime_type: "image/jpeg", data } });
     }
-    let modele = geminiModele();
-    const corps = JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: { responseMimeType: "application/json", temperature: 0.2 } });
-    let j;
-    const refuses = [];
-    for (let essai = 0; ; essai++) {
-      try { j = await geminiFetch(`models/${modele}:generateContent`, cle, { method: "POST", body: corps }); lsSet("horologium-gemini-modele", modele); break; }
-      catch (e) {
-        if (!e.modeleRefuse || essai >= 3) throw e;
-        refuses.push(modele);
-        lsSet("horologium-gemini-refuses", JSON.stringify([...new Set([...geminiRefuses(), modele])]));
-        modele = e.suggestion && !refuses.includes(e.suggestion) ? e.suggestion : await geminiChoisirModele(cle, refuses);
-        toast(`Modèle indisponible, essai avec ${modele}…`);
-      }
-    }
-    const cand = j && j.candidates && j.candidates[0];
-    const texte = cand && cand.content && (cand.content.parts || []).map((q) => q.text || "").join("");
-    if (!texte) throw new Error("Gemini n'a pas répondu" + (cand && cand.finishReason ? ` (${cand.finishReason})` : (j && j.promptFeedback && j.promptFeedback.blockReason ? ` (${j.promptFeedback.blockReason})` : "")) + ".");
+    const { texte, modele } = await geminiGenerer(parts);
     toast(await enregistrerReponse(x, texte, `Gemini (${modele}) via Google AI Studio, automatique`));
   } catch (e) {
     S.idfAnalyse = null; render(false);
