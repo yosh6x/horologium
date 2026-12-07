@@ -417,6 +417,14 @@ rep('.mic-prog {', """.lot-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .lot-ul { margin: 4px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
 .lot-repere { background: var(--surface-2); border-radius: var(--r); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
 .lot-repere .btn { align-self: flex-start; margin-top: 4px; }
+.lot-crop { width: 100%; max-height: 280px; object-fit: contain; background: var(--surface-2); border-radius: var(--r); display: block; }
+.lot-plan { margin: 0 0 12px; }
+.lot-plan-img { position: relative; line-height: 0; }
+.lot-plan-img img { width: 100%; border-radius: var(--r); display: block; }
+.lot-cadre { position: absolute; border: 2px solid var(--muted); border-radius: 4px; box-sizing: border-box; text-decoration: none; }
+.lot-cadre.ok { border-color: var(--ok); } .lot-cadre.bad { border-color: var(--bad); } .lot-cadre.warn { border-color: var(--warn); } .lot-cadre.accent { border-color: var(--accent); }
+.lot-cadre span { position: absolute; top: -2px; left: -2px; min-width: 20px; height: 20px; padding: 0 4px; line-height: 20px; font-size: .72rem; font-weight: 700; text-align: center; color: #fff; background: rgba(0,0,0,.7); border-radius: 4px 0 4px 0; }
+.lot-plan figcaption { margin-top: 4px; line-height: 1.4; }
 .mic-prog {""")
 # boot extras
 rep('boot();\n</script>', '''window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); S.installEvt = e; scheduleRender(); });
